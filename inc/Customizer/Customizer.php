@@ -415,6 +415,11 @@ final class Customizer
             [],
             'postMessage'
         );
+        /* -------------------------------------------------------------------------
+         * Section: Homepage Settings (Reorganized logically)
+         * ------------------------------------------------------------------------- */
+
+        // 1. Featured News Area (Top stories, Slider & Grid)
         $this->addSetting(
             $customize,
             'padangkita_homepage_feature_enabled',
@@ -444,52 +449,6 @@ final class Customizer
         );
         $this->addSetting(
             $customize,
-            'padangkita_homepage_latest_title',
-            __('Latest news section title', 'padangkita'),
-            'text',
-            __('Latest News', 'padangkita'),
-            'padangkita_homepage',
-            'sanitize_text_field'
-        );
-        $this->addSetting(
-            $customize,
-            'padangkita_homepage_latest_eyebrow',
-            __('Latest news subtitle', 'padangkita'),
-            'text',
-            __('More from the newsroom', 'padangkita'),
-            'padangkita_homepage',
-            'sanitize_text_field'
-        );
-        $this->addSetting(
-            $customize,
-            'padangkita_homepage_feature_sidebar_title',
-            __('Featured sidebar title', 'padangkita'),
-            'text',
-            __('More to read', 'padangkita'),
-            'padangkita_homepage',
-            'sanitize_text_field'
-        );
-        $this->addSetting(
-            $customize,
-            'padangkita_homepage_category_count',
-            __('Homepage news items per category', 'padangkita'),
-            'number',
-            4,
-            'padangkita_homepage',
-            'absint',
-            ['input_attrs' => ['min' => 1, 'max' => 6]]
-        );
-        $this->addSetting(
-            $customize,
-            'padangkita_homepage_category_blocks_enabled',
-            __('Show homepage category sections', 'padangkita'),
-            'checkbox',
-            true,
-            'padangkita_homepage',
-            'wp_validate_boolean'
-        );
-        $this->addSetting(
-            $customize,
             'padangkita_homepage_feature_mode',
             __('Featured news presentation', 'padangkita'),
             'select',
@@ -502,6 +461,26 @@ final class Customizer
                     'slider' => __('Featured news slider', 'padangkita'),
                 ],
             ]
+        );
+        $this->addSetting(
+            $customize,
+            'padangkita_homepage_feature_title_clamp',
+            __('Top stories title max lines (clamp)', 'padangkita'),
+            'number',
+            3,
+            'padangkita_homepage',
+            static fn($value): int => min(6, max(1, absint($value))),
+            ['input_attrs' => ['min' => 1, 'max' => 6, 'step' => 1]]
+        );
+        $this->addSetting(
+            $customize,
+            'padangkita_homepage_feature_count',
+            __('Number of featured news', 'padangkita'),
+            'number',
+            4,
+            'padangkita_homepage',
+            'absint',
+            ['input_attrs' => ['min' => 2, 'max' => 8]]
         );
         $this->addSetting(
             $customize,
@@ -524,6 +503,96 @@ final class Customizer
             __('Featured categories', 'padangkita'),
             'category',
             'padangkita_homepage'
+        );
+        $this->addSetting(
+            $customize,
+            'padangkita_homepage_feature_sidebar_title',
+            __('Featured sidebar title', 'padangkita'),
+            'text',
+            __('More to read', 'padangkita'),
+            'padangkita_homepage',
+            'sanitize_text_field'
+        );
+
+        // 2. Homepage Highlights (Editors' Picks)
+        $this->addSetting(
+            $customize,
+            'padangkita_homepage_highlights_enabled',
+            __('Show homepage highlights (Editors\' Picks)', 'padangkita'),
+            'checkbox',
+            true,
+            'padangkita_homepage',
+            'wp_validate_boolean'
+        );
+        $this->addSetting(
+            $customize,
+            'padangkita_homepage_highlights_title',
+            __('Homepage highlights title', 'padangkita'),
+            'text',
+            __('Editors\' Picks', 'padangkita'),
+            'padangkita_homepage',
+            'sanitize_text_field'
+        );
+        $this->addSetting(
+            $customize,
+            'padangkita_homepage_highlights_layout',
+            __('Highlights display style', 'padangkita'),
+            'select',
+            'grid',
+            'padangkita_homepage',
+            [$this, 'sanitizeChoice'],
+            [
+                'choices' => [
+                    'grid' => __('Grid (Cards)', 'padangkita'),
+                    'slider' => __('Horizontal Slider', 'padangkita'),
+                ],
+            ]
+        );
+        $this->addSetting(
+            $customize,
+            'padangkita_homepage_highlights_count',
+            __('Number of highlight stories', 'padangkita'),
+            'number',
+            3,
+            'padangkita_homepage',
+            'absint',
+            ['input_attrs' => ['min' => 1, 'max' => 9]]
+        );
+        $this->addTermSetting(
+            $customize,
+            'padangkita_homepage_highlights_categories',
+            __('Highlights categories', 'padangkita'),
+            'category',
+            'padangkita_homepage',
+            __('Select one or more categories for homepage highlights.', 'padangkita')
+        );
+        $this->addTermSetting(
+            $customize,
+            'padangkita_homepage_highlights_tags',
+            __('Highlights tags', 'padangkita'),
+            'post_tag',
+            'padangkita_homepage',
+            __('Select one or more tags for homepage highlights.', 'padangkita')
+        );
+
+        // 3. Latest News & Article Layouts
+        $this->addSetting(
+            $customize,
+            'padangkita_homepage_latest_title',
+            __('Latest news section title', 'padangkita'),
+            'text',
+            __('Latest News', 'padangkita'),
+            'padangkita_homepage',
+            'sanitize_text_field'
+        );
+        $this->addSetting(
+            $customize,
+            'padangkita_homepage_latest_eyebrow',
+            __('Latest news subtitle', 'padangkita'),
+            'text',
+            __('More from the newsroom', 'padangkita'),
+            'padangkita_homepage',
+            'sanitize_text_field'
         );
         $this->addSetting(
             $customize,
@@ -557,6 +626,25 @@ final class Customizer
         );
         $this->addSetting(
             $customize,
+            'padangkita_homepage_category_blocks_enabled',
+            __('Show homepage category sections', 'padangkita'),
+            'checkbox',
+            true,
+            'padangkita_homepage',
+            'wp_validate_boolean'
+        );
+        $this->addSetting(
+            $customize,
+            'padangkita_homepage_category_count',
+            __('Homepage news items per category', 'padangkita'),
+            'number',
+            4,
+            'padangkita_homepage',
+            'absint',
+            ['input_attrs' => ['min' => 1, 'max' => 6]]
+        );
+        $this->addSetting(
+            $customize,
             'padangkita_enable_layout_switcher',
             __('Let readers switch between card and list layouts', 'padangkita'),
             'checkbox',
@@ -578,16 +666,6 @@ final class Customizer
                     'sticky' => __('Sticky while scrolling', 'padangkita'),
                 ],
             ]
-        );
-        $this->addSetting(
-            $customize,
-            'padangkita_homepage_feature_count',
-            __('Number of featured news', 'padangkita'),
-            'number',
-            4,
-            'padangkita_homepage',
-            'absint',
-            ['input_attrs' => ['min' => 2, 'max' => 8]]
         );
         $this->addSetting(
             $customize,
@@ -837,6 +915,25 @@ final class Customizer
                 'category',
                 'padangkita_homepage',
                 __('Optional. Leave empty to use the most active categories in order.', 'padangkita')
+            );
+            $this->addSetting(
+                $customize,
+                'padangkita_homepage_category_' . $slot . '_layout',
+                sprintf(
+                    /* translators: %d: category section number */
+                    __('Default layout for section %d', 'padangkita'),
+                    $slot
+                ),
+                'select',
+                'grid',
+                'padangkita_homepage',
+                [$this, 'sanitizeChoice'],
+                [
+                    'choices' => [
+                        'grid' => __('Grid (Cards)', 'padangkita'),
+                        'list' => __('List', 'padangkita'),
+                    ],
+                ]
             );
         }
         $this->addSetting(
@@ -1102,6 +1199,18 @@ final class Customizer
                     'padangkita_homepage_feature_source',
                     'padangkita_homepage_feature_category',
                     'padangkita_homepage_feature_count',
+                    'padangkita_homepage_feature_title_clamp',
+                ],
+            ],
+            'highlights' => [
+                '.homepage-highlights',
+                [
+                    'padangkita_homepage_highlights_enabled',
+                    'padangkita_homepage_highlights_title',
+                    'padangkita_homepage_highlights_layout',
+                    'padangkita_homepage_highlights_categories',
+                    'padangkita_homepage_highlights_tags',
+                    'padangkita_homepage_highlights_count',
                 ],
             ],
             'latest' => [
@@ -1114,7 +1223,19 @@ final class Customizer
             ],
             'categories' => [
                 '.category-block',
-                ['padangkita_homepage_category_blocks_enabled', 'padangkita_homepage_category_count'],
+                [
+                    'padangkita_homepage_category_blocks_enabled',
+                    'padangkita_homepage_category_count',
+                    'padangkita_homepage_category_1_enabled',
+                    'padangkita_homepage_category_1_term',
+                    'padangkita_homepage_category_1_layout',
+                    'padangkita_homepage_category_2_enabled',
+                    'padangkita_homepage_category_2_term',
+                    'padangkita_homepage_category_2_layout',
+                    'padangkita_homepage_category_3_enabled',
+                    'padangkita_homepage_category_3_term',
+                    'padangkita_homepage_category_3_layout',
+                ],
             ],
             'article' => [
                 '.single-article',
@@ -1261,6 +1382,8 @@ final class Customizer
                 $rules[] = $variable . ':' . $this->{$sanitizer}($value) . 'px';
             }
         }
+        $featureClamp = absint(get_theme_mod('padangkita_homepage_feature_title_clamp', 3));
+        $rules[] = '--feature-title-clamp:' . max(1, min(6, $featureClamp > 0 ? $featureClamp : 3));
 
         if ($rules !== []) {
             wp_add_inline_style('padangkita-style', ':root{' . implode(';', $rules) . '}');

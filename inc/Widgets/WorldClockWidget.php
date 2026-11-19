@@ -10,7 +10,7 @@ namespace PadangKita\Widgets;
 
 final class WorldClockWidget extends \WP_Widget
 {
-    private const DEFAULT_ZONES = "WIB|Asia/Jakarta\nWITA|Asia/Makassar\nWIT|Asia/Jayapura\nLondon|Europe/London\nNew York|America/New_York";
+    private const DEFAULT_ZONES = "WIB|Asia/Jakarta\nWITA|Asia/Makassar\nWIT|Asia/Jayapura";
 
     public function __construct()
     {
@@ -54,9 +54,10 @@ final class WorldClockWidget extends \WP_Widget
     public function widget($args, $instance): void
     {
         $instance = is_array($instance) ? $instance : [];
-        $zones = self::parseZones((string) ($instance['zones'] ?? self::DEFAULT_ZONES));
+        $rawZones = (string) ($instance['zones'] ?? self::DEFAULT_ZONES);
+        $zones = self::parseZones($rawZones !== '' ? $rawZones : self::DEFAULT_ZONES);
         if ($zones === []) {
-            return;
+            $zones = self::parseZones(self::DEFAULT_ZONES);
         }
         $title = apply_filters(
             'widget_title',

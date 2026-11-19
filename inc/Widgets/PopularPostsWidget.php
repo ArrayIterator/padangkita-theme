@@ -23,24 +23,44 @@ final class PopularPostsWidget extends AbstractStoryWidget
 
     protected function getPosts(int $count, array $instance): array
     {
-        if (!class_exists(Stack::class)) {
-            return [];
+        $posts = [];
+        if (class_exists(Stack::class)) {
+            $records = Stack::getInstance()->getPopularPosts()->getPopularPosts();
+            foreach ($records->getData() as $record) {
+                if (!$record->valid()) {
+                    continue;
+                }
+                $post = $record->getPost();
+                if (!$post instanceof WP_Post || $post->post_status !== 'publish') {
+                    continue;
+                }
+                $posts[] = $post;
+            }
+            if (($instance['order'] ?? 'DESC') === 'ASC') {
+                $posts = array_reverse($posts);
+            }
         }
 
-        $records = Stack::getInstance()->getPopularPosts()->getPopularPosts();
-        $posts = [];
-        foreach ($records->getData() as $record) {
-            if (!$record->valid()) {
-                continue;
+        // Fallback: If Stack analytics is not active or has not gathered enough records yet,
+        // use popular posts by comment count or recent published posts.
+        if ($posts === []) {
+            $fallback = get_posts([
+                'numberposts' => $count,
+                'post_status' => 'publish',
+                'orderby' => 'comment_count',
+                'order' => 'DESC',
+            ]);
+            if ($fallback !== []) {
+                $posts = $fallback;
             }
-            $post = $record->getPost();
-            if (!$post instanceof WP_Post || $post->post_status !== 'publish') {
-                continue;
-            }
-            $posts[] = $post;
         }
-        if (($instance['order'] ?? 'DESC') === 'ASC') {
-            $posts = array_reverse($posts);
+        if ($posts === []) {
+            $posts = get_posts([
+                'numberposts' => $count,
+                'post_status' => 'publish',
+                'orderby' => 'date',
+                'order' => 'DESC',
+            ]);
         }
 
         return array_slice($posts, 0, $count);

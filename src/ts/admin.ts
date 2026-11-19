@@ -448,11 +448,23 @@ const fieldConditions: Record<string, FieldCondition[]> = {
     { setting: 'padangkita_homepage_category_blocks_enabled' },
     { setting: 'padangkita_homepage_category_1_enabled' },
   ],
+  padangkita_homepage_category_1_layout: [
+    { setting: 'padangkita_homepage_category_blocks_enabled' },
+    { setting: 'padangkita_homepage_category_1_enabled' },
+  ],
   padangkita_homepage_category_2_term: [
     { setting: 'padangkita_homepage_category_blocks_enabled' },
     { setting: 'padangkita_homepage_category_2_enabled' },
   ],
+  padangkita_homepage_category_2_layout: [
+    { setting: 'padangkita_homepage_category_blocks_enabled' },
+    { setting: 'padangkita_homepage_category_2_enabled' },
+  ],
   padangkita_homepage_category_3_term: [
+    { setting: 'padangkita_homepage_category_blocks_enabled' },
+    { setting: 'padangkita_homepage_category_3_enabled' },
+  ],
+  padangkita_homepage_category_3_layout: [
     { setting: 'padangkita_homepage_category_blocks_enabled' },
     { setting: 'padangkita_homepage_category_3_enabled' },
   ],
@@ -1169,8 +1181,10 @@ observer.observe(document.body, { childList: true, subtree: true });
 // Widget forms can be injected or cloned by WordPress in ways a mutation observer may miss.
 ['pointerdown', 'focusin', 'click'].forEach((type) => {
   document.addEventListener(type, (event) => {
-    const target = event.target instanceof HTMLElement ? event.target.closest<HTMLElement>('.widget, .widget-inside') : null;
+    const target = event.target instanceof HTMLElement ? event.target.closest<HTMLElement>('.widget, .widget-inside, .wp-block-legacy-widget') : null;
     if (target) {
+      initializeTermSelects(target);
+      initializeSearchSelects(target);
       initializePlacePickers(target);
       initializeMarketsPickers(target);
     }
@@ -1179,6 +1193,8 @@ observer.observe(document.body, { childList: true, subtree: true });
 jquery?.(document).on('widget-added widget-updated', (_event: unknown, widget: unknown): void => {
   const element = widget instanceof HTMLElement ? widget : (widget as { get?: (i: number) => unknown } | undefined)?.get?.(0);
   if (element instanceof HTMLElement) {
+    initializeTermSelects(element);
+    initializeSearchSelects(element);
     initializePlacePickers(element);
     initializeMarketsPickers(element);
   }

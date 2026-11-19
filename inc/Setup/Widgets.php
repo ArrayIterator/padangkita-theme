@@ -6,13 +6,11 @@ declare(strict_types=1);
 
 namespace PadangKita\Setup;
 
-use PadangKita\Widgets\HomepageHighlightsWidget;
-use PadangKita\Widgets\CategoryPostsWidget;
 use PadangKita\Widgets\PagesWidget;
 use PadangKita\Widgets\PopularPostsWidget;
 use PadangKita\Widgets\RecentPostsWidget;
 use PadangKita\Widgets\RelatedPostsWidget;
-use PadangKita\Widgets\TagPostsWidget;
+use PadangKita\Widgets\TaxonomyPostsWidget;
 use PadangKita\Widgets\WeatherWidget;
 use PadangKita\Widgets\MarketsWidget;
 use PadangKita\Widgets\WorldClockWidget;
@@ -55,7 +53,6 @@ final class Widgets
     {
         $areas = [
             'homepage-top' => __('Homepage: Below Header (replaces the global below-header area)', 'padangkita'),
-            'homepage-highlights' => __('Homepage Highlights', 'padangkita'),
             'homepage-featured-sidebar' => __('Homepage Featured Sidebar', 'padangkita'),
             'homepage-sidebar' => __('Homepage Sidebar', 'padangkita'),
             'homepage-latest' => __('Homepage Latest News', 'padangkita'),
@@ -94,11 +91,9 @@ final class Widgets
 
         register_widget(RecentPostsWidget::class);
         register_widget(PagesWidget::class);
-        register_widget(HomepageHighlightsWidget::class);
+        register_widget(TaxonomyPostsWidget::class);
         register_widget(PopularPostsWidget::class);
         register_widget(RelatedPostsWidget::class);
-        register_widget(CategoryPostsWidget::class);
-        register_widget(TagPostsWidget::class);
         register_widget(WeatherWidget::class);
         register_widget(WorldClockWidget::class);
         register_widget(MarketsWidget::class);

@@ -57,7 +57,7 @@ Desktop.ini
 # 5. WORDPRESS & LOCAL DEV SPECIFIC
 # ==========================================
 # File config/local dev
-.development.php
+# .development.php
 local-config.php
 wp-config-local.php
 

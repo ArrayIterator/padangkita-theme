@@ -10,12 +10,12 @@ $hasSidebar = is_active_sidebar('news-sidebar') || is_active_sidebar('sticky-new
 ?>
 <div class="content-layout<?php echo $hasSidebar ? '' : ' content-layout--no-sidebar'; ?>">
     <section class="page-section">
-        <header class="section-heading">
-            <div>
+        <header class="section-heading section-heading--stacked archive-header">
+            <div class="archive-header__content">
                 <p class="eyebrow"><?php esc_html_e('Browse the archive', 'padangkita'); ?></p>
-                <?php the_archive_title('<h1>', '</h1>'); ?>
+                <?php the_archive_title('<h1 class="archive-title">', '</h1>'); ?>
+                <?php the_archive_description('<div class="archive-description">', '</div>'); ?>
             </div>
-            <?php the_archive_description('<div class="archive-description">', '</div>'); ?>
         </header>
         <?php \PadangKita\Setup\Widgets::area('archive-top'); ?>
         <?php if (have_posts()) : ?>

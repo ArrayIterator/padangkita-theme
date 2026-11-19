@@ -18,7 +18,7 @@ if (in_array($variant, ['lead', 'supporting', 'list'], true)) {
 }
 ?>
 <article <?php post_class($cardClass, $postObject); ?>>
-    <a class="news-card__image" href="<?php echo esc_url(get_permalink($postObject)); ?>" tabindex="-1" aria-hidden="true">
+    <a class="news-card__image" href="<?php echo esc_url(get_permalink($postObject)); ?>" title="<?php echo esc_attr(get_the_title($postObject)); ?>" tabindex="-1" aria-hidden="true">
         <?php
         echo wp_kses_post(
             \PadangKita\Images\FeaturedImage::html(
@@ -38,7 +38,7 @@ if (in_array($variant, ['lead', 'supporting', 'list'], true)) {
             </a>
         <?php endif; ?>
         <h2 class="news-card__title">
-            <a href="<?php echo esc_url(get_permalink($postObject)); ?>">
+            <a href="<?php echo esc_url(get_permalink($postObject)); ?>" title="<?php echo esc_attr(get_the_title($postObject)); ?>">
                 <?php echo esc_html(get_the_title($postObject)); ?>
             </a>
         </h2>

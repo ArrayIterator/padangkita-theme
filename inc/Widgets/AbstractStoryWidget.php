@@ -23,9 +23,23 @@ abstract class AbstractStoryWidget extends \WP_Widget
     public function widget($args, $instance): void
     {
         $instance = is_array($instance) ? $instance : [];
+        $instance['show_thumbnail'] = isset($instance['show_thumbnail']) ? !empty($instance['show_thumbnail']) : true;
         $count = min(10, max(1, absint($instance['count'] ?? 5)));
         $posts = $this->getPosts($count, $instance);
         if ($posts === []) {
+            if (is_admin() || (defined('REST_REQUEST') && REST_REQUEST)) {
+                echo ($args['before_widget'] ?? '');
+                $title = isset($instance['title']) && is_string($instance['title'])
+                    ? $instance['title']
+                    : $this->defaultTitle;
+                if (is_string($title) && $title !== '') {
+                    echo ($args['before_title'] ?? '') . esc_html($title) . ($args['after_title'] ?? '');
+                }
+                echo '<p class="story-widget__empty" style="padding:1rem;color:#687386;text-align:center;font-size:0.85rem;">'
+                    . esc_html__('No published news found.', 'padangkita')
+                    . '</p>';
+                echo ($args['after_widget'] ?? '');
+            }
             return;
         }
 
@@ -163,7 +177,7 @@ abstract class AbstractStoryWidget extends \WP_Widget
                 'orderby' => $this->sanitizeOrderBy($newInstance['orderby'] ?? 'date'),
                 'order' => strtoupper((string) ($newInstance['order'] ?? 'DESC')) === 'ASC' ? 'ASC' : 'DESC',
                 'layout' => ($newInstance['layout'] ?? 'list') === 'grid' ? 'grid' : 'list',
-                'show_thumbnail' => !empty($newInstance['show_thumbnail']),
+                'show_thumbnail' => isset($newInstance['show_thumbnail']) ? !empty($newInstance['show_thumbnail']) : true,
             ],
             $this->sanitizeSpecificInstance($newInstance)
         );

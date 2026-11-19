@@ -128,6 +128,13 @@ if (customize) {
       }
     });
 
+    customize('padangkita_homepage_feature_title_clamp')?.bind((value) => {
+      const clamp = Number(value);
+      if (Number.isFinite(clamp) && clamp >= 1 && clamp <= 6) {
+        document.documentElement.style.setProperty('--feature-title-clamp', String(clamp));
+      }
+    });
+
     customize('padangkita_homepage_feature_enabled')?.bind((value) => {
       const enabled = value === true || value === 1 || value === '1' || value === 'true';
       const feature = document.querySelector<HTMLElement>('.home-featured-area');

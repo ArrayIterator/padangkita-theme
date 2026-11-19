@@ -21,7 +21,29 @@ final class ViteLoader
         add_action('wp_enqueue_scripts', [$this, 'enqueue']);
         add_action('admin_enqueue_scripts', [$this, 'enqueueAdminAssets']);
         add_action('customize_controls_enqueue_scripts', [$this, 'enqueueAdminAssets']);
+        add_action('enqueue_block_editor_assets', [$this, 'enqueueBlockEditorAssets']);
+        add_action('admin_init', [$this, 'handleLegacyWidgetPreviewAssets'], 5);
         add_filter('script_loader_tag', [$this, 'filterModuleScript'], 10, 3);
+    }
+
+    public function handleLegacyWidgetPreviewAssets(): void
+    {
+        if (empty($_GET['legacy-widget-preview'])) {
+            return;
+        }
+
+        add_action('wp_head', function (): void {
+            $this->enqueue();
+            $editorCss = 'assets/css/editor.css';
+            if (is_file($this->themeFilePath($editorCss))) {
+                wp_enqueue_style(
+                    'padangkita-editor-widgets',
+                    $this->themeFileUri($editorCss),
+                    ['padangkita-app'],
+                    $this->assetVersion($editorCss)
+                );
+            }
+        }, 1);
     }
 
     public function enqueue(): void
@@ -49,7 +71,8 @@ final class ViteLoader
         $isCustomizer = current_action() === 'customize_controls_enqueue_scripts';
         $screen = $isCustomizer ? null : get_current_screen();
         $adminScreens = ['customize', 'widgets', 'nav-menus'];
-        if (!$isCustomizer && ($screen === null || !in_array($screen->base, $adminScreens, true))) {
+        $isLegacyPreview = !empty($_GET['legacy-widget-preview']);
+        if (!$isCustomizer && !$isLegacyPreview && ($screen === null || !in_array($screen->base, $adminScreens, true))) {
             return;
         }
 
@@ -139,6 +162,80 @@ final class ViteLoader
         );
 
         $this->enqueueManifestEntry($manifest, 'src/ts/admin.ts', 'admin', $adminDependencies);
+
+        if ($isCustomizer || $isLegacyPreview || ($screen !== null && in_array($screen->base, ['widgets', 'customize'], true))) {
+            wp_enqueue_style(
+                'padangkita-style',
+                $this->stylesheetUri(),
+                [],
+                $this->assetVersion('style.css')
+            );
+            $this->enqueueManifestEntry($manifest, 'src/css/app.css', 'style');
+            $this->enqueueManifestEntry($manifest, 'src/ts/main.ts', 'main');
+
+            $editorCss = 'assets/css/editor.css';
+            if (is_file($this->themeFilePath($editorCss))) {
+                wp_enqueue_style(
+                    'padangkita-editor-widgets',
+                    $this->themeFileUri($editorCss),
+                    ['padangkita-app'],
+                    $this->assetVersion($editorCss)
+                );
+            }
+        }
+    }
+
+    public function enqueueBlockEditorAssets(): void
+    {
+        wp_enqueue_style(
+            'padangkita-style',
+            $this->stylesheetUri(),
+            [],
+            $this->assetVersion('style.css')
+        );
+
+        if ($this->isDevelopmentServerAvailable()) {
+            wp_enqueue_style(
+                'padangkita-app',
+                self::DEV_SERVER . '/src/css/app.css',
+                ['padangkita-style'],
+                null
+            );
+            wp_enqueue_script(
+                'padangkita-main',
+                self::DEV_SERVER . '/src/ts/main.ts',
+                ['padangkita-vite-client'],
+                null,
+                ['in_footer' => true]
+            );
+            return;
+        }
+
+        $manifestPath = $this->themeFilePath(self::MANIFEST);
+        if (!is_readable($manifestPath)) {
+            return;
+        }
+        try {
+            $manifest = json_decode((string) file_get_contents($manifestPath), true, 512, JSON_THROW_ON_ERROR);
+        } catch (\JsonException) {
+            return;
+        }
+        if (!is_array($manifest)) {
+            return;
+        }
+
+        $this->enqueueManifestEntry($manifest, 'src/css/app.css', 'style');
+        $this->enqueueManifestEntry($manifest, 'src/ts/main.ts', 'main');
+
+        $editorCss = 'assets/css/editor.css';
+        if (is_file($this->themeFilePath($editorCss))) {
+            wp_enqueue_style(
+                'padangkita-editor-widgets',
+                $this->themeFileUri($editorCss),
+                ['padangkita-app'],
+                $this->assetVersion($editorCss)
+            );
+        }
     }
 
     public function filterModuleScript(string $tag, string $handle, string $src): string

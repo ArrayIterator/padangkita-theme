@@ -15,8 +15,8 @@ final class Blocks
     private function definitions(): array
     {
         $story = static fn (): array => [
-            ['key' => 'title', 'type' => 'text', 'label' => __('Title', 'padangkita')],
-            ['key' => 'count', 'type' => 'number', 'label' => __('Number of items', 'padangkita'), 'min' => 1, 'max' => 10],
+            ['key' => 'title', 'type' => 'text', 'label' => __('Title', 'padangkita'), 'default' => ''],
+            ['key' => 'count', 'type' => 'number', 'label' => __('Number of items', 'padangkita'), 'min' => 1, 'max' => 10, 'default' => 5],
             [
                 'key' => 'layout',
                 'type' => 'select',
@@ -25,20 +25,53 @@ final class Blocks
                     ['value' => 'list', 'label' => __('List', 'padangkita')],
                     ['value' => 'grid', 'label' => __('Grid', 'padangkita')],
                 ],
+                'default' => 'list',
             ],
-            ['key' => 'show_thumbnail', 'type' => 'toggle', 'label' => __('Show thumbnails', 'padangkita')],
+            ['key' => 'show_thumbnail', 'type' => 'toggle', 'label' => __('Show thumbnails', 'padangkita'), 'default' => true],
         ];
 
         return [
             'recent-news' => ['class' => RecentPostsWidget::class, 'icon' => 'megaphone', 'fields' => $story()],
             'popular-news' => ['class' => PopularPostsWidget::class, 'icon' => 'chart-line', 'fields' => $story()],
             'related-news' => ['class' => RelatedPostsWidget::class, 'icon' => 'networking', 'fields' => $story()],
-            'editors-picks' => ['class' => HomepageHighlightsWidget::class, 'icon' => 'star-filled', 'fields' => $story()],
+            'taxonomy-posts' => [
+                'class' => TaxonomyPostsWidget::class,
+                'icon' => 'tag',
+                'fields' => [
+                    ['key' => 'title', 'type' => 'text', 'label' => __('Title', 'padangkita'), 'default' => ''],
+                    ['key' => 'count', 'type' => 'number', 'label' => __('Number of items', 'padangkita'), 'min' => 1, 'max' => 10, 'default' => 5],
+                    [
+                        'key' => 'layout',
+                        'type' => 'select',
+                        'label' => __('Layout', 'padangkita'),
+                        'options' => [
+                            ['value' => 'list', 'label' => __('List', 'padangkita')],
+                            ['value' => 'grid', 'label' => __('Grid', 'padangkita')],
+                        ],
+                        'default' => 'list',
+                    ],
+                    ['key' => 'show_thumbnail', 'type' => 'toggle', 'label' => __('Show thumbnails', 'padangkita'), 'default' => true],
+                    [
+                        'key' => 'category_ids',
+                        'type' => 'terms',
+                        'taxonomy' => 'category',
+                        'label' => __('Categories', 'padangkita'),
+                        'help' => __('Select categories to filter by, or leave unchecked for all.', 'padangkita'),
+                    ],
+                    [
+                        'key' => 'tag_ids',
+                        'type' => 'terms',
+                        'taxonomy' => 'post_tag',
+                        'label' => __('Tags', 'padangkita'),
+                        'help' => __('Select tags to filter by, or leave unchecked for all.', 'padangkita'),
+                    ],
+                ],
+            ],
             'weather' => [
                 'class' => WeatherWidget::class,
                 'icon' => 'cloud',
                 'fields' => [
-                    ['key' => 'title', 'type' => 'text', 'label' => __('Title', 'padangkita')],
+                    ['key' => 'title', 'type' => 'text', 'label' => __('Title', 'padangkita'), 'default' => ''],
                     [
                         'key' => 'layout',
                         'type' => 'select',
@@ -50,8 +83,15 @@ final class Blocks
                             ['value' => 'strip', 'label' => __('Full-width strip', 'padangkita')],
                             ['value' => 'list', 'label' => __('List', 'padangkita')],
                         ],
+                        'default' => 'slider',
                     ],
-                    ['key' => 'locations', 'type' => 'places', 'mode' => 'weather', 'label' => __('Locations', 'padangkita')],
+                    [
+                        'key' => 'locations',
+                        'type' => 'places',
+                        'mode' => 'weather',
+                        'label' => __('Locations', 'padangkita'),
+                        'default' => "Padang|-0.9471|100.4172\nSingapura|1.3521|103.8198\nJakarta|-6.2088|106.8456\nSurabaya|-7.2575|112.7521",
+                    ],
                     ['key' => 'allow_custom', 'type' => 'toggle', 'label' => __('Let visitors add places', 'padangkita'), 'default' => true, 'advanced' => true],
                     ['key' => 'show_condition', 'type' => 'toggle', 'label' => __('Show the condition (rain, cloudy...)', 'padangkita'), 'default' => true, 'advanced' => true],
                     [
@@ -71,9 +111,10 @@ final class Blocks
                             ['value' => 'celsius', 'label' => __('Celsius', 'padangkita')],
                             ['value' => 'fahrenheit', 'label' => __('Fahrenheit', 'padangkita')],
                         ],
+                        'default' => 'celsius',
                     ],
-                    ['key' => 'interval', 'type' => 'number', 'label' => __('Seconds per slide', 'padangkita'), 'min' => 3, 'max' => 30, 'advanced' => true],
-                    ['key' => 'cache', 'type' => 'number', 'label' => __('Cache in the visitor browser (minutes)', 'padangkita'), 'min' => 5, 'max' => 1440, 'advanced' => true],
+                    ['key' => 'interval', 'type' => 'number', 'label' => __('Seconds per slide', 'padangkita'), 'min' => 3, 'max' => 30, 'default' => 6, 'advanced' => true],
+                    ['key' => 'cache', 'type' => 'number', 'label' => __('Cache in the visitor browser (minutes)', 'padangkita'), 'min' => 5, 'max' => 1440, 'default' => 30, 'advanced' => true],
                 ],
             ],
             'markets' => [
@@ -114,7 +155,7 @@ final class Blocks
                 'class' => WorldClockWidget::class,
                 'icon' => 'clock',
                 'fields' => [
-                    ['key' => 'title', 'type' => 'text', 'label' => __('Title', 'padangkita')],
+                    ['key' => 'title', 'type' => 'text', 'label' => __('Title', 'padangkita'), 'default' => ''],
                     [
                         'key' => 'layout',
                         'type' => 'select',
@@ -125,8 +166,15 @@ final class Blocks
                             ['value' => 'strip', 'label' => __('Horizontal strip', 'padangkita')],
                             ['value' => 'slider', 'label' => __('Horizontal slider', 'padangkita')],
                         ],
+                        'default' => 'list',
                     ],
-                    ['key' => 'zones', 'type' => 'places', 'mode' => 'clock', 'label' => __('Clocks', 'padangkita')],
+                    [
+                        'key' => 'zones',
+                        'type' => 'places',
+                        'mode' => 'clock',
+                        'label' => __('Clocks', 'padangkita'),
+                        'default' => "WIB|Asia/Jakarta\nWITA|Asia/Makassar\nWIT|Asia/Jayapura",
+                    ],
                     ['key' => 'allow_custom', 'type' => 'toggle', 'label' => __('Let visitors add clocks', 'padangkita'), 'default' => true, 'advanced' => true],
                     ['key' => 'seconds', 'type' => 'toggle', 'label' => __('Show seconds (ticking)', 'padangkita'), 'advanced' => true],
                     ['key' => 'hour24', 'type' => 'toggle', 'label' => __('24-hour format', 'padangkita'), 'default' => true, 'advanced' => true],
@@ -140,6 +188,7 @@ final class Blocks
                             ['value' => 'colon', 'label' => __('Colon (12:30:45)', 'padangkita')],
                             ['value' => 'dot', 'label' => __('Dot (12.30.45)', 'padangkita')],
                         ],
+                        'default' => 'colon',
                     ],
                 ],
             ],
@@ -151,7 +200,6 @@ final class Blocks
         add_filter('block_categories_all', [$this, 'categories']);
         add_action('init', [$this, 'registerBlocks']);
         add_action('enqueue_block_editor_assets', [$this, 'editorAssets']);
-        add_action('enqueue_block_assets', [$this, 'editorStyles']);
         add_filter('widget_types_to_hide_from_legacy_widget_block', [$this, 'hideLegacyWidgets']);
         add_action('admin_enqueue_scripts', [$this, 'classicAssets'], 20);
         add_action('customize_controls_enqueue_scripts', [$this, 'classicAssets'], 20);
@@ -174,12 +222,21 @@ final class Blocks
 
     public function registerBlocks(): void
     {
+        $cssFile = get_theme_file_path('assets/css/editor.css');
+        wp_register_style(
+            'padangkita-editor-widgets',
+            get_theme_file_uri('assets/css/editor.css'),
+            [],
+            is_readable($cssFile) ? (string) filemtime($cssFile) : null
+        );
+
         foreach ($this->definitions() as $slug => $definition) {
             $attributes = [];
             foreach ($definition['fields'] as $field) {
                 $type = match ($field['type']) {
                     'number' => 'number',
                     'toggle' => 'boolean',
+                    'terms' => 'array',
                     default => 'string',
                 };
                 $attributes[(string) $field['key']] = ['type' => $type]
@@ -189,6 +246,7 @@ final class Blocks
                 'api_version' => 3,
                 'attributes' => $attributes,
                 'category' => 'padangkita',
+                'editor_style' => 'padangkita-editor-widgets',
                 'render_callback' => fn (array $attrs): string => $this->render($definition['class'], $attrs),
             ]);
         }
@@ -226,6 +284,13 @@ final class Blocks
                 'fields' => $definition['fields'],
             ];
         }
+        $cssFile = get_theme_file_path('assets/css/editor.css');
+        wp_enqueue_style(
+            'padangkita-editor-widgets',
+            get_theme_file_uri('assets/css/editor.css'),
+            [],
+            is_readable($cssFile) ? (string) filemtime($cssFile) : null
+        );
         wp_enqueue_script(
             'padangkita-blocks',
             get_theme_file_uri('assets/js/blocks.js'),
@@ -247,6 +312,13 @@ final class Blocks
      */
     public function classicAssets(): void
     {
+        $file = get_theme_file_path('assets/css/editor.css');
+        wp_enqueue_style(
+            'padangkita-editor-widgets',
+            get_theme_file_uri('assets/css/editor.css'),
+            [],
+            is_readable($file) ? (string) filemtime($file) : null
+        );
         if (!wp_script_is('padangkita-admin', 'enqueued')) {
             return;
         }
@@ -257,34 +329,6 @@ final class Blocks
             'before'
         );
         wp_enqueue_script('wp-api-fetch');
-        $file = get_theme_file_path('assets/css/editor.css');
-        wp_enqueue_style(
-            'padangkita-editor-widgets',
-            get_theme_file_uri('assets/css/editor.css'),
-            [],
-            is_readable($file) ? (string) filemtime($file) : null
-        );
-    }
-
-    public function editorStyles(): void
-    {
-        if (!is_admin()) {
-            return;
-        }
-        $file = get_theme_file_path('assets/css/editor.css');
-        wp_enqueue_style(
-            'padangkita-editor-widgets',
-            get_theme_file_uri('assets/css/editor.css'),
-            [],
-            is_readable($file) ? (string) filemtime($file) : null
-        );
-        $markets = get_theme_file_path('assets/css/markets.css');
-        wp_enqueue_style(
-            'padangkita-markets',
-            get_theme_file_uri('assets/css/markets.css'),
-            [],
-            is_readable($markets) ? (string) filemtime($markets) : null
-        );
     }
 
     /**

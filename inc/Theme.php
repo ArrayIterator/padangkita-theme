@@ -58,6 +58,16 @@ final class Theme
         add_theme_support('automatic-feed-links');
         add_theme_support('responsive-embeds');
         add_theme_support('align-wide');
+        add_theme_support('editor-styles');
+        $editorStyles = ['style.css', 'assets/css/editor.css'];
+        $manifestPath = get_theme_file_path('dist/.vite/manifest.json');
+        if (is_readable($manifestPath)) {
+            $manifest = json_decode((string) file_get_contents($manifestPath), true);
+            if (is_array($manifest) && isset($manifest['src/css/app.css']['file']) && is_string($manifest['src/css/app.css']['file'])) {
+                $editorStyles[] = 'dist/' . $manifest['src/css/app.css']['file'];
+            }
+        }
+        add_editor_style($editorStyles);
         add_theme_support('customize-selective-refresh-widgets');
         add_theme_support('custom-logo', [
             'height' => 80,

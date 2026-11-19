@@ -411,6 +411,10 @@ document.querySelectorAll<HTMLElement>('[data-pagination-mode]').forEach((naviga
   if (!link || !feed) return;
 
   let loading = false;
+  const MAX_INFINITE_LOADS = 5;
+  let infiniteLoadsCount = 0;
+  let autoScrollActive = navigation.dataset.paginationMode === 'infinite';
+  let infiniteObserver: IntersectionObserver | null = null;
   const savedCards = new WeakMap<HTMLElement, HTMLElement>();
   const cardObserver = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -438,7 +442,7 @@ document.querySelectorAll<HTMLElement>('[data-pagination-mode]').forEach((naviga
   const observeCards = (cards: Element[]): void => cards.forEach((card) => cardObserver?.observe(card));
   observeCards(Array.from(feed.children));
 
-  const loadNext = async (): Promise<void> => {
+  const loadNext = async (isAutoScroll = false): Promise<void> => {
     if (loading || link.hidden) return;
     loading = true;
     const url = link.href;
@@ -466,6 +470,16 @@ document.querySelectorAll<HTMLElement>('[data-pagination-mode]').forEach((naviga
       const nextLink = doc.querySelector<HTMLAnchorElement>('[data-load-more]');
       if (nextLink) {
         link.href = nextLink.href;
+        if (isAutoScroll) {
+          infiniteLoadsCount++;
+          if (infiniteLoadsCount >= MAX_INFINITE_LOADS) {
+            autoScrollActive = false;
+            infiniteObserver?.disconnect();
+            navigation.dataset.paginationMode = 'next-page';
+            link.classList.add('pagination__next-page-btn');
+            link.textContent = link.dataset.nextText || 'Lihat Halaman Berikutnya ›';
+          }
+        }
       } else {
         link.hidden = true;
       }
@@ -476,23 +490,30 @@ document.querySelectorAll<HTMLElement>('[data-pagination-mode]').forEach((naviga
     } finally {
       link.removeAttribute('aria-busy');
       loading = false;
-      if (navigation.dataset.paginationMode === 'infinite' && !link.hidden) {
+      if (autoScrollActive && !link.hidden) {
         const bounds = link.getBoundingClientRect();
         if (bounds.top < window.innerHeight + 300 && bounds.bottom > -300) {
-          window.setTimeout(() => { void loadNext(); }, 0);
+          window.setTimeout(() => { void loadNext(true); }, 0);
         }
       }
     }
   };
   link.addEventListener('click', (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!autoScrollActive && infiniteLoadsCount >= MAX_INFINITE_LOADS) {
+      window.location.assign(link.href);
+      return;
+    }
     event.preventDefault();
-    void loadNext();
+    void loadNext(false);
   });
-  if (navigation.dataset.paginationMode === 'infinite' && 'IntersectionObserver' in window) {
-    new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) void loadNext();
-    }, { rootMargin: '300px' }).observe(link);
+  if (autoScrollActive && 'IntersectionObserver' in window) {
+    infiniteObserver = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting) && autoScrollActive) {
+        void loadNext(true);
+      }
+    }, { rootMargin: '300px' });
+    infiniteObserver.observe(link);
   }
 });
 
@@ -1462,13 +1483,18 @@ async function loadPlaceSnapshots(
   return snapshots;
 }
 
-document.querySelectorAll<HTMLElement>('[data-weather-widget]').forEach((root) => {
-  const trackQuery = root.querySelector<HTMLElement>('[data-weather-widget-track]');
-  const iconTemplate = root.querySelector<SVGElement>('[data-weather-widget-icon] svg');
-  if (!trackQuery || !iconTemplate) {
-    return;
-  }
-  const track: HTMLElement = trackQuery;
+function initWeatherWidgets(context: Document | HTMLElement = document): void {
+  context.querySelectorAll<HTMLElement>('[data-weather-widget]').forEach((root) => {
+    if (root.dataset.weatherWidgetInit === 'true') {
+      return;
+    }
+    root.dataset.weatherWidgetInit = 'true';
+    const trackQuery = root.querySelector<HTMLElement>('[data-weather-widget-track]');
+    const iconTemplate = root.querySelector<SVGElement>('[data-weather-widget-icon] svg');
+    if (!trackQuery || !iconTemplate) {
+      return;
+    }
+    const track: HTMLElement = trackQuery;
 
   const fahrenheit = root.dataset.unit === 'fahrenheit';
   const preload = root.dataset.preload !== 'false';
@@ -1503,6 +1529,10 @@ document.querySelectorAll<HTMLElement>('[data-weather-widget]').forEach((root) =
   if (scrolls) {
     enableDragScroll(track, () => stopAutoplay());
   }
+
+  document.querySelectorAll<HTMLElement>('.homepage-highlights--slider .story-widget__list').forEach((highlightsTrack) => {
+    enableDragScroll(highlightsTrack);
+  });
 
   const places = (): WidgetPlace[] => [...basePlaces, ...customPlaces.map((place) => ({ ...place, custom: true }))];
   const weatherKey = (place: WidgetPlace): string =>
@@ -1795,8 +1825,12 @@ document.querySelectorAll<HTMLElement>('[data-weather-widget]').forEach((root) =
     root.append(footer);
   }
 
-  build();
-});
+    build();
+  });
+}
+
+initWeatherWidgets();
+(window as unknown as { padangkitaInitWeatherWidgets?: typeof initWeatherWidgets }).padangkitaInitWeatherWidgets = initWeatherWidgets;
 
 const worldClockKey = 'padangkita:world-clock-zones';
 
@@ -1821,9 +1855,12 @@ function isValidTimeZone(zone: string): boolean {
   }
 }
 
-const worldClockLists = document.querySelectorAll<HTMLElement>('[data-world-clock]');
-
-if (worldClockLists.length > 0) {
+function initWorldClocks(context: Document | HTMLElement = document): void {
+  const worldClockLists = context.querySelectorAll<HTMLElement>('[data-world-clock]:not([data-world-clock-init])');
+  if (worldClockLists.length === 0) {
+    return;
+  }
+  worldClockLists.forEach((l) => { l.dataset.worldClockInit = 'true'; });
   const language = document.documentElement.lang || undefined;
   const clocks = Array.from(worldClockLists).map((list) => {
     const seconds = list.dataset.seconds === 'true';
@@ -1966,6 +2003,32 @@ if (worldClockLists.length > 0) {
 
   document.addEventListener('visibilitychange', scheduleWorldClocks);
   scheduleWorldClocks();
+}
+
+initWorldClocks();
+(window as unknown as { padangkitaInitWorldClocks?: typeof initWorldClocks }).padangkitaInitWorldClocks = initWorldClocks;
+
+if (typeof MutationObserver !== 'undefined' && typeof document !== 'undefined') {
+  const domObserver = new MutationObserver((mutations) => {
+    let hasNew = false;
+    for (const m of mutations) {
+      if (m.addedNodes.length > 0) {
+        hasNew = true;
+        break;
+      }
+    }
+    if (hasNew) {
+      initWeatherWidgets();
+      initWorldClocks();
+    }
+  });
+  if (document.body) {
+    domObserver.observe(document.body, { childList: true, subtree: true });
+  } else {
+    document.addEventListener('DOMContentLoaded', () => {
+      domObserver.observe(document.body, { childList: true, subtree: true });
+    });
+  }
 }
 
 const installDialog = document.querySelector<HTMLElement>('[data-pwa-install]');
@@ -2459,4 +2522,33 @@ document.querySelectorAll<HTMLElement>('[data-markets-widget]').forEach((root) =
       }
     }, Math.max(refreshMs, cacheMs));
   }
+});
+
+document.querySelectorAll<HTMLElement>('[data-highlights-widget]').forEach((root) => {
+  const track = root.querySelector<HTMLElement>('[data-highlights-track]')
+    ?? root.querySelector<HTMLElement>('.story-widget__list');
+  if (!track) {
+    return;
+  }
+  if (root.dataset.layout === 'slider') {
+    enableDragScroll(track);
+  }
+
+  const step = (direction: number): void => {
+    const item = track.querySelector<HTMLElement>('.story-widget__item');
+    const stride = item ? item.offsetWidth + 14 : 260;
+    track.scrollBy({
+      left: direction * stride,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+  };
+
+  root.querySelector('[data-highlights-prev]')?.addEventListener('click', (event) => {
+    event.preventDefault();
+    step(-1);
+  });
+  root.querySelector('[data-highlights-next]')?.addEventListener('click', (event) => {
+    event.preventDefault();
+    step(1);
+  });
 });

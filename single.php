@@ -5,9 +5,8 @@
 declare(strict_types=1);
 
 get_header();
-$hasSidebar = is_active_sidebar('news-sidebar') || is_active_sidebar('sticky-news-sidebar');
 ?>
-<div class="content-layout content-layout--article<?php echo $hasSidebar ? '' : ' content-layout--no-sidebar'; ?>">
+    <div class="content-layout content-layout--article">
     <div class="single-content">
         <?php
 if (have_posts()) :

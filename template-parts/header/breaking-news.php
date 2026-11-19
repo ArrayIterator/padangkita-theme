@@ -67,6 +67,7 @@ $tickerPaused = isset($_COOKIE['padangkita_ticker_paused']) && $_COOKIE['padangk
                     <li<?php echo $tickerIndex > 0 ? ' aria-hidden="true"' : ''; ?>>
                         <a
                             href="<?php echo esc_url(get_permalink($breakingPost)); ?>"
+                            title="<?php echo esc_attr(get_the_title($breakingPost)); ?>"
                             <?php echo $tickerIndex > 0 ? 'tabindex="-1"' : ''; ?>
                         >
                             <?php echo esc_html(get_the_title($breakingPost)); ?>

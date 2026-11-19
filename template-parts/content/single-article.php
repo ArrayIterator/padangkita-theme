@@ -79,9 +79,9 @@ $featuredImageLink = in_array($featuredImageLink, ['post', 'image', 'none'], tru
                 $imageUrl = wp_get_attachment_image_url($imageId, 'full');
                 if ($featuredImageLink === 'post') :
                     ?>
-                    <a href="<?php the_permalink(); ?>"><?php echo wp_kses_post($image); ?></a>
+                    <a href="<?php the_permalink(); ?>" title="<?php echo esc_attr(get_the_title()); ?>"><?php echo wp_kses_post($image); ?></a>
                 <?php elseif ($featuredImageLink === 'image' && is_string($imageUrl) && $imageUrl !== '') : ?>
-                    <a href="<?php echo esc_url($imageUrl); ?>"><?php echo wp_kses_post($image); ?></a>
+                    <a href="<?php echo esc_url($imageUrl); ?>" title="<?php echo esc_attr(get_the_title()); ?>"><?php echo wp_kses_post($image); ?></a>
                 <?php else : ?>
                     <?php echo wp_kses_post($image); ?>
                 <?php endif; ?>

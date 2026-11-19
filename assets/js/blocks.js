@@ -494,6 +494,96 @@
       }) : null);
   }
 
+  function TermsField(props) {
+    var selectRef = useRef(null);
+    var route = props.field.taxonomy === 'post_tag' ? 'tags' : 'categories';
+    var selectedIds = Array.isArray(props.value)
+      ? props.value.map(Number)
+      : String(props.value || '').split(',').map(Number).filter(Boolean);
+
+    var loadedTermsState = useState([]);
+    var loadedTerms = loadedTermsState[0];
+    var setLoadedTerms = loadedTermsState[1];
+
+    useEffect(function () {
+      if (selectedIds.length > 0 && wp.apiFetch) {
+        wp.apiFetch({ path: '/wp/v2/' + route + '?include=' + selectedIds.join(',') + '&per_page=100' })
+          .then(function (res) {
+            if (Array.isArray(res)) {
+              setLoadedTerms(res);
+            }
+          })
+          .catch(function () {});
+      }
+    }, []);
+
+    useEffect(function () {
+      var select = selectRef.current;
+      if (!select || !window.jQuery || typeof window.jQuery.fn.select2 !== 'function') {
+        return;
+      }
+      var $select = window.jQuery(select);
+      if ($select.data('select2')) {
+        $select.select2('destroy');
+      }
+
+      $select.select2({
+        allowClear: true,
+        dropdownCssClass: 'padangkita-select2-dropdown',
+        placeholder: props.field.label || '',
+        width: '100%',
+        ajax: {
+          url: function () {
+            var root = window.wpApiSettings ? window.wpApiSettings.root : '/wp-json/';
+            return root + 'wp/v2/' + route;
+          },
+          dataType: 'json',
+          delay: 250,
+          headers: window.wpApiSettings ? { 'X-WP-Nonce': window.wpApiSettings.nonce } : {},
+          data: function (params) {
+            return {
+              search: params.term || '',
+              page: params.page || 1,
+              per_page: 10,
+              _fields: 'id,name'
+            };
+          },
+          processResults: function (data) {
+            return {
+              results: (Array.isArray(data) ? data : []).map(function (item) {
+                return { id: item.id, text: item.name };
+              })
+            };
+          }
+        }
+      });
+
+      $select.on('change', function () {
+        var vals = $select.val();
+        props.onChange(Array.isArray(vals) ? vals.map(Number) : []);
+      });
+
+      return function () {
+        if ($select.data('select2')) {
+          $select.select2('destroy');
+        }
+      };
+    }, [route, loadedTerms]);
+
+    return el('div', { className: 'padangkita-field' },
+      el('span', { className: 'padangkita-field__label' }, props.field.label),
+      props.field.help ? el('span', { className: 'components-base-control__help', style: { marginBottom: '0.4rem', display: 'block', fontSize: '0.78rem', color: '#646970' } }, props.field.help) : null,
+      el('select', {
+        ref: selectRef,
+        className: 'widefat padangkita-term-select',
+        multiple: true,
+        style: { width: '100%' }
+      }, loadedTerms.map(function (item) {
+        return el('option', { key: item.id, value: item.id, selected: true }, item.name);
+      }))
+    );
+  }
+
   function control(field, attrs, set) {
     var value = attrs[field.key];
     var common = { key: field.key, label: field.label, help: field.help, __nextHasNoMarginBottom: true };
@@ -504,6 +594,9 @@
     };
     if (field.type === 'places') {
       return el(PlacesField, { key: field.key, field: field, value: value, onChange: change });
+    }
+    if (field.type === 'terms') {
+      return el(TermsField, { key: field.key, field: field, value: value, onChange: change });
     }
     if (field.type === 'markets') {
       return el(MarketsField, { key: field.key, field: field, value: value, attrs: attrs, setAttributes: set, onChange: change });
@@ -628,7 +721,7 @@
       keywords: ['padangkita', 'widget'],
       supports: { html: false },
       attributes: def.fields.reduce(function (all, f) {
-        all[f.key] = { type: f.type === 'number' ? 'number' : f.type === 'toggle' ? 'boolean' : 'string' };
+        all[f.key] = { type: f.type === 'number' ? 'number' : f.type === 'toggle' ? 'boolean' : f.type === 'terms' ? 'array' : 'string' };
         if (f.default !== undefined) {
           all[f.key].default = f.default;
         }
@@ -638,7 +731,15 @@
       edit: function (props) {
         var blockProps = wp.blockEditor.useBlockProps();
         var set = props.setAttributes;
+        var inspector = wp.blockEditor.InspectorControls ? el(wp.blockEditor.InspectorControls, null,
+          el(C.PanelBody, { title: def.title, initialOpen: true },
+            main.map(function (f) { return control(f, props.attributes, set); }),
+            more.length ? el('div', { style: { marginTop: '1rem' } },
+              el('strong', { style: { display: 'block', marginBottom: '0.5rem' } }, t.moreSettings || 'More settings'),
+              more.map(function (f) { return control(f, props.attributes, set); })) : null)) : null;
+
         return el('div', blockProps,
+          inspector,
           props.isSelected ? el('div', { className: 'padangkita-block-settings' },
             el('strong', { className: 'padangkita-block-settings__title' }, def.title),
             main.map(function (f) { return control(f, props.attributes, set); }),

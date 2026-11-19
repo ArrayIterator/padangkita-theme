@@ -21,7 +21,7 @@ if (!in_array($mode, ['load-more', 'infinite'], true)) {
 if ($page < $total) :
     ?>
     <nav class="pagination" data-pagination-mode="<?php echo esc_attr($mode); ?>">
-        <a class="page-numbers" data-load-more href="<?php echo esc_url(get_pagenum_link($page + 1)); ?>">
+        <a class="page-numbers" data-load-more href="<?php echo esc_url(get_pagenum_link($page + 1)); ?>" data-next-text="<?php esc_attr_e('Lihat Halaman Berikutnya ›', 'padangkita'); ?>">
             <?php esc_html_e('Load more news', 'padangkita'); ?>
         </a>
         <span class="screen-reader-text" data-load-status data-loaded-text="<?php esc_attr_e('More news loaded.', 'padangkita'); ?>" aria-live="polite"></span>

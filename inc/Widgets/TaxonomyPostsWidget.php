@@ -1,14 +1,22 @@
 <?php
 /**
- * Base widget for stories selected by a category or tag.
+ * Widget for stories selected by categories and/or tags.
  */
 declare(strict_types=1);
 
 namespace PadangKita\Widgets;
 
-abstract class TaxonomyPostsWidget extends AbstractStoryWidget
+final class TaxonomyPostsWidget extends AbstractStoryWidget
 {
-    abstract protected function taxonomy(): string;
+    public function __construct()
+    {
+        parent::__construct(
+            'padangkita_taxonomy_posts',
+            __('Padangkita: Posts by Category or Tag', 'padangkita'),
+            __('Filter news by one or more categories and tags.', 'padangkita'),
+            __('Category and Tag News', 'padangkita')
+        );
+    }
 
     protected function getPosts(int $count, array $instance): array
     {
@@ -22,24 +30,45 @@ abstract class TaxonomyPostsWidget extends AbstractStoryWidget
             'orderby' => $this->queryOrderBy($instance['orderby'] ?? 'date'),
             'order' => ($instance['order'] ?? 'DESC') === 'ASC' ? 'ASC' : 'DESC',
         ];
-        $taxQuery = ['relation' => 'AND'];
-        if ($categoryIds !== []) {
-            $taxQuery[] = [
-                'taxonomy' => 'category',
-                'field' => 'term_id',
-                'terms' => $categoryIds,
-                'operator' => 'IN',
+
+        $taxQuery = [];
+        if ($categoryIds !== [] && $tagIds !== []) {
+            $taxQuery = [
+                'relation' => 'OR',
+                [
+                    'taxonomy' => 'category',
+                    'field' => 'term_id',
+                    'terms' => $categoryIds,
+                    'operator' => 'IN',
+                ],
+                [
+                    'taxonomy' => 'post_tag',
+                    'field' => 'term_id',
+                    'terms' => $tagIds,
+                    'operator' => 'IN',
+                ],
+            ];
+        } elseif ($categoryIds !== []) {
+            $taxQuery = [
+                [
+                    'taxonomy' => 'category',
+                    'field' => 'term_id',
+                    'terms' => $categoryIds,
+                    'operator' => 'IN',
+                ],
+            ];
+        } elseif ($tagIds !== []) {
+            $taxQuery = [
+                [
+                    'taxonomy' => 'post_tag',
+                    'field' => 'term_id',
+                    'terms' => $tagIds,
+                    'operator' => 'IN',
+                ],
             ];
         }
-        if ($tagIds !== []) {
-            $taxQuery[] = [
-                'taxonomy' => 'post_tag',
-                'field' => 'term_id',
-                'terms' => $tagIds,
-                'operator' => 'IN',
-            ];
-        }
-        if (count($taxQuery) > 1) {
+
+        if ($taxQuery !== []) {
             $queryArgs['tax_query'] = $taxQuery;
         }
 
@@ -48,12 +77,8 @@ abstract class TaxonomyPostsWidget extends AbstractStoryWidget
 
     protected function renderSpecificForm(array $instance): void
     {
-        $categoryIds = $this->termIds(
-            $instance['category_ids'] ?? ($this->taxonomy() === 'category' ? [$instance['term_id'] ?? 0] : [])
-        );
-        $tagIds = $this->termIds(
-            $instance['tag_ids'] ?? ($this->taxonomy() === 'post_tag' ? [$instance['term_id'] ?? 0] : [])
-        );
+        $categoryIds = $this->termIds($instance['category_ids'] ?? []);
+        $tagIds = $this->termIds($instance['tag_ids'] ?? []);
         $this->renderTermField('category_ids', 'category', __('Categories', 'padangkita'), $categoryIds);
         $this->renderTermField('tag_ids', 'post_tag', __('Tags', 'padangkita'), $tagIds);
         ?>
@@ -65,14 +90,10 @@ abstract class TaxonomyPostsWidget extends AbstractStoryWidget
 
     protected function sanitizeSpecificInstance(array $newInstance): array
     {
-        $categoryIds = $this->termIds(
-            $newInstance['category_ids'] ?? ($this->taxonomy() === 'category' ? [$newInstance['term_id'] ?? 0] : [])
-        );
-        $tagIds = $this->termIds(
-            $newInstance['tag_ids'] ?? ($this->taxonomy() === 'post_tag' ? [$newInstance['term_id'] ?? 0] : [])
-        );
-
-        return ['category_ids' => $categoryIds, 'tag_ids' => $tagIds];
+        return [
+            'category_ids' => $this->termIds($newInstance['category_ids'] ?? []),
+            'tag_ids' => $this->termIds($newInstance['tag_ids'] ?? []),
+        ];
     }
 
     /**
@@ -81,6 +102,9 @@ abstract class TaxonomyPostsWidget extends AbstractStoryWidget
      */
     private function termIds($value): array
     {
+        if (is_string($value)) {
+            $value = explode(',', $value);
+        }
         if (!is_array($value)) {
             $value = [$value];
         }

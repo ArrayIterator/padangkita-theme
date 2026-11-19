@@ -12,7 +12,31 @@ use PadangKita\Icons\Icon;
 
 final class WeatherWidget extends \WP_Widget
 {
-    private const DEFAULT_LOCATIONS = "Padang|-0.9471|100.4172\nJakarta|-6.2088|106.8456\nMedan|3.5952|98.6722";
+    private const DEFAULT_LOCATIONS = "Padang|-0.9471|100.4172\nSingapura|1.3521|103.8198\nJakarta|-6.2088|106.8456\nSurabaya|-7.2575|112.7521";
+
+    public static function isEditor(): bool
+    {
+        if (is_admin()) {
+            return true;
+        }
+        if (defined('REST_REQUEST') && REST_REQUEST) {
+            return true;
+        }
+        if (defined('IFRAME_REQUEST') && IFRAME_REQUEST) {
+            return true;
+        }
+        if (function_exists('is_customize_preview') && is_customize_preview()) {
+            return true;
+        }
+        if (!empty($_GET['legacy-widget-preview'])) {
+            return true;
+        }
+        if (isset($_REQUEST['context']) && $_REQUEST['context'] === 'edit') {
+            return true;
+        }
+
+        return false;
+    }
 
     public function __construct()
     {
@@ -108,15 +132,16 @@ final class WeatherWidget extends \WP_Widget
         if (is_string($title) && $title !== '') {
             echo ($args['before_title'] ?? '') . esc_html($title) . ($args['after_title'] ?? '');
         }
+        $isEditor = self::isEditor();
         ?>
         <div
-            class="weather-widget weather-widget--<?php echo esc_attr($layout); ?><?php echo $preload && !is_admin() ? ' is-preloading' : ''; ?>"
+            class="weather-widget weather-widget--<?php echo esc_attr($layout); ?><?php echo $preload && !$isEditor ? ' is-preloading' : ''; ?>"
             data-weather-widget
             data-layout="<?php echo esc_attr($layout); ?>"
             data-unit="<?php echo ($instance['unit'] ?? 'celsius') === 'fahrenheit' ? 'fahrenheit' : 'celsius'; ?>"
             data-cache="<?php echo esc_attr((string) min(1440, max(5, absint($instance['cache'] ?? 30)))); ?>"
             data-preload="<?php echo $preload ? 'true' : 'false'; ?>"
-            aria-busy="<?php echo $preload && !is_admin() ? 'true' : 'false'; ?>"
+            aria-busy="<?php echo $preload && !$isEditor ? 'true' : 'false'; ?>"
             data-interval="<?php echo esc_attr((string) min(30, max(3, absint($instance['interval'] ?? 6)))); ?>"
             data-show-condition="<?php echo !empty($instance['show_condition']) ? 'true' : 'false'; ?>"
             data-custom="<?php echo !empty($instance['allow_custom']) ? 'true' : 'false'; ?>"
@@ -125,18 +150,43 @@ final class WeatherWidget extends \WP_Widget
             data-conditions="<?php echo esc_attr((string) wp_json_encode(self::conditionLabels())); ?>"
             data-i18n="<?php echo esc_attr((string) wp_json_encode($i18n)); ?>"
         >
+            <?php if (!$isEditor) : ?>
             <div class="weather-widget__preloader" role="status" aria-live="polite">
                 <span class="weather-widget__spinner" aria-hidden="true"></span>
                 <span><?php esc_html_e('Loading weather…', 'padangkita'); ?></span>
             </div>
+            <?php endif; ?>
             <div class="weather-widget__track" data-weather-widget-track>
-                <?php foreach ($locations as $location) : ?>
-                    <article class="weather-widget__item">
-                        <span class="weather-widget__icon" data-weather-widget-icon aria-hidden="true">
-                            <?php echo Icon::render('material:cloud'); ?>
+                <?php
+                $displayLocations = ($isEditor && $layout === 'slider') ? [$locations[0]] : $locations;
+                foreach ($displayLocations as $location) :
+                    ?>
+                    <article class="weather-widget__item"<?php echo $isEditor ? ' style="background: linear-gradient(135deg, #1f3147, #0f1a26) !important; border-radius: 10px !important; color: #ffffff !important; display: flex !important; align-items: center !important; gap: 0.85rem !important; padding: 0.8rem 1rem !important; min-height: 4.6rem !important; width: 100% !important; box-sizing: border-box !important; text-align: start !important; font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif !important;"' : ''; ?>>
+                        <span class="weather-widget__icon" data-weather-widget-icon aria-hidden="true"<?php echo $isEditor ? ' style="display: inline-flex !important; flex: 0 0 2.2rem !important; width: 2.2rem !important; height: 2.2rem !important; align-items: center !important; justify-content: center !important; overflow: visible !important;"' : ''; ?>>
+                            <?php if ($isEditor) : ?>
+                                <svg class="icon icon-material-cloud" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width: 2.2rem !important; height: 2.2rem !important; display: block !important; flex-shrink: 0 !important; color: #ffffff !important; fill: #ffffff !important;">
+                                    <use href="<?php echo esc_url(Icon::materialSpriteUrl()); ?>#material-cloud" x="0" y="0" width="24" height="18"></use>
+                                    <g class="weather-drizzle-drops" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="2.2">
+                                        <path d="M7 17 5.5 21"></path>
+                                        <path d="M12.5 17.5 11 22"></path>
+                                        <path d="M18 17 16.5 21"></path>
+                                    </g>
+                                </svg>
+                            <?php else : ?>
+                                <?php echo Icon::render('material:cloud'); ?>
+                            <?php endif; ?>
                         </span>
-                        <span class="weather-widget__place"><?php echo esc_html($location['name']); ?></span>
-                        <span class="weather-widget__temp">--°</span>
+                        <span class="weather-widget__info"<?php echo $isEditor ? ' style="display: flex !important; flex-direction: column !important; gap: 0.2rem !important; flex: 1 1 auto !important; min-width: 0 !important; text-align: start !important;"' : ''; ?>>
+                            <span class="weather-widget__place"<?php echo $isEditor ? ' style="color: #ffffff !important; font-size: 1rem !important; font-weight: 750 !important; line-height: 1.25 !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"' : ''; ?>><?php echo esc_html($location['name']); ?></span>
+                            <span class="weather-widget__condition"<?php echo $isEditor ? ' style="color: rgba(255, 255, 255, 0.85) !important; font-size: 0.8rem !important; line-height: 1.2 !important;"' : ''; ?>><?php
+                                if ($isEditor) {
+                                    echo esc_html__('Gerimis', 'padangkita');
+                                } elseif (!empty($instance['show_condition'])) {
+                                    echo esc_html__('Weather', 'padangkita');
+                                }
+                            ?></span>
+                        </span>
+                        <span class="weather-widget__temp"<?php echo $isEditor ? ' style="color: #ffffff !important; font-size: 1.6rem !important; font-weight: 800 !important; line-height: 1 !important; margin-left: auto !important; flex-shrink: 0 !important;"' : ''; ?>><?php echo $isEditor ? '26°' : '--°'; ?></span>
                     </article>
                 <?php endforeach; ?>
             </div>
