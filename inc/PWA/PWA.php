@@ -30,6 +30,17 @@ final class PWA
             'index.php?padangkita_service_worker=1',
             'top'
         );
+
+        add_filter('redirect_canonical', function ($redirect_url) {
+            $allowed = [
+                'padangkita-manifest.webmanifest',
+                'padangkita-sw.js'
+            ];
+            if (isset($_SERVER['REQUEST_URI']) && in_array(ltrim($_SERVER['REQUEST_URI'], '/', ), $allowed)) {
+                return false;
+            }
+            return $redirect_url;
+        });
     }
 
     /**
@@ -97,10 +108,19 @@ final class PWA
             }
             [$url, $width, $height] = $source;
             $mime = (string) get_post_mime_type($id);
+            $extension = pathinfo($url, PATHINFO_EXTENSION);
+            if ($extension === '') {
+                $extension = 'png';
+            }
+            if ($extension === 'jpg') {
+                $extension = 'jpeg';
+            }
+            $default_type = 'image/'. $extension;
+            $type = $mime ? $mime : $default_type;
             $screenshots[] = [
                 'src' => (string) $url,
                 'sizes' => $width . 'x' . $height,
-                'type' => $mime !== '' ? $mime : 'image/png',
+                'type' => $type,
                 'form_factor' => $width >= $height ? 'wide' : 'narrow',
                 'label' => sprintf(
                     /* translators: 1: app name, 2: screenshot number. */
@@ -144,6 +164,18 @@ final class PWA
             (string) get_theme_mod('padangkita_pwa_background_color', '#FFFFFF')
         );
         $screenshots = $this->screenshots();
+        $extension = pathinfo($iconPath, PATHINFO_EXTENSION);
+        if ($extension === '') {
+            $extension = 'png';
+        }
+        if ($extension === 'jpg') {
+            $extension = 'jpeg';
+        }
+        if ($extension === 'svg') {
+            $extension = 'svg+xml';
+        }
+        $default_type = 'image/'. $extension;
+        $iconType = $iconType ? $iconType : $default_type;
         $manifest = [
             'id' => home_url('/'),
             'name' => $name !== '' ? $name : get_bloginfo('name'),

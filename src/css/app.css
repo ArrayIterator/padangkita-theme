@@ -56,7 +56,8 @@
   gap: 0.55rem;
   justify-content: start;
   margin-bottom: 1.5rem;
-  max-width: 72ch;
+  /* max-width: 72ch; */
+  max-width: 100%;
 }
 
 .home-featured-area {
@@ -200,7 +201,8 @@
 .article-related,
 .article-after-widgets {
   margin-block: 2rem;
-  max-width: 72ch;
+  /* max-width: 72ch; */
+  max-width: 100%;
 }
 
 .article-related h2 {
@@ -255,7 +257,8 @@
 .comments-area {
   margin-top: 2rem;
   margin-bottom: 2rem;
-  max-width: 72ch;
+  /* max-width: 72ch; */
+  max-width: 100%;
 }
 
 .facebook-comments__box {
@@ -734,6 +737,7 @@ body.admin-bar {
   flex-wrap: nowrap;
   min-width: 100%;
   width: max-content;
+  justify-content: flex-end;
 }
 
 .primary-navigation__overflow {
@@ -1833,7 +1837,8 @@ section.category-block {
   font-family: var(--theme-font-family, system-ui, sans-serif);
   font-size: var(--article-font-size, 16px);
   line-height: 1.9;
-  max-width: 72ch;
+  /* max-width: 72ch; */
+  max-width: 100%;
   text-align: start;
 }
 
@@ -1883,7 +1888,8 @@ section.category-block {
   gap: 1rem;
   margin-top: 2.5rem;
   margin-bottom: 2.5rem;
-  max-width: 72ch;
+  /* max-width: 72ch; */
+  max-width: 100%;
   padding-top: 1.25rem;
 }
 
