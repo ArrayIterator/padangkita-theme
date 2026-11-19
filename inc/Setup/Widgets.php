@@ -72,6 +72,8 @@ final class Widgets
             'content-bottom' => __('Global: Above Footer', 'padangkita'),
             'news-sidebar' => __('News Sidebar (posts, archives, search and blog; not pages)', 'padangkita'),
             'sticky-news-sidebar' => __('Sticky News Sidebar', 'padangkita'),
+            'page-sidebar' => __('Page Sidebar (static pages with sidebar template)', 'padangkita'),
+            'sticky-page-sidebar' => __('Sticky Page Sidebar', 'padangkita'),
             'footer-one' => __('Footer Column One', 'padangkita'),
             'footer-two' => __('Footer Column Two', 'padangkita'),
         ];

@@ -1,12 +1,13 @@
 <?php
 /**
- * Static page template.
+ * Static page template – with sidebar.
  */
 declare(strict_types=1);
 
 get_header();
+$hasSidebar = is_active_sidebar('page-sidebar') || is_active_sidebar('sticky-page-sidebar');
 ?>
-<div class="content-layout content-layout--article content-layout--no-sidebar">
+<div class="content-layout content-layout--article<?php echo $hasSidebar ? '' : ' content-layout--no-sidebar'; ?>">
     <div class="single-content">
         <?php if (have_posts()) : ?>
             <?php while (have_posts()) : ?>
@@ -18,6 +19,7 @@ get_header();
             <?php endwhile; ?>
         <?php endif; ?>
     </div>
+    <?php get_sidebar('page'); ?>
 </div>
 <?php
 get_footer();
