@@ -1,0 +1,182 @@
+@import "select2/dist/css/select2.min.css";
+
+.padangkita-term-select {
+  width: 100%;
+}
+
+.padangkita-menu-icon-picker {
+  align-items: center;
+  display: inline-flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.padangkita-menu-icon-preview .icon {
+  fill: currentColor;
+  height: 20px;
+  width: 20px;
+}
+
+.padangkita-menu-color-preview {
+  display: block;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.padangkita-icon-picker-dialog {
+  border: 1px solid #8c8f94;
+  border-radius: 4px;
+  max-height: min(80vh, 700px);
+  max-width: min(90vw, 760px);
+  padding: 20px;
+  width: 100%;
+}
+
+.padangkita-icon-picker-dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.padangkita-icon-picker-dialog__header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.padangkita-icon-picker-dialog__header h2 {
+  margin: 0;
+}
+
+.padangkita-icon-picker-dialog [data-menu-icon-search] {
+  display: block;
+  margin-top: 5px;
+  max-width: none;
+  width: 100%;
+}
+
+.padangkita-icon-picker-dialog__results {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  margin-top: 14px;
+  max-height: 55vh;
+  overflow: auto;
+}
+
+.padangkita-icon-picker-option {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #c3c4c7;
+  border-radius: 3px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 58px;
+  justify-content: center;
+  overflow: hidden;
+  padding: 6px;
+}
+
+.padangkita-icon-picker-option:hover,
+.padangkita-icon-picker-option:focus-visible {
+  border-color: #2271b1;
+  color: #135e96;
+}
+
+.padangkita-icon-picker-option .icon {
+  height: 22px;
+  width: 22px;
+}
+
+.padangkita-term-select + .select2-container {
+  margin-top: 5px;
+}
+
+.select2-container {
+  max-width: 100%;
+}
+
+.select2-container--default .select2-selection--single,
+.select2-container--default .select2-selection--multiple {
+  background-color: #fff;
+  border: 1px solid #8c8f94;
+  border-radius: 3px;
+  min-height: 36px;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+  color: #1d2327;
+  line-height: 34px;
+  padding-inline: 8px 30px;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__rendered {
+  padding: 2px 6px;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__choice {
+  background-color: #f0f0f1;
+  border-color: #c3c4c7;
+  border-radius: 2px;
+  margin-top: 4px;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+  height: 34px;
+}
+
+.select2-dropdown {
+  border-color: #8c8f94;
+}
+
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+  background-color: #135e96;
+}
+
+.customize-control .select2-container {
+  margin-top: 6px;
+}
+
+/* The Customizer overlay sits at z-index 500000, so the body-level dropdown must be above it. */
+body > .select2-container {
+  z-index: 1000000;
+}
+
+.padangkita-select2-dropdown {
+  border-radius: 3px;
+  box-shadow: 0 3px 6px rgb(0 0 0 / 15%);
+}
+
+.padangkita-select2-dropdown .select2-results__option {
+  font-size: 13px;
+  padding: 6px 8px;
+}
+
+.padangkita-reset-field {
+  color: #2271b1;
+  display: block;
+  font-size: 12px;
+  margin-top: 6px;
+  text-decoration: underline;
+}
+
+.padangkita-reset-field[hidden] {
+  display: none;
+}
+
+.padangkita-place-picker,
+.padangkita-markets-picker {
+  display: grid;
+  gap: 0.5em;
+  margin-block: 0.8em;
+}
+
+.padangkita-place-picker__label {
+  font-weight: 600;
+}
+
+.padangkita-place-picker .button,
+.padangkita-markets-picker .button {
+  justify-self: start;
+}

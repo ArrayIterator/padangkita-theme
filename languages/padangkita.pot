@@ -1,0 +1,2173 @@
+# Copyright (C) 2026 Padangkita
+# This file is distributed under the same license as the Padangkita theme.
+msgid ""
+msgstr ""
+"Project-Id-Version: Padangkita 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/padangkita\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-19T03:33:05+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: padangkita\n"
+
+#. Theme Name of the theme
+#. Author of the theme
+#: style.css
+#: inc/Widgets/Blocks.php:168
+msgid "Padangkita"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css
+msgid "https://padangkita.com/"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "A responsive editorial news theme with a modern homepage, article layouts, and customizable brand colors."
+msgstr ""
+
+#: 404.php:11
+msgid "Error 404"
+msgstr ""
+
+#: 404.php:12
+msgid "Page not found"
+msgstr ""
+
+#: 404.php:13
+msgid "The page you requested could not be found. Try a search or return to the homepage."
+msgstr ""
+
+#: 404.php:15
+#: header.php:196
+msgid "Search for:"
+msgstr ""
+
+#: 404.php:17
+#: header.php:197
+msgid "Search news…"
+msgstr ""
+
+#: 404.php:18
+#: header.php:181
+#: header.php:190
+#: header.php:198
+#: inc/Widgets/Blocks.php:312
+#: inc/Widgets/PlacePicker.php:59
+#: template-parts/header/top-bar.php:151
+msgid "Search"
+msgstr ""
+
+#: 404.php:22
+msgid "Back to homepage"
+msgstr ""
+
+#: archive.php:15
+msgid "Browse the archive"
+msgstr ""
+
+#: archive.php:37
+msgid "No news was found in this archive."
+msgstr ""
+
+#: comments.php:38
+#: inc/Customizer/Customizer.php:666
+msgid "Facebook comments"
+msgstr ""
+
+#: comments.php:38
+#: comments.php:60
+#: comments.php:66
+#: inc/Customizer/Customizer.php:91
+msgid "Comments"
+msgstr ""
+
+#: comments.php:42
+msgid "Load Facebook comments"
+msgstr ""
+
+#: comments.php:71
+msgid "Comments are closed."
+msgstr ""
+
+#: footer.php:18
+msgid "Footer navigation"
+msgstr ""
+
+#. translators: 1: current year, 2: site name
+#: footer.php:43
+#, php-format
+msgid "Copyright %1$s %2$s. All rights reserved."
+msgstr ""
+
+#: footer.php:70
+msgid "Facebook"
+msgstr ""
+
+#: footer.php:75
+msgid "Instagram"
+msgstr ""
+
+#: footer.php:80
+msgid "X"
+msgstr ""
+
+#: footer.php:85
+msgid "YouTube"
+msgstr ""
+
+#: footer.php:90
+msgid "WhatsApp"
+msgstr ""
+
+#: footer.php:98
+msgid "Social media"
+msgstr ""
+
+#: footer.php:132
+msgid "Install app"
+msgstr ""
+
+#: front-page.php:41
+msgid "Featured news"
+msgstr ""
+
+#: front-page.php:53
+msgid "Featured sidebar"
+msgstr ""
+
+#: front-page.php:67
+msgid "Homepage highlights"
+msgstr ""
+
+#: functions.php:19
+msgid "The Padangkita theme requires PHP 8.3 or newer. Please update PHP to activate the theme."
+msgstr ""
+
+#: functions.php:70
+msgid "TrayDigita Stack is inactive; its Padangkita integrations are unavailable."
+msgstr ""
+
+#: functions.php:76
+msgid "Manage plugins"
+msgstr ""
+
+#: header.php:47
+msgid "Skip to content"
+msgstr ""
+
+#: header.php:78
+#: header.php:83
+msgid "Open navigation"
+msgstr ""
+
+#: header.php:79
+#: header.php:160
+msgid "Close navigation"
+msgstr ""
+
+#: header.php:88
+msgid "Primary navigation"
+msgstr ""
+
+#: header.php:108
+msgid "More navigation links"
+msgstr ""
+
+#: header.php:124
+msgid "Open search"
+msgstr ""
+
+#: header.php:132
+#: header.php:136
+msgid "Toggle dark theme"
+msgstr ""
+
+#: header.php:152
+msgid "Mobile navigation"
+msgstr ""
+
+#: header.php:154
+#: header.php:165
+msgid "Back"
+msgstr ""
+
+#: header.php:184
+msgid "Close search"
+msgstr ""
+
+#: header.php:191
+msgid "Find news, topics and writers."
+msgstr ""
+
+#: inc/Assets/ViteLoader.php:93
+#: inc/Assets/ViteLoader.php:218
+msgid "The Padangkita production asset manifest is missing. Run npm run build in the theme directory."
+msgstr ""
+
+#. translators: %s: JSON error message
+#: inc/Assets/ViteLoader.php:111
+#: inc/Assets/ViteLoader.php:237
+#, php-format
+msgid "The Padangkita asset manifest is invalid: %s"
+msgstr ""
+
+#: inc/Assets/ViteLoader.php:119
+#: inc/Assets/ViteLoader.php:245
+msgid "The Padangkita asset manifest has an unexpected format."
+msgstr ""
+
+#: inc/Assets/ViteLoader.php:126
+msgid "The bundled Select2 library is missing. Run npm run build in the theme directory."
+msgstr ""
+
+#: inc/Assets/ViteLoader.php:270
+#, php-format
+msgid "The Padangkita asset manifest does not contain %s."
+msgstr ""
+
+#: inc/Assets/ViteLoader.php:280
+msgid "The Padangkita stylesheet entry is invalid."
+msgstr ""
+
+#: inc/Assets/ViteLoader.php:287
+#: inc/Assets/ViteLoader.php:311
+#: inc/Assets/ViteLoader.php:347
+#, php-format
+msgid "A Padangkita build asset is missing: %s."
+msgstr ""
+
+#: inc/Assets/ViteLoader.php:304
+msgid "A Padangkita script entry is invalid."
+msgstr ""
+
+#: inc/Assets/ViteLoader.php:336
+msgid "A Padangkita script has an invalid CSS asset list."
+msgstr ""
+
+#: inc/Customizer/Customizer.php:80
+msgid "Padangkita Theme Options"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:86
+msgid "Color Palette"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:87
+msgid "Typography"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:88
+msgid "Header & Breaking News"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:89
+msgid "Homepage Layout"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:90
+msgid "Single Post"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:92
+msgid "Appearance & Accessibility"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:93
+msgid "Images & Performance"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:94
+msgid "Advanced Performance & Cleanup"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:95
+msgid "Footer"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:96
+msgid "Progressive Web App"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:108
+msgid "Post and page title size (pixels)"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:118
+msgid "Article title size in lists (pixels)"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:128
+msgid "Excerpt size in archives and search (pixels)"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:139
+msgid "Site font family"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:146
+msgid "System UI (recommended)"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:147
+msgid "Arial"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:148
+msgid "Georgia (editorial serif)"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:149
+msgid "Trebuchet MS"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:150
+msgid "Verdana"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:151
+msgid "Palatino (editorial serif)"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:183
+msgid "Show breaking news ticker"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:194
+msgid "Breaking news posts"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:201
+#: inc/Customizer/Customizer.php:516
+msgid "Latest posts"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:202
+#: inc/Customizer/Customizer.php:517
+msgid "Selected categories"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:203
+msgid "Selected tags"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:210
+msgid "Ticker categories"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:217
+msgid "Ticker tags"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:224
+msgid "Seconds between breaking news headlines"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:234
+msgid "Show the top bar"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:243
+msgid "Show today's date in the top bar"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:252
+msgid "Date format (PHP format, empty uses the site format)"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:262
+msgid "Show a live clock in the top bar"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:271
+msgid "Clock time zone"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:278
+msgid "Site time zone (Settings > General)"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:279
+msgid "Visitor device time"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:280
+#: inc/Customizer/Customizer.php:287
+msgid "Custom time zone"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:298
+msgid "Show seconds and tick every second"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:307
+msgid "Time separator"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:314
+msgid "Colon (14:05:30)"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:315
+msgid "Dot (14.05.30)"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:322
+#: inc/Widgets/WorldClockWidget.php:172
+msgid "Use the 24-hour format"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:331
+msgid "Show weather in the top bar"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:340
+msgid "Default location name"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:349
+msgid "Default latitude"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:358
+msgid "Default longitude"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:367
+#: inc/Widgets/Blocks.php:68
+msgid "Temperature unit"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:374
+#: inc/Widgets/WeatherWidget.php:183
+msgid "Celsius (°C)"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:375
+#: inc/Widgets/WeatherWidget.php:184
+msgid "Fahrenheit (°F)"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:382
+msgid "Show the condition (clear, cloudy, drizzle, rain...)"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:391
+msgid "Let visitors change the weather location (search, coordinates, my location)"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:400
+msgid "Weather cache in minutes (per location, in the visitor browser)"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:410
+msgid "Enable sticky header"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:421
+msgid "Show the featured top news area"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:430
+msgid "Featured area title"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:432
+#: template-parts/home/hero-grid.php:9
+msgid "Top News"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:439
+msgid "Featured area subtitle"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:441
+#: template-parts/home/hero-grid.php:13
+msgid "The latest from Padangkita"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:448
+msgid "Latest news section title"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:450
+#: inc/Widgets/RecentPostsWidget.php:19
+#: index.php:16
+#: template-parts/home/latest-news.php:11
+msgid "Latest News"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:457
+msgid "Latest news subtitle"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:459
+#: template-parts/home/latest-news.php:13
+msgid "More from the newsroom"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:466
+msgid "Featured sidebar title"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:468
+#: template-parts/home/featured-sidebar.php:30
+#: template-parts/home/latest-news.php:67
+msgid "More to read"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:475
+msgid "Homepage news items per category"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:485
+msgid "Show homepage category sections"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:494
+msgid "Featured news presentation"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:501
+msgid "Latest news grid"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:502
+msgid "Featured news slider"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:509
+msgid "Featured news source"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:524
+msgid "Featured categories"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:531
+msgid "Homepage article layout"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:538
+#: inc/Customizer/Customizer.php:553
+#: inc/Widgets/AbstractStoryWidget.php:130
+#: template-parts/content/layout-switcher.php:20
+msgid "Cards"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:539
+#: inc/Customizer/Customizer.php:554
+#: inc/Widgets/AbstractStoryWidget.php:127
+#: inc/Widgets/Blocks.php:25
+#: inc/Widgets/Blocks.php:51
+#: template-parts/content/layout-switcher.php:24
+msgid "List"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:546
+msgid "Archive and search article layout"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:561
+msgid "Let readers switch between card and list layouts"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:570
+msgid "Article sidebar position"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:577
+msgid "Normal"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:578
+msgid "Sticky while scrolling"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:585
+msgid "Number of featured news"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:595
+msgid "Show author on articles"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:604
+msgid "Article text size (pixels)"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:614
+msgid "Show related news"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:623
+msgid "Number of related news items"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:633
+msgid "Space above the main content (rem)"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:643
+msgid "Mobile menu slides from"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:650
+msgid "Start (left in LTR, right in RTL)"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:651
+msgid "End (right in LTR, left in RTL)"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:658
+msgid "Comment system"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:665
+msgid "WordPress comments"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:667
+msgid "Facebook and WordPress comments"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:674
+msgid "Facebook App ID"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:679
+msgid "Optional. Needed for comment moderation in Facebook."
+msgstr ""
+
+#: inc/Customizer/Customizer.php:684
+msgid "Facebook comments shown"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:694
+msgid "Facebook comments order"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:701
+msgid "Most relevant"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:702
+msgid "Newest first"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:703
+msgid "Oldest first"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:710
+msgid "Facebook comments language"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:713
+msgid "Automatic (site language)"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:714
+msgid "Languages"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:720
+msgid "Facebook comments colors"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:727
+msgid "Follow the site light/dark theme"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:728
+msgid "Always light"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:729
+msgid "Always dark"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:736
+msgid "When to load Facebook comments"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:743
+msgid "When scrolled near (recommended)"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:744
+msgid "Only after a click"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:745
+msgid "Immediately"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:747
+msgid "Facebook scripts are heavy; loading on demand keeps pages fast."
+msgstr ""
+
+#: inc/Customizer/Customizer.php:753
+msgid "News pagination"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:760
+msgid "Page numbers"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:761
+msgid "Load more"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:762
+msgid "Infinite scroll"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:780
+msgid "Serve images through the WordPress.com static CDN (i0.wp.com)"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:786
+msgid "Rewrites uploaded image URLs to i0.wp.com and adds a DNS prefetch hint. The site must be publicly reachable."
+msgstr ""
+
+#: inc/Customizer/Customizer.php:805
+msgid "Default thumbnail"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:806
+msgid "Shown when a post has no featured image. Recommended size: 1200 x 675 pixels (16:9). The built-in placeholder is used when empty."
+msgstr ""
+
+#. translators: %d: category section number
+#: inc/Customizer/Customizer.php:821
+#, php-format
+msgid "Show homepage category section %d"
+msgstr ""
+
+#. translators: %d: category section number
+#: inc/Customizer/Customizer.php:834
+#, php-format
+msgid "Category for section %d"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:839
+msgid "Optional. Leave empty to use the most active categories in order."
+msgstr ""
+
+#: inc/Customizer/Customizer.php:845
+msgid "Default color scheme"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:852
+msgid "Use device setting"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:853
+msgid "Light"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:854
+msgid "Dark"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:862
+msgid "Show the dark-mode switch in the header"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:871
+msgid "Featured image link on articles"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:878
+msgid "Link to the article"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:879
+msgid "Link to the full-size image"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:880
+msgid "Do not link"
+msgstr ""
+
+#. translators: %s: post type label
+#: inc/Customizer/Customizer.php:893
+#, php-format
+msgid "Show featured image on %s"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:905
+msgid "Enable installable app support"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:914
+msgid "App name"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:923
+msgid "Short app name"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:932
+msgid "App description"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:939
+msgid "App theme color"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:940
+msgid "App background color"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:969
+msgid "App icon"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:977
+msgid "Show install app popup"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:986
+msgid "Show popup after (seconds)"
+msgstr ""
+
+#. translators: %d: screenshot number.
+#: inc/Customizer/Customizer.php:1004
+#, php-format
+msgid "App screenshot %d"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:1008
+msgid "Shown in the install popup and the browser install dialog."
+msgstr ""
+
+#: inc/Customizer/Customizer.php:1017
+msgid "Show share links on articles"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:1026
+msgid "Footer copyright text"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:1032
+msgid "Tokens: {year}, {month}, {month_number}, {day}, {date}, {site_name}, {site_url}, {home_url}."
+msgstr ""
+
+#: inc/Customizer/Customizer.php:1042
+msgid "Copyright alignment"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:1049
+msgid "Left"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:1050
+msgid "Center"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:1051
+msgid "Right"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:1057
+msgid "Facebook URL"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:1058
+msgid "Instagram URL"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:1059
+msgid "X URL"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:1060
+msgid "YouTube URL"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:1061
+msgid "WhatsApp URL"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:1168
+#: template-parts/header/top-bar.php:171
+msgid "Reset to default"
+msgstr ""
+
+#: inc/Customizer/SearchSelectControl.php:36
+msgid "Search…"
+msgstr ""
+
+#: inc/Customizer/TermSelectControl.php:37
+msgid "tags"
+msgstr ""
+
+#: inc/Customizer/TermSelectControl.php:38
+msgid "categories"
+msgstr ""
+
+#: inc/Customizer/TermSelectControl.php:39
+#: inc/Widgets/TaxonomyPostsWidget.php:123
+#, php-format
+msgid "Search %s"
+msgstr ""
+
+#: inc/Performance/Performance.php:21
+msgid "Disable texturize on content and excerpts"
+msgstr ""
+
+#: inc/Performance/Performance.php:22
+msgid "Disable texturize on titles"
+msgstr ""
+
+#: inc/Performance/Performance.php:24
+msgid "Disable texturize everywhere (comments, widgets, site name)"
+msgstr ""
+
+#: inc/Performance/Performance.php:27
+msgid "Remove jQuery Migrate on the front end"
+msgstr ""
+
+#: inc/Performance/Performance.php:28
+msgid "Remove version query strings from CSS and JS"
+msgstr ""
+
+#: inc/Performance/Performance.php:29
+msgid "Remove the WordPress generator tag"
+msgstr ""
+
+#: inc/Performance/Performance.php:30
+msgid "Disable emoji scripts and styles"
+msgstr ""
+
+#: inc/Performance/Performance.php:32
+msgid "Remove RSD, WLW, shortlink and REST discovery links from the head"
+msgstr ""
+
+#: inc/Performance/Performance.php:35
+msgid "Disable oEmbed discovery and the embed script"
+msgstr ""
+
+#: inc/Performance/Performance.php:37
+msgid "Remove block library and global styles CSS (classic widgets only)"
+msgstr ""
+
+#: inc/Performance/Performance.php:40
+msgid "Remove Dashicons for visitors"
+msgstr ""
+
+#: inc/Performance/Performance.php:41
+msgid "Disable the Heartbeat script on the front end"
+msgstr ""
+
+#: inc/Performance/Performance.php:42
+msgid "Disable XML-RPC"
+msgstr ""
+
+#: inc/Performance/Performance.php:43
+msgid "Disable self pingbacks"
+msgstr ""
+
+#. translators: 1: app name, 2: screenshot number.
+#: inc/PWA/PWA.php:107
+#, php-format
+msgid "%1$s screenshot %2$d"
+msgstr ""
+
+#: inc/Setup/MenuItemOptions.php:36
+msgid "Padangkita icon"
+msgstr ""
+
+#: inc/Setup/MenuItemOptions.php:50
+msgid "Choose menu icon"
+msgstr ""
+
+#: inc/Setup/MenuItemOptions.php:55
+msgid "Choose icon"
+msgstr ""
+
+#: inc/Setup/MenuItemOptions.php:60
+msgid "Padangkita link color"
+msgstr ""
+
+#: inc/Setup/MenuItemOptions.php:75
+msgid "Menu item preview"
+msgstr ""
+
+#: inc/Setup/MenuItemOptions.php:157
+msgid "Choose a menu icon"
+msgstr ""
+
+#: inc/Setup/MenuItemOptions.php:159
+msgid "Remove icon"
+msgstr ""
+
+#: inc/Setup/MenuItemOptions.php:162
+#: inc/Widgets/Blocks.php:314
+#: inc/Widgets/PlacePicker.php:45
+#: template-parts/header/top-bar.php:137
+#: template-parts/pwa/install-prompt.php:31
+msgid "Close"
+msgstr ""
+
+#: inc/Setup/MenuItemOptions.php:166
+msgid "Search icons"
+msgstr ""
+
+#: inc/Setup/MenuItemOptions.php:173
+msgid "Available icons"
+msgstr ""
+
+#: inc/Setup/Menus.php:15
+msgid "Primary Navigation"
+msgstr ""
+
+#: inc/Setup/Menus.php:16
+msgid "Mobile Navigation"
+msgstr ""
+
+#: inc/Setup/Menus.php:17
+msgid "Top Bar Navigation"
+msgstr ""
+
+#: inc/Setup/Menus.php:18
+msgid "Footer Navigation"
+msgstr ""
+
+#: inc/Setup/Menus.php:19
+msgid "Secondary Footer Navigation"
+msgstr ""
+
+#: inc/Setup/Widgets.php:34
+msgid "Sponsored content and widgets"
+msgstr ""
+
+#: inc/Setup/Widgets.php:57
+msgid "Homepage: Below Header (replaces the global below-header area)"
+msgstr ""
+
+#: inc/Setup/Widgets.php:58
+msgid "Homepage Highlights"
+msgstr ""
+
+#: inc/Setup/Widgets.php:59
+msgid "Homepage Featured Sidebar"
+msgstr ""
+
+#: inc/Setup/Widgets.php:60
+msgid "Homepage Sidebar"
+msgstr ""
+
+#: inc/Setup/Widgets.php:61
+msgid "Homepage Latest News"
+msgstr ""
+
+#: inc/Setup/Widgets.php:62
+msgid "Single Post: Below Header (replaces the global area)"
+msgstr ""
+
+#: inc/Setup/Widgets.php:63
+msgid "Single Post: After Article (replaces related news when used)"
+msgstr ""
+
+#: inc/Setup/Widgets.php:64
+msgid "Homepage: After Latest News"
+msgstr ""
+
+#: inc/Setup/Widgets.php:65
+msgid "Single Post: Full Width Below Content and Sidebar"
+msgstr ""
+
+#: inc/Setup/Widgets.php:66
+msgid "Archive, Blog & Search: Full Width Below List and Sidebar"
+msgstr ""
+
+#: inc/Setup/Widgets.php:67
+msgid "Archive & Blog: Above List (replaces the global below-header area)"
+msgstr ""
+
+#: inc/Setup/Widgets.php:68
+msgid "Archive & Blog: Below List"
+msgstr ""
+
+#: inc/Setup/Widgets.php:69
+msgid "Search: Above Results (replaces the global below-header area)"
+msgstr ""
+
+#: inc/Setup/Widgets.php:70
+msgid "Search: Below Results"
+msgstr ""
+
+#: inc/Setup/Widgets.php:71
+msgid "Global: Below Header (Leaderboard)"
+msgstr ""
+
+#: inc/Setup/Widgets.php:72
+msgid "Global: Above Footer"
+msgstr ""
+
+#: inc/Setup/Widgets.php:73
+msgid "News Sidebar (posts, archives, search and blog; not pages)"
+msgstr ""
+
+#: inc/Setup/Widgets.php:74
+msgid "Sticky News Sidebar"
+msgstr ""
+
+#: inc/Setup/Widgets.php:75
+msgid "Footer Column One"
+msgstr ""
+
+#: inc/Setup/Widgets.php:76
+msgid "Footer Column Two"
+msgstr ""
+
+#: inc/Setup/Widgets.php:84
+msgid "Widgets displayed in this theme area."
+msgstr ""
+
+#: inc/Widgets/AbstractStoryWidget.php:57
+#: inc/Widgets/MarketsWidget.php:268
+#: inc/Widgets/PagesWidget.php:62
+#: inc/Widgets/WeatherWidget.php:166
+#: inc/Widgets/WorldClockWidget.php:146
+msgid "Title:"
+msgstr ""
+
+#: inc/Widgets/AbstractStoryWidget.php:69
+msgid "Number of news items:"
+msgstr ""
+
+#: inc/Widgets/AbstractStoryWidget.php:83
+msgid "Order news by:"
+msgstr ""
+
+#: inc/Widgets/AbstractStoryWidget.php:102
+msgid "Direction:"
+msgstr ""
+
+#: inc/Widgets/AbstractStoryWidget.php:110
+msgid "Descending"
+msgstr ""
+
+#: inc/Widgets/AbstractStoryWidget.php:113
+msgid "Ascending"
+msgstr ""
+
+#: inc/Widgets/AbstractStoryWidget.php:119
+msgid "Display style:"
+msgstr ""
+
+#: inc/Widgets/AbstractStoryWidget.php:143
+msgid "Display featured images"
+msgstr ""
+
+#: inc/Widgets/AbstractStoryWidget.php:178
+msgid "Published date"
+msgstr ""
+
+#: inc/Widgets/AbstractStoryWidget.php:179
+msgid "Last modified"
+msgstr ""
+
+#: inc/Widgets/AbstractStoryWidget.php:180
+msgid "Post ID"
+msgstr ""
+
+#: inc/Widgets/AbstractStoryWidget.php:181
+msgid "Random"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:18
+#: inc/Widgets/Blocks.php:41
+#: inc/Widgets/Blocks.php:83
+#: inc/Widgets/Blocks.php:117
+msgid "Title"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:19
+msgid "Number of items"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:23
+#: inc/Widgets/Blocks.php:45
+#: inc/Widgets/Blocks.php:87
+#: inc/Widgets/Blocks.php:121
+msgid "Layout"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:26
+#: inc/Widgets/Blocks.php:49
+#: inc/Widgets/Blocks.php:90
+#: inc/Widgets/Blocks.php:124
+#: inc/Widgets/MarketsWidget.php:285
+#: inc/Widgets/WorldClockWidget.php:154
+msgid "Grid"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:29
+msgid "Show thumbnails"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:47
+msgid "Slider"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:48
+msgid "Carousel"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:50
+#: inc/Widgets/Blocks.php:92
+#: inc/Widgets/MarketsWidget.php:287
+#: inc/Widgets/WeatherWidget.php:176
+msgid "Full-width strip"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:54
+msgid "Locations"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:55
+msgid "Let visitors add places"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:56
+#: inc/Widgets/WeatherWidget.php:203
+msgid "Show the condition (rain, cloudy...)"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:60
+#: inc/Widgets/WeatherWidget.php:198
+msgid "Preload weather before showing the widget"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:61
+#: inc/Widgets/WeatherWidget.php:199
+msgid "When enabled, the widget stays hidden and shows a loader until weather for all places is ready."
+msgstr ""
+
+#: inc/Widgets/Blocks.php:71
+msgid "Celsius"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:72
+msgid "Fahrenheit"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:75
+msgid "Seconds per slide"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:76
+#: inc/Widgets/Blocks.php:109
+msgid "Cache in the visitor browser (minutes)"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:89
+#: inc/Widgets/Blocks.php:123
+#: inc/Widgets/MarketsWidget.php:284
+#: inc/Widgets/WorldClockWidget.php:153
+msgid "Vertical list"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:91
+#: inc/Widgets/Blocks.php:126
+#: inc/Widgets/MarketsWidget.php:286
+#: inc/Widgets/WorldClockWidget.php:156
+msgid "Horizontal slider"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:95
+#: inc/Widgets/MarketsWidget.php:272
+msgid "Instruments"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:100
+#: inc/Widgets/MarketsWidget.php:314
+msgid "Show instrument filter tabs"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:101
+#: inc/Widgets/MarketsWidget.php:315
+msgid "Only displayed when the selected instruments include more than one type."
+msgstr ""
+
+#: inc/Widgets/Blocks.php:104
+#: inc/Widgets/MarketsWidget.php:320
+msgid "Show the refresh button"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:105
+msgid "Text before the refresh icon"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:106
+msgid "Text after the refresh icon"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:106
+#: inc/Widgets/MarketsWidget.php:169
+#: inc/Widgets/MarketsWidget.php:264
+#: inc/Widgets/MarketsWidget.php:362
+msgid "Refresh"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:107
+msgid "Note under the prices"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:107
+#: inc/Widgets/MarketsWidget.php:333
+msgid "Tokens: {date}, {time}, {hour}, {minute}, {second}, {day}, {date_number}, {month}, {month_number}, {year}."
+msgstr ""
+
+#: inc/Widgets/Blocks.php:108
+#: inc/Widgets/MarketsWidget.php:301
+msgid "Show mini charts"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:110
+msgid "Refresh while the page is open (minutes, 0 = off)"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:125
+msgid "Horizontal strip"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:129
+#: inc/Widgets/WorldClockWidget.php:149
+msgid "Clocks"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:130
+msgid "Let visitors add clocks"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:131
+msgid "Show seconds (ticking)"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:132
+msgid "24-hour format"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:133
+msgid "Show the date"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:137
+msgid "Separator"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:140
+msgid "Colon (12:30:45)"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:141
+msgid "Dot (12.30.45)"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:311
+#: inc/Widgets/WeatherWidget.php:96
+#: inc/Widgets/WorldClockWidget.php:90
+msgid "Remove"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:313
+msgid "Done"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:315
+#: inc/Widgets/PlacePicker.php:41
+#: template-parts/header/top-bar.php:132
+msgid "Searching…"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:316
+#: inc/Widgets/PlacePicker.php:39
+#: template-parts/header/top-bar.php:131
+msgid "No places found."
+msgstr ""
+
+#: inc/Widgets/Blocks.php:317
+msgid "Search failed. Please try again."
+msgstr ""
+
+#: inc/Widgets/Blocks.php:318
+msgid "You can add up to 12 places."
+msgstr ""
+
+#: inc/Widgets/Blocks.php:319
+msgid "You can add up to 16 instruments."
+msgstr ""
+
+#: inc/Widgets/Blocks.php:320
+msgid "More settings"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:321
+msgid "No places yet. Use the button below to add one."
+msgstr ""
+
+#: inc/Widgets/Blocks.php:322
+#: inc/Widgets/PlacePicker.php:86
+msgid "+ Add location"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:323
+#: inc/Widgets/PlacePicker.php:86
+msgid "+ Add clock"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:324
+#: inc/Widgets/PlacePicker.php:35
+msgid "Add a weather location"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:325
+#: inc/Widgets/PlacePicker.php:36
+#: inc/Widgets/WorldClockWidget.php:120
+msgid "Add a clock"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:326
+#: inc/Widgets/PlacePicker.php:37
+msgid "Search for a city, district or village."
+msgstr ""
+
+#: inc/Widgets/Blocks.php:327
+#: inc/Widgets/PlacePicker.php:38
+msgid "Search for a place to show its local time."
+msgstr ""
+
+#: inc/Widgets/Blocks.php:328
+#: inc/Widgets/PlacePicker.php:58
+#: template-parts/header/top-bar.php:150
+msgid "Search for a city or district"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:329
+msgid "Nothing selected yet."
+msgstr ""
+
+#: inc/Widgets/Blocks.php:330
+#: inc/Widgets/MarketsWidget.php:279
+msgid "+ Add instruments"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:331
+#: inc/Widgets/MarketsWidget.php:197
+msgid "Filter instruments"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:332
+msgid "Choose instruments"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:333
+msgid "Pick gold, stocks, crypto or currency pairs and rename them if you like."
+msgstr ""
+
+#: inc/Widgets/Blocks.php:334
+msgid "Search instruments…"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:335
+msgid "No instruments match."
+msgstr ""
+
+#: inc/Widgets/Blocks.php:336
+msgid "Online results"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:337
+msgid "Selected"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:338
+msgid "Display title"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:339
+msgid "Currency for crypto and gold"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:341
+msgid "Gold (per gram)"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:342
+msgid "Currency pair"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:343
+msgid "From currency"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:344
+msgid "To currency"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:345
+msgid "Add pair"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:346
+#: inc/Widgets/MarketsWidget.php:198
+msgid "All"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:347
+msgid "Gold & commodities"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:348
+msgid "Stocks & indices"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:349
+#: inc/Widgets/Blocks.php:352
+#: inc/Widgets/MarketsWidget.php:58
+msgid "Crypto"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:350
+msgid "Currencies"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:353
+#: inc/Widgets/MarketsWidget.php:59
+msgid "Gold"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:354
+#: inc/Widgets/MarketsWidget.php:60
+msgid "Stock / index"
+msgstr ""
+
+#: inc/Widgets/Blocks.php:355
+#: inc/Widgets/MarketsWidget.php:61
+msgid "Currency"
+msgstr ""
+
+#: inc/Widgets/CategoryPostsWidget.php:15
+msgid "Padangkita: Posts by Category or Tag"
+msgstr ""
+
+#: inc/Widgets/CategoryPostsWidget.php:16
+msgid "Filter news by one or more categories and tags."
+msgstr ""
+
+#: inc/Widgets/CategoryPostsWidget.php:17
+msgid "Category and Tag News"
+msgstr ""
+
+#: inc/Widgets/HomepageHighlightsWidget.php:17
+msgid "Padangkita: Homepage Highlights"
+msgstr ""
+
+#: inc/Widgets/HomepageHighlightsWidget.php:18
+msgid "Display sticky news as homepage editor picks."
+msgstr ""
+
+#: inc/Widgets/HomepageHighlightsWidget.php:19
+msgid "Editors' Picks"
+msgstr ""
+
+#: inc/Widgets/MarketsApi.php:313
+msgid "Quote unavailable."
+msgstr ""
+
+#: inc/Widgets/MarketsWidget.php:25
+msgid "Padangkita: Markets"
+msgstr ""
+
+#: inc/Widgets/MarketsWidget.php:26
+msgid "Gold, stocks, crypto and currency rates with mini charts, loaded in the visitor browser."
+msgstr ""
+
+#: inc/Widgets/MarketsWidget.php:150
+#: inc/Widgets/MarketsWidget.php:253
+msgid "Markets"
+msgstr ""
+
+#: inc/Widgets/MarketsWidget.php:172
+msgid "Unavailable"
+msgstr ""
+
+#: inc/Widgets/MarketsWidget.php:173
+msgid "up"
+msgstr ""
+
+#: inc/Widgets/MarketsWidget.php:174
+msgid "down"
+msgstr ""
+
+#: inc/Widgets/MarketsWidget.php:175
+msgid "More"
+msgstr ""
+
+#: inc/Widgets/MarketsWidget.php:225
+#: inc/Widgets/WorldClockWidget.php:115
+msgid "Previous"
+msgstr ""
+
+#: inc/Widgets/MarketsWidget.php:226
+#: inc/Widgets/WorldClockWidget.php:116
+msgid "Next"
+msgstr ""
+
+#: inc/Widgets/MarketsWidget.php:230
+msgid "Refresh prices"
+msgstr ""
+
+#: inc/Widgets/MarketsWidget.php:282
+#: inc/Widgets/WeatherWidget.php:171
+#: inc/Widgets/WorldClockWidget.php:151
+msgid "Display:"
+msgstr ""
+
+#: inc/Widgets/MarketsWidget.php:291
+msgid "Currency for crypto and gold:"
+msgstr ""
+
+#: inc/Widgets/MarketsWidget.php:304
+msgid "Cache in the visitor browser (minutes):"
+msgstr ""
+
+#: inc/Widgets/MarketsWidget.php:308
+msgid "Refresh while the page is open (minutes, 0 = off):"
+msgstr ""
+
+#: inc/Widgets/MarketsWidget.php:323
+msgid "Text before the refresh icon:"
+msgstr ""
+
+#: inc/Widgets/MarketsWidget.php:327
+msgid "Text after the refresh icon:"
+msgstr ""
+
+#: inc/Widgets/MarketsWidget.php:331
+msgid "Note under the prices (optional):"
+msgstr ""
+
+#: inc/Widgets/PagesWidget.php:15
+msgid "Padangkita: Pages"
+msgstr ""
+
+#: inc/Widgets/PagesWidget.php:16
+msgid "Display a list of published site pages."
+msgstr ""
+
+#: inc/Widgets/PagesWidget.php:29
+#: inc/Widgets/PagesWidget.php:57
+#: inc/Widgets/PagesWidget.php:99
+msgid "Pages"
+msgstr ""
+
+#: inc/Widgets/PagesWidget.php:74
+msgid "Number of pages:"
+msgstr ""
+
+#: inc/Widgets/PlacePicker.php:33
+#: inc/Widgets/WeatherWidget.php:95
+msgid "Add a place"
+msgstr ""
+
+#: inc/Widgets/PlacePicker.php:40
+#: template-parts/header/top-bar.php:133
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: inc/Widgets/PlacePicker.php:57
+msgid "Search for a place"
+msgstr ""
+
+#: inc/Widgets/PopularPostsWidget.php:18
+msgid "Padangkita: Popular News"
+msgstr ""
+
+#: inc/Widgets/PopularPostsWidget.php:19
+msgid "Display popular news ranked by TrayDigita Stack analytics."
+msgstr ""
+
+#: inc/Widgets/PopularPostsWidget.php:20
+msgid "Most Read"
+msgstr ""
+
+#: inc/Widgets/PopularPostsWidget.php:54
+msgid "Popularity (TrayDigita Stack)"
+msgstr ""
+
+#: inc/Widgets/RecentPostsWidget.php:17
+msgid "Padangkita: Recent News"
+msgstr ""
+
+#: inc/Widgets/RecentPostsWidget.php:18
+msgid "Display the latest published news."
+msgstr ""
+
+#: inc/Widgets/RelatedPostsWidget.php:15
+msgid "Padangkita: Related News"
+msgstr ""
+
+#: inc/Widgets/RelatedPostsWidget.php:16
+msgid "Display news from the current article categories, then tags, then latest."
+msgstr ""
+
+#: inc/Widgets/RelatedPostsWidget.php:17
+msgid "Related News"
+msgstr ""
+
+#: inc/Widgets/TagPostsWidget.php:15
+msgid "Padangkita: Posts by Tag or Category"
+msgstr ""
+
+#: inc/Widgets/TagPostsWidget.php:16
+msgid "Filter news by one or more tags and categories."
+msgstr ""
+
+#: inc/Widgets/TagPostsWidget.php:17
+msgid "Tagged News"
+msgstr ""
+
+#: inc/Widgets/TaxonomyPostsWidget.php:57
+msgid "Categories"
+msgstr ""
+
+#: inc/Widgets/TaxonomyPostsWidget.php:58
+msgid "Tags"
+msgstr ""
+
+#: inc/Widgets/TaxonomyPostsWidget.php:61
+msgid "Leave both fields empty to show posts without a term filter."
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:21
+msgid "Padangkita: Weather"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:22
+msgid "Current weather for one or more places, loaded in the visitor browser."
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:62
+#: template-parts/header/top-bar.php:44
+msgid "Clear"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:63
+#: template-parts/header/top-bar.php:45
+msgid "Clear night"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:64
+#: template-parts/header/top-bar.php:46
+msgid "Partly cloudy"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:65
+#: template-parts/header/top-bar.php:47
+msgid "Cloudy"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:66
+#: template-parts/header/top-bar.php:48
+msgid "Fog"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:67
+#: template-parts/header/top-bar.php:49
+msgid "Drizzle"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:68
+#: template-parts/header/top-bar.php:50
+msgid "Rain"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:69
+#: template-parts/header/top-bar.php:51
+msgid "Showers"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:70
+#: template-parts/header/top-bar.php:52
+msgid "Snow"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:71
+#: template-parts/header/top-bar.php:53
+msgid "Thunderstorm"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:88
+#: inc/Widgets/WeatherWidget.php:154
+msgid "Weather"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:97
+msgid "Change place"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:98
+msgid "Weather is unavailable right now."
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:99
+#: inc/Widgets/WeatherWidget.php:130
+msgid "Loading weather…"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:100
+msgid "Previous place"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:101
+msgid "Next place"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:169
+msgid "Places"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:173
+msgid "Slider (one place at a time)"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:174
+msgid "Carousel (several cards, scrolls)"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:175
+msgid "Grid of cards"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:177
+msgid "List (all places)"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:181
+msgid "Temperature unit:"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:188
+msgid "Seconds between slides:"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:192
+msgid "Cache in minutes (visitor browser):"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:207
+msgid "Let visitors add their own places"
+msgstr ""
+
+#: inc/Widgets/WeatherWidget.php:210
+msgid "Most places a visitor can add:"
+msgstr ""
+
+#: inc/Widgets/WorldClockWidget.php:19
+msgid "Padangkita: World Clock"
+msgstr ""
+
+#: inc/Widgets/WorldClockWidget.php:20
+msgid "Show the current time in several time zones."
+msgstr ""
+
+#: inc/Widgets/WorldClockWidget.php:63
+#: inc/Widgets/WorldClockWidget.php:135
+msgid "World Clock"
+msgstr ""
+
+#: inc/Widgets/WorldClockWidget.php:155
+msgid "Horizontal strip (full width)"
+msgstr ""
+
+#: inc/Widgets/WorldClockWidget.php:160
+msgid "Time separator:"
+msgstr ""
+
+#: inc/Widgets/WorldClockWidget.php:162
+msgid "Colon (14:05)"
+msgstr ""
+
+#: inc/Widgets/WorldClockWidget.php:163
+msgid "Dot (14.05)"
+msgstr ""
+
+#: inc/Widgets/WorldClockWidget.php:168
+msgid "Show seconds (ticks every second)"
+msgstr ""
+
+#: inc/Widgets/WorldClockWidget.php:176
+msgid "Show the day and date"
+msgstr ""
+
+#: inc/Widgets/WorldClockWidget.php:180
+msgid "Let visitors add their own clocks"
+msgstr ""
+
+#: inc/Widgets/WorldClockWidget.php:183
+msgid "Most clocks a visitor can add:"
+msgstr ""
+
+#: index.php:15
+msgid "From the newsroom"
+msgstr ""
+
+#: index.php:36
+msgid "No news has been published yet."
+msgstr ""
+
+#: search.php:15
+msgid "Search the newsroom"
+msgstr ""
+
+#. translators: %s: search query
+#: search.php:20
+#, php-format
+msgid "Results for: %s"
+msgstr ""
+
+#: search.php:44
+msgid "No news matched your search. Try another phrase."
+msgstr ""
+
+#: sidebar.php:10
+msgid "News sidebar"
+msgstr ""
+
+#: template-parts/content/layout-switcher.php:16
+msgid "Article layout"
+msgstr ""
+
+#: template-parts/content/layout-switcher.php:17
+msgid "View as"
+msgstr ""
+
+#: template-parts/content/pagination.php:16
+msgid "News pages"
+msgstr ""
+
+#: template-parts/content/pagination.php:25
+msgid "Load more news"
+msgstr ""
+
+#: template-parts/content/pagination.php:27
+msgid "More news loaded."
+msgstr ""
+
+#: template-parts/content/single-article.php:45
+msgid "Show more categories"
+msgstr ""
+
+#: template-parts/content/single-article.php:95
+msgid "Text size"
+msgstr ""
+
+#: template-parts/content/single-article.php:96
+msgid "Decrease text size"
+msgstr ""
+
+#: template-parts/content/single-article.php:100
+msgid "Increase text size"
+msgstr ""
+
+#: template-parts/content/single-article.php:103
+msgid "Reset"
+msgstr ""
+
+#: template-parts/content/single-article.php:110
+msgid "Pages:"
+msgstr ""
+
+#: template-parts/content/single-article.php:124
+msgid "Share this news"
+msgstr ""
+
+#: template-parts/content/single-article.php:129
+msgid "Share on Facebook"
+msgstr ""
+
+#: template-parts/content/single-article.php:135
+msgid "Share on X"
+msgstr ""
+
+#: template-parts/content/single-article.php:141
+msgid "Share on WhatsApp"
+msgstr ""
+
+#: template-parts/content/single-article.php:145
+msgid "Share by email"
+msgstr ""
+
+#: template-parts/content/single-article.php:151
+msgid "Link copied to clipboard."
+msgstr ""
+
+#: template-parts/content/single-article.php:152
+msgid "The link could not be copied."
+msgstr ""
+
+#: template-parts/content/single-article.php:155
+msgid "Copy link"
+msgstr ""
+
+#: template-parts/content/single-article.php:159
+msgid "More options"
+msgstr ""
+
+#: template-parts/content/single-article.php:164
+msgid "Print"
+msgstr ""
+
+#: template-parts/content/single-article.php:171
+msgid "More news"
+msgstr ""
+
+#: template-parts/content/single-article.php:183
+msgid "Related news"
+msgstr ""
+
+#: template-parts/header/breaking-news.php:54
+msgid "Breaking news"
+msgstr ""
+
+#: template-parts/header/breaking-news.php:63
+msgid "Breaking"
+msgstr ""
+
+#: template-parts/header/breaking-news.php:83
+#: template-parts/header/breaking-news.php:85
+msgid "Resume breaking news"
+msgstr ""
+
+#: template-parts/header/breaking-news.php:83
+#: template-parts/header/breaking-news.php:84
+msgid "Pause breaking news"
+msgstr ""
+
+#: template-parts/header/breaking-news.php:86
+#: template-parts/header/breaking-news.php:89
+msgid "Pause"
+msgstr ""
+
+#: template-parts/header/breaking-news.php:87
+#: template-parts/header/breaking-news.php:89
+msgid "Resume"
+msgstr ""
+
+#: template-parts/header/top-bar.php:80
+msgid "Top bar navigation"
+msgstr ""
+
+#: template-parts/header/top-bar.php:103
+msgid "My location"
+msgstr ""
+
+#: template-parts/header/top-bar.php:118
+#: template-parts/header/top-bar.php:119
+msgid "Change weather location"
+msgstr ""
+
+#: template-parts/header/top-bar.php:130
+#: template-parts/header/top-bar.php:143
+msgid "Weather location"
+msgstr ""
+
+#: template-parts/header/top-bar.php:144
+msgid "Pick a place to see its current weather."
+msgstr ""
+
+#: template-parts/header/top-bar.php:149
+msgid "Search for a city"
+msgstr ""
+
+#: template-parts/header/top-bar.php:154
+msgid "or use coordinates"
+msgstr ""
+
+#: template-parts/header/top-bar.php:157
+msgid "Latitude"
+msgstr ""
+
+#: template-parts/header/top-bar.php:161
+msgid "Longitude"
+msgstr ""
+
+#: template-parts/header/top-bar.php:164
+msgid "Apply"
+msgstr ""
+
+#: template-parts/header/top-bar.php:169
+msgid "Use my location"
+msgstr ""
+
+#: template-parts/home/category-block.php:35
+msgid "View all"
+msgstr ""
+
+#: template-parts/home/featured-sidebar.php:39
+#: template-parts/home/latest-news.php:53
+msgid "More news will appear here as they are published."
+msgstr ""
+
+#: template-parts/home/hero-grid.php:26
+msgid "carousel"
+msgstr ""
+
+#: template-parts/home/hero-grid.php:44
+msgid "slide"
+msgstr ""
+
+#: template-parts/home/hero-grid.php:45
+#: template-parts/home/hero-grid.php:69
+#, php-format
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: template-parts/home/hero-grid.php:58
+msgid "Previous news"
+msgstr ""
+
+#: template-parts/home/hero-grid.php:61
+msgid "Next news"
+msgstr ""
+
+#: template-parts/home/latest-news.php:58
+msgid "More news and resources"
+msgstr ""
+
+#: template-parts/pwa/install-prompt.php:47
+msgid "Screenshots"
+msgstr ""
+
+#: template-parts/pwa/install-prompt.php:66
+msgid "To install on iPhone or iPad:"
+msgstr ""
+
+#: template-parts/pwa/install-prompt.php:68
+msgid "Tap the Share button in Safari."
+msgstr ""
+
+#: template-parts/pwa/install-prompt.php:69
+msgid "Choose “Add to Home Screen”."
+msgstr ""
+
+#: template-parts/pwa/install-prompt.php:74
+msgid "Not now"
+msgstr ""
+
+#: template-parts/pwa/install-prompt.php:77
+msgid "Install"
+msgstr ""

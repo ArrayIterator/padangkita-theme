@@ -1,0 +1,25 @@
+/*
+Theme Name: Padangkita
+Theme URI: https://padangkita.com/
+Author: Padangkita
+Description: A responsive editorial news theme with a modern homepage, article layouts, and customizable brand colors.
+Version: 1.0.0
+Requires PHP: 8.3
+Text Domain: padangkita
+Domain Path: /languages
+*/
+:root {
+    --palette-primary-color: #052962;
+    --palette-primary-dark: #031D46;
+    --palette-primary-light: #1B4A88;
+    --palette-secondary-color: #C62828;
+    --palette-accent-color: #F4B942;
+    --palette-text-color: #202B3C;
+    --palette-muted-color: #687386;
+    --palette-background-color: #FFFFFF;
+    --palette-surface-color: #F4F6F9;
+    --palette-border-color: #DCE2EA;
+    --palette-success-color: #218739;
+    --palette-warning-color: #C77D11;
+    --palette-error-color: #B42318;
+}

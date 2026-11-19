@@ -1,0 +1,464 @@
+/* Shared by the block editor widgets and the classic widget forms. Mirrors the front-end place popup. */
+.padangkita-block-settings,
+.padangkita-modal,
+.padangkita-dialog {
+  --pk-accent: var(--wp-admin-theme-color, #2271b1);
+  --pk-border: #dcdcde;
+  --pk-muted: #646970;
+  --pk-surface: #f6f7f7;
+}
+
+/* Inline block settings */
+.padangkita-block-settings {
+  background: #fff;
+  border: 1px solid var(--pk-border);
+  border-radius: 10px;
+  display: grid;
+  gap: 1rem;
+  margin-block-end: 0.75rem;
+  padding: 1rem;
+}
+
+.padangkita-block-settings__title {
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.padangkita-block-settings__more summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin-block-end: 0.75rem;
+}
+
+.padangkita-block-settings__more[open] {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.padangkita-field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.padangkita-field__label {
+  font-weight: 600;
+}
+
+.padangkita-field__empty {
+  color: var(--pk-muted);
+  margin: 0;
+}
+
+.padangkita-field > .components-button,
+.padangkita-field > .button {
+  justify-self: start;
+}
+
+.padangkita-items,
+.padangkita-selected ul {
+  display: grid;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.padangkita-items li,
+.padangkita-selected li {
+  align-items: center;
+  background: var(--pk-surface);
+  border: 1px solid var(--pk-border);
+  border-radius: 10px;
+  display: flex;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.4rem 0.5rem;
+}
+
+.padangkita-items__text {
+  display: grid;
+  flex: 1;
+  min-inline-size: 0;
+  text-align: start;
+}
+
+.padangkita-items__text strong,
+.padangkita-items__text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.padangkita-items__text small {
+  color: var(--pk-muted);
+  font-size: 0.75rem;
+}
+
+.padangkita-badge,
+img.padangkita-thumb {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--pk-border);
+  border-radius: 8px;
+  display: inline-flex;
+  flex: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  height: 2rem;
+  justify-content: center;
+  object-fit: cover;
+  width: 2rem;
+}
+
+.padangkita-badge.is-gold {
+  background: #fff4d6;
+  color: #8a6100;
+}
+
+.padangkita-remove {
+  color: #b32d2e;
+  flex: none;
+}
+
+/* Popup (block editor Modal and classic <dialog>) */
+.padangkita-modal.components-modal__frame {
+  border-radius: 18px;
+  max-inline-size: min(34rem, calc(100vw - 2rem));
+  min-inline-size: min(30rem, calc(100vw - 2rem));
+}
+
+.padangkita-modal .components-modal__header {
+  background: transparent;
+  block-size: auto;
+  border: 0;
+  inset: 0.6rem 0.6rem auto auto;
+  inline-size: auto;
+  padding: 0;
+  position: absolute;
+}
+
+.padangkita-modal .components-modal__header-heading-container {
+  display: none;
+}
+
+.padangkita-modal .components-modal__content {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.padangkita-modal .components-modal__content::before {
+  display: none;
+}
+
+.padangkita-dialog {
+  background: #fff;
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.3);
+  color: #1d2327;
+  max-block-size: calc(100vh - 2rem);
+  max-inline-size: min(34rem, calc(100vw - 2rem));
+  overflow: auto;
+  padding: 0;
+  inline-size: 34rem;
+}
+
+.padangkita-dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+.padangkita-dialog__content {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  position: relative;
+}
+
+.padangkita-dialog__close {
+  align-items: center;
+  background: var(--pk-surface);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 1.2rem;
+  height: 2rem;
+  inset: 0.6rem 0.6rem auto auto;
+  justify-content: center;
+  position: absolute;
+  width: 2rem;
+}
+
+.padangkita-dialog__close:hover {
+  background: var(--pk-border);
+}
+
+.weather-dialog__head {
+  align-items: center;
+  display: flex;
+  gap: 0.85rem;
+  padding-inline-end: 2.5rem;
+}
+
+.weather-dialog__badge {
+  align-items: center;
+  background: color-mix(in srgb, var(--pk-accent) 12%, transparent);
+  border-radius: 12px;
+  display: inline-flex;
+  flex: none;
+  font-size: 1.4rem;
+  height: 2.8rem;
+  justify-content: center;
+  width: 2.8rem;
+}
+
+.weather-dialog__title {
+  font-size: 1.15rem;
+  line-height: 1.2;
+  margin: 0;
+  padding: 0;
+}
+
+.weather-dialog__intro {
+  color: var(--pk-muted);
+  font-size: 0.85rem;
+  margin: 0.15rem 0 0;
+}
+
+.weather-dialog__search {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #8c8f94;
+  border-radius: 999px;
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.25rem 0.3rem 0.25rem 1rem;
+}
+
+.weather-dialog__search:focus-within {
+  border-color: var(--pk-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pk-accent) 18%, transparent);
+}
+
+.weather-dialog__search input[type='search'] {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  flex: 1;
+  min-inline-size: 0;
+  outline: 0;
+  padding: 0.45rem 0;
+}
+
+.weather-dialog__search input[type='search']:focus {
+  box-shadow: none;
+  outline: 0;
+}
+
+.weather-dialog__search .spinner,
+.weather-dialog__search .components-spinner {
+  flex: none;
+  float: none;
+  margin: 0;
+}
+
+.weather-dialog__btn {
+  background: #fff;
+  border: 1px solid var(--pk-border);
+  border-radius: 999px;
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  min-block-size: 2.4rem;
+  padding: 0.35rem 1rem;
+}
+
+.weather-dialog__btn:hover:not(:disabled) {
+  border-color: var(--pk-accent);
+  color: var(--pk-accent);
+}
+
+.weather-dialog__btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.weather-dialog__btn--primary,
+.weather-dialog__btn--primary:hover:not(:disabled) {
+  background: var(--pk-accent);
+  border-color: var(--pk-accent);
+  color: #fff;
+}
+
+.weather-dialog__btn.is-added {
+  background: color-mix(in srgb, var(--pk-accent) 10%, #fff);
+  border-color: var(--pk-accent);
+  color: var(--pk-accent);
+}
+
+.weather-dialog__results {
+  display: grid;
+  gap: 0.15rem;
+  list-style: none;
+  margin: 0;
+  max-block-size: 15rem;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.weather-dialog__results:empty {
+  display: none;
+}
+
+.weather-dialog__results li {
+  margin: 0;
+}
+
+.weather-dialog__results button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  gap: 0.05rem;
+  inline-size: 100%;
+  justify-content: start;
+  padding: 0.55rem 0.7rem;
+  text-align: start;
+}
+
+.padangkita-catalog button {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: initial;
+}
+
+.weather-dialog__results button:hover,
+.weather-dialog__results button:focus-visible,
+.weather-dialog__results button.is-selected {
+  background: color-mix(in srgb, var(--pk-accent) 10%, transparent);
+}
+
+.weather-dialog__result-name {
+  font-weight: 700;
+}
+
+.weather-dialog__result-meta {
+  color: var(--pk-muted);
+  font-size: 0.78rem;
+}
+
+.weather-dialog__status {
+  color: var(--pk-muted);
+  font-size: 0.85rem;
+  margin: 0;
+  min-block-size: 1.2em;
+}
+
+.weather-dialog__status:empty {
+  display: none;
+}
+
+.padangkita-pick {
+  color: var(--pk-accent);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.padangkita-presets,
+.padangkita-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.padangkita-tabs button {
+  background: var(--pk-surface);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 0.3rem 0.8rem;
+}
+
+.padangkita-tabs .is-active {
+  background: var(--pk-accent);
+  color: #fff;
+}
+
+.padangkita-pair {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.padangkita-pair select {
+  max-inline-size: 9rem;
+}
+
+.padangkita-catalog__heading {
+  color: var(--pk-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  padding: 0.5rem 0.7rem 0.1rem;
+  text-transform: uppercase;
+}
+
+.padangkita-selected {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.padangkita-selected h3 {
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.padangkita-selected input[type='text'] {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.padangkita-modal__footer {
+  align-items: center;
+  border-block-start: 1px solid var(--pk-border);
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+  padding-block-start: 0.9rem;
+}
+
+.padangkita-currency {
+  align-items: center;
+  display: inline-flex;
+  font-size: 0.85rem;
+  gap: 0.4rem;
+}
+
+.padangkita-items__name {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-weight: 600;
+  inline-size: 100%;
+  margin: 0;
+  min-block-size: 0;
+  padding: 0.1rem 0.3rem;
+}
+
+.padangkita-items__name:hover {
+  border-color: var(--pk-border);
+}
+
+.padangkita-items__name:focus {
+  background: var(--pk-surface);
+  border-color: var(--pk-accent);
+}

@@ -1,0 +1,23 @@
+{
+  "name": "padangkita-theme",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build && node scripts/copy-select2.mjs",
+    "markets:catalog": "node scripts/fetch-markets-catalog.mjs",
+    "icons:generate": "node scripts/generate-material-icons.mjs",
+    "predev": "npm run icons:generate",
+    "prebuild": "npm run icons:generate",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.17",
+    "@material-design-icons/svg": "^0.14.15",
+    "select2": "^4.1.0",
+    "tailwindcss": "^4.1.17",
+    "typescript": "^5.9.3",
+    "vite": "6.4.6"
+  }
+}
