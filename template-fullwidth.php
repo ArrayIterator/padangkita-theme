@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 get_header();
+\PadangKita\Breadcrumb\Breadcrumb::render();
 ?>
 <div class="page-fullwidth single-content">
     <?php if (have_posts()) : ?>

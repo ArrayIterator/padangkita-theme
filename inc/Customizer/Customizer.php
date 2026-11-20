@@ -70,6 +70,16 @@ final class Customizer
         add_action('customize_register', [$this, 'registerSettings']);
         add_action('wp_enqueue_scripts', [$this, 'addPaletteStyles'], 20);
         add_action('customize_controls_enqueue_scripts', [$this, 'addControlData'], 30);
+        add_filter('get_custom_logo', [$this, 'filterCustomLogo']);
+    }
+
+    public function filterCustomLogo(string $html): string
+    {
+        if ((bool) get_theme_mod('padangkita_logo_invert_dark', false)) {
+            return (string) preg_replace('/(<img.+)\bcustom-logo\b/', '$1is-inverted custom-logo', $html, 1);
+        }
+
+        return $html;
     }
 
     public function registerSettings(\WP_Customize_Manager $customize): void
@@ -92,6 +102,7 @@ final class Customizer
             'padangkita_accessibility' => __('Appearance & Accessibility', 'padangkita'),
             'padangkita_media' => __('Images & Performance', 'padangkita'),
             'padangkita_advanced' => __('Advanced Performance & Cleanup', 'padangkita'),
+            'padangkita_breadcrumb' => __('Breadcrumbs', 'padangkita'),
             'padangkita_footer' => __('Footer', 'padangkita'),
             'padangkita_pwa' => __('Progressive Web App', 'padangkita'),
         ];
@@ -101,6 +112,18 @@ final class Customizer
                 ['title' => $title, 'panel' => 'padangkita_theme_options']
             );
         }
+
+        $this->addSetting(
+            $customize,
+            'padangkita_logo_invert_dark',
+            __('Invert logo colors in dark mode', 'padangkita'),
+            'checkbox',
+            false,
+            'title_tagline',
+            'wp_validate_boolean',
+            ['description' => __('Applies a CSS invert filter to the site logo when dark mode is active.', 'padangkita')],
+            'postMessage'
+        );
 
         $this->addSetting(
             $customize,
@@ -360,6 +383,21 @@ final class Customizer
             '100.4172',
             'padangkita_header',
             static fn($value): string => (string) min(180, max(-180, round((float) $value, 4)))
+        );
+        $customize->add_control(
+            new WeatherLocationPickerControl(
+                $customize,
+                'padangkita_weather_location_picker',
+                [
+                    'label' => __('Pick location', 'padangkita'),
+                    'description' => __('Search for a city or use coordinates instead of entering them manually.', 'padangkita'),
+                    'section' => 'padangkita_header',
+                    'settings' => [],
+                    'lat_setting' => 'padangkita_weather_lat',
+                    'lon_setting' => 'padangkita_weather_lon',
+                    'label_setting' => 'padangkita_weather_label',
+                ]
+            )
         );
         $this->addSetting(
             $customize,
@@ -732,6 +770,26 @@ final class Customizer
         );
         $this->addSetting(
             $customize,
+            'padangkita_comments_disabled',
+            __('Totally disable comments', 'padangkita'),
+            'checkbox',
+            false,
+            'padangkita_comments',
+            'wp_validate_boolean',
+            ['description' => __('Removes the comment form and hides all comment sections site-wide.', 'padangkita')]
+        );
+        $this->addSetting(
+            $customize,
+            'padangkita_comments_hide_existing',
+            __('Hide existing comments', 'padangkita'),
+            'checkbox',
+            true,
+            'padangkita_comments',
+            'wp_validate_boolean',
+            ['description' => __('When comments are totally disabled, hide previously submitted comments as well.', 'padangkita')]
+        );
+        $this->addSetting(
+            $customize,
             'padangkita_comments_provider',
             __('Comment system', 'padangkita'),
             'select',
@@ -1087,6 +1145,59 @@ final class Customizer
             static fn($value): int => min(120, max(0, absint($value))),
             ['input_attrs' => ['min' => 0, 'max' => 120, 'step' => 1]]
         );
+        $this->addSetting(
+            $customize,
+            'padangkita_pwa_button_enabled',
+            __('Show install app button', 'padangkita'),
+            'checkbox',
+            true,
+            'padangkita_pwa',
+            'wp_validate_boolean',
+            ['description' => __('Shows an install button/banner on the site when PWA is available.', 'padangkita')]
+        );
+        $this->addSetting(
+            $customize,
+            'padangkita_pwa_button_style',
+            __('Install button position & style', 'padangkita'),
+            'select',
+            'float-bottom-right',
+            'padangkita_pwa',
+            [$this, 'sanitizeChoice'],
+            [
+                'choices' => [
+                    'float-bottom' => __('Bottom Float', 'padangkita'),
+                    'float-bottom-right' => __('Float Bottom Right', 'padangkita'),
+                    'float-bottom-left' => __('Float Bottom Left', 'padangkita'),
+                    'float-bottom-center' => __('Float Bottom Center', 'padangkita'),
+                    'beside-weather' => __('Beside Weather (Right)', 'padangkita'),
+                    'beside-clock' => __('Beside Clock (Left)', 'padangkita'),
+                    'above-header' => __('Above Top Header (Slide Animation)', 'padangkita'),
+                ],
+                'description' => __('Select where and how the install app prompt button is displayed: floating at the bottom corners/center, full bottom bar, inline in the top bar header, or sliding down as a banner above the top header.', 'padangkita'),
+            ]
+        );
+        $this->addSetting(
+            $customize,
+            'padangkita_pwa_button_text',
+            __('Install button text', 'padangkita'),
+            'text',
+            __('Install App', 'padangkita'),
+            'padangkita_pwa',
+            'sanitize_text_field',
+            ['description' => __('Label displayed on the install button or action button.', 'padangkita')],
+            'postMessage'
+        );
+        $this->addSetting(
+            $customize,
+            'padangkita_pwa_button_desc',
+            __('Banner & floating description', 'padangkita'),
+            'text',
+            __('Install {app_name} on your device for a faster and smoother experience.', 'padangkita'),
+            'padangkita_pwa',
+            'sanitize_text_field',
+            ['description' => __('Description shown on the above-header banner and full bottom float bar. Use {app_name} as placeholder for the site/app name.', 'padangkita')],
+            'postMessage'
+        );
         for ($position = 1; $position <= 4; $position++) {
             $customize->add_setting(
                 'padangkita_pwa_screenshot_' . $position,
@@ -1108,6 +1219,64 @@ final class Customizer
                 )
             );
         }
+        // Breadcrumb options
+        $this->addSetting(
+            $customize,
+            'padangkita_breadcrumb_enabled',
+            __('Enable breadcrumbs', 'padangkita'),
+            'checkbox',
+            true,
+            'padangkita_breadcrumb',
+            'wp_validate_boolean',
+            ['description' => __('Display hierarchical breadcrumb navigation on your site.', 'padangkita')]
+        );
+        $this->addSetting(
+            $customize,
+            'padangkita_breadcrumb_post',
+            __('Enable in single posts', 'padangkita'),
+            'checkbox',
+            true,
+            'padangkita_breadcrumb',
+            'wp_validate_boolean'
+        );
+        $this->addSetting(
+            $customize,
+            'padangkita_breadcrumb_page',
+            __('Enable in static pages', 'padangkita'),
+            'checkbox',
+            true,
+            'padangkita_breadcrumb',
+            'wp_validate_boolean'
+        );
+        $this->addSetting(
+            $customize,
+            'padangkita_breadcrumb_archive',
+            __('Enable in archives', 'padangkita'),
+            'checkbox',
+            true,
+            'padangkita_breadcrumb',
+            'wp_validate_boolean',
+            ['description' => __('Category, tag, author, date, and taxonomy archives.', 'padangkita')]
+        );
+        $this->addSetting(
+            $customize,
+            'padangkita_breadcrumb_search',
+            __('Enable in search results', 'padangkita'),
+            'checkbox',
+            true,
+            'padangkita_breadcrumb',
+            'wp_validate_boolean'
+        );
+        $this->addSetting(
+            $customize,
+            'padangkita_breadcrumb_404',
+            __('Enable in 404 page', 'padangkita'),
+            'checkbox',
+            true,
+            'padangkita_breadcrumb',
+            'wp_validate_boolean'
+        );
+
         $this->addSetting(
             $customize,
             'padangkita_single_show_share',
@@ -1177,7 +1346,13 @@ final class Customizer
         $partials = [
             'branding' => [
                 '.site-branding',
-                ['blogname', 'blogdescription', 'custom_logo', 'padangkita_mobile_menu_side'],
+                [
+                    'blogname',
+                    'blogdescription',
+                    'custom_logo',
+                    'padangkita_mobile_menu_side',
+                    'padangkita_logo_invert_dark',
+                ],
             ],
             'breaking' => [
                 '.breaking-news',
@@ -1245,6 +1420,8 @@ final class Customizer
             'comments' => [
                 '.comments-area',
                 [
+                    'padangkita_comments_disabled',
+                    'padangkita_comments_hide_existing',
                     'padangkita_comments_provider',
                     'padangkita_facebook_app_id',
                     'padangkita_facebook_comments_count',
@@ -1433,6 +1610,13 @@ final class Customizer
             'site',
             'colon',
             'dot',
+            'float-bottom',
+            'float-bottom-right',
+            'float-bottom-left',
+            'float-bottom-center',
+            'beside-weather',
+            'beside-clock',
+            'above-header',
         ];
 
         return in_array($value, $choices, true)

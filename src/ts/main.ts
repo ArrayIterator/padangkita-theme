@@ -646,12 +646,16 @@ document.querySelectorAll<HTMLElement>('[data-article-sharing]').forEach((sharin
   const status = sharing.querySelector<HTMLElement>('[data-share-status]');
   const url = copyButton?.dataset.shareUrl ?? window.location.href;
   const title = document.querySelector('h1')?.textContent?.trim() ?? document.title;
-
+  let copyTimeout: number | null = null;
   copyButton?.addEventListener('click', () => {
     void copyShareUrl(url)
       .then(() => {
         if (status) {
+          clearTimeout(copyTimeout ?? 0);
           status.textContent = copyButton.dataset.copySuccess ?? '';
+          copyTimeout = setTimeout(() => {
+            status.textContent = '';
+          }, 1500) as unknown as number;
         }
       })
       .catch((error: unknown) => {
@@ -2032,92 +2036,370 @@ if (typeof MutationObserver !== 'undefined' && typeof document !== 'undefined') 
 }
 
 const installDialog = document.querySelector<HTMLElement>('[data-pwa-install]');
-if (installDialog) {
-  const openButtons = document.querySelectorAll<HTMLElement>('[data-pwa-install-open]');
-  const submit = installDialog.querySelector<HTMLButtonElement>('[data-pwa-install-submit]');
-  const iosHint = installDialog.querySelector<HTMLElement>('[data-pwa-install-ios]');
-  const standalone = window.matchMedia('(display-mode: standalone)').matches
-    || (navigator as Navigator & { standalone?: boolean }).standalone === true;
-  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent)
-    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const dismissedCookie = /(?:^|;\s*)padangkita_pwa_dismissed=1(?:;|$)/.test(document.cookie);
-  let deferredPrompt: BeforeInstallPromptEvent | null = null;
-  let autoTimer = 0;
+const openButtons = document.querySelectorAll<HTMLElement>('[data-pwa-install-open]');
+const pwaDismissButtons = document.querySelectorAll<HTMLElement>('[data-pwa-button-dismiss]');
+const submit = installDialog?.querySelector<HTMLButtonElement>('[data-pwa-install-submit]');
+const iosHint = installDialog?.querySelector<HTMLElement>('[data-pwa-install-ios]');
+const browserHint = installDialog?.querySelector<HTMLElement>('[data-pwa-install-browser]');
 
-  const available = (): boolean => !standalone && (deferredPrompt !== null || isIos);
-  const syncButtons = (): void => {
-    openButtons.forEach((button) => {
-      button.hidden = !available();
+const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent)
+  || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isPreview = Boolean(
+  (window as Window & { wp?: { customize?: unknown } }).wp?.customize ||
+  window.location.search.includes('customize_changeset_uuid') ||
+  document.body?.classList.contains('wp-customizer')
+);
+
+const getCookie = (name: string): string | null => {
+  const match = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]+)'));
+  return match ? decodeURIComponent(match[1]) : null;
+};
+
+const setSessionCookie = (name: string, value: string): void => {
+  const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+  document.cookie = `${name}=${encodeURIComponent(value)}; Path=/; SameSite=Lax${secure}`;
+};
+
+const setTimedCookie = (name: string, value: string, maxAgeSeconds: number): void => {
+  const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+  document.cookie = `${name}=${encodeURIComponent(value)}; Path=/; Max-Age=${maxAgeSeconds}; SameSite=Lax${secure}`;
+};
+
+let appInstalledDetected = false;
+
+// Check if app is running in standalone mode
+const isStandaloneMode = (): boolean => {
+  if (isPreview) {
+    return false;
+  }
+  return document.documentElement.classList.contains('is-pwa-standalone')
+    || window.matchMedia('(display-mode: standalone)').matches
+    || (navigator as Navigator & { standalone?: boolean }).standalone === true
+    || document.referrer.includes('android-app://')
+    || window.location.search.includes('source=pwa');
+};
+
+const isAppInstalledOrStandalone = (): boolean => {
+  if (isPreview) {
+    return false;
+  }
+  return appInstalledDetected || isStandaloneMode();
+};
+
+// Check whether the app is already installed
+if (typeof navigator !== 'undefined' && 'getInstalledRelatedApps' in navigator) {
+  try {
+    (navigator as Navigator & {
+      getInstalledRelatedApps?: () => Promise<Array<{ platform: string; id?: string; url?: string }>>;
+    }).getInstalledRelatedApps?.()
+      .then((relatedApps) => {
+        if (Array.isArray(relatedApps) && relatedApps.length > 0) {
+          appInstalledDetected = true;
+          syncPwaUI();
+        }
+      })
+      .catch(() => {});
+  } catch {
+    // API not supported
+  }
+}
+
+// Check if layer button was dismissed within the 1-hour window
+const isButtonDismissed = (): boolean => {
+  if (isPreview) {
+    return false;
+  }
+  const cookieVal = getCookie('padangkita_pwa_button_dismissed');
+  if (cookieVal) {
+    const ts = Number(cookieVal);
+    if (!Number.isNaN(ts) && ts > 0) {
+      const timeMs = ts < 1e11 ? ts * 1000 : ts;
+      const elapsed = Date.now() - timeMs;
+      if (elapsed >= 0 && elapsed < 3600 * 1000) {
+        return true;
+      }
+    } else {
+      return true;
+    }
+  }
+
+  try {
+    const until = Number(localStorage.getItem('padangkita_pwa_button_dismissed_until'));
+    if (until && Date.now() < until) {
+      return true;
+    }
+  } catch {
+    // Storage unavailable
+  }
+
+  return false;
+};
+
+// Check if auto popup is disabled for current session
+const isAutoPopupDisabled = (): boolean => {
+  if (isPreview || isAppInstalledOrStandalone()) {
+    return true;
+  }
+  if (isButtonDismissed()) {
+    return true;
+  }
+  try {
+    if (sessionStorage.getItem('padangkita_pwa_autopopup_disabled') === '1') {
+      return true;
+    }
+  } catch {
+    // Storage unavailable
+  }
+  if (getCookie('padangkita_pwa_autopopup_disabled') === '1') {
+    return true;
+  }
+  return false;
+};
+
+let deferredPrompt: BeforeInstallPromptEvent | null = null;
+let autoTimer = 0;
+let hasUserInteracted = isPreview;
+
+const triggerUserInteraction = (): void => {
+  if (hasUserInteracted) {
+    return;
+  }
+  hasUserInteracted = true;
+  removeInteractionListeners();
+  syncPwaUI();
+  scheduleAutoPopup();
+};
+
+const interactionEvents = ['scroll', 'click', 'touchstart', 'pointerdown', 'mousemove', 'keydown'] as const;
+
+const addInteractionListeners = (): void => {
+  if (hasUserInteracted) {
+    return;
+  }
+  interactionEvents.forEach((eventName) => {
+    window.addEventListener(eventName, triggerUserInteraction, {
+      passive: true,
+      capture: true,
+      once: true,
     });
-    if (submit) {
-      submit.hidden = deferredPrompt === null;
-    }
-    if (iosHint) {
-      iosHint.hidden = deferredPrompt !== null || !isIos;
-    }
-  };
-  const open = (): void => {
-    if (!available()) {
-      return;
-    }
-    syncButtons();
-    installDialog.hidden = false;
-    document.documentElement.classList.add('has-pwa-install');
-    submit?.focus({ preventScroll: true });
-  };
-  const close = (remember: boolean): void => {
-    installDialog.hidden = true;
-    document.documentElement.classList.remove('has-pwa-install');
-    window.clearTimeout(autoTimer);
-    if (remember) {
-      const secure = window.location.protocol === 'https:' ? '; Secure' : '';
-      document.cookie = `padangkita_pwa_dismissed=1; Path=/; Max-Age=2592000; SameSite=Lax${secure}`;
-    }
-  };
+  });
+};
 
-  window.addEventListener('beforeinstallprompt', (event) => {
-    event.preventDefault();
-    deferredPrompt = event as BeforeInstallPromptEvent;
-    syncButtons();
-    scheduleAuto();
+const removeInteractionListeners = (): void => {
+  interactionEvents.forEach((eventName) => {
+    window.removeEventListener(eventName, triggerUserInteraction, {
+      capture: true,
+    });
   });
-  window.addEventListener('appinstalled', () => {
-    deferredPrompt = null;
-    close(true);
-    syncButtons();
+};
+
+const disableAutoPopupSession = (): void => {
+  window.clearTimeout(autoTimer);
+  autoTimer = 0;
+  try {
+    sessionStorage.setItem('padangkita_pwa_autopopup_disabled', '1');
+  } catch {
+    // Storage unavailable
+  }
+  setSessionCookie('padangkita_pwa_autopopup_disabled', '1');
+};
+
+const markPwaInstalled = (): void => {
+  if (isPreview) {
+    return;
+  }
+  appInstalledDetected = true;
+  document.documentElement.classList.add('is-pwa-standalone');
+  dismissPwaButton();
+};
+
+const dismissPwaButton = (): void => {
+  if (isPreview) {
+    return;
+  }
+  const now = Date.now();
+  // Remember dismissal for 1 hour
+  setTimedCookie('padangkita_pwa_button_dismissed', String(now), 3600);
+  try {
+    localStorage.setItem('padangkita_pwa_button_dismissed_until', String(now + 3600 * 1000));
+  } catch {
+    // Storage unavailable
+  }
+
+  // Disable auto popup for this session
+  disableAutoPopupSession();
+
+  syncPwaUI();
+};
+
+const showPwaButton = (button: HTMLElement): void => {
+  if (isAppInstalledOrStandalone()) {
+    button.hidden = true;
+    button.setAttribute('hidden', '');
+    return;
+  }
+  if (button.hidden) {
+    button.hidden = false;
+    button.removeAttribute('hidden');
+  }
+};
+
+const syncPwaUI = (): void => {
+  const isInstalled = isAppInstalledOrStandalone();
+  if (isStandaloneMode()) {
+    document.documentElement.classList.add('is-pwa-standalone');
+  }
+  const hideButton = !isPreview && (isInstalled || isButtonDismissed() || !hasUserInteracted);
+
+  document.querySelectorAll<HTMLElement>('[data-pwa-button]').forEach((button) => {
+    if (hideButton) {
+      button.hidden = true;
+      button.setAttribute('hidden', '');
+    } else {
+      showPwaButton(button);
+    }
   });
-  openButtons.forEach((button) => button.addEventListener('click', open));
+  document.querySelectorAll<HTMLElement>('[data-pwa-install-open]').forEach((button) => {
+    if (!isPreview && isInstalled) {
+      button.hidden = true;
+      button.setAttribute('hidden', '');
+    } else {
+      button.hidden = false;
+      button.removeAttribute('hidden');
+    }
+  });
+  if (submit) {
+    submit.hidden = !isPreview && deferredPrompt === null;
+  }
+  if (iosHint) {
+    iosHint.hidden = !isPreview && (deferredPrompt !== null || !isIos);
+  }
+  if (browserHint) {
+    browserHint.hidden = !isPreview && (deferredPrompt !== null || isIos);
+  }
+};
+
+const openInstallDialog = (): void => {
+  if (!installDialog || isAppInstalledOrStandalone()) {
+    return;
+  }
+  installDialog.hidden = false;
+  document.documentElement.classList.add('has-pwa-install');
+  submit?.focus({ preventScroll: true });
+};
+
+const closeInstallDialog = (): void => {
+  if (installDialog) {
+    installDialog.hidden = true;
+  }
+  document.documentElement.classList.remove('has-pwa-install');
+  // Suppress auto popup for the rest of the session
+  disableAutoPopupSession();
+  syncPwaUI();
+};
+
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  deferredPrompt = event as BeforeInstallPromptEvent;
+  syncPwaUI();
+  scheduleAutoPopup();
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredPrompt = null;
+  markPwaInstalled();
+  closeInstallDialog();
+  syncPwaUI();
+});
+
+openButtons.forEach((button) => button.addEventListener('click', (event) => {
+  event.preventDefault();
+  if (deferredPrompt) {
+    if (installDialog) {
+      openInstallDialog();
+    } else {
+      markPwaInstalled();
+      void deferredPrompt.prompt().then(() => {
+        deferredPrompt = null;
+        syncPwaUI();
+      });
+    }
+  } else if (installDialog) {
+    openInstallDialog();
+  }
+}));
+
+pwaDismissButtons.forEach((button) => {
+  button.addEventListener('click', (event) => {
+    event.stopPropagation();
+    dismissPwaButton();
+  });
+});
+
+if (installDialog) {
   installDialog.querySelectorAll<HTMLElement>('[data-pwa-install-close]').forEach((button) => {
-    button.addEventListener('click', () => close(true));
+    button.addEventListener('click', () => closeInstallDialog());
   });
   installDialog.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
-      close(true);
+      closeInstallDialog();
     }
   });
   submit?.addEventListener('click', async () => {
+    markPwaInstalled();
+    closeInstallDialog();
+
     if (!deferredPrompt) {
       return;
     }
     const promptEvent = deferredPrompt;
     deferredPrompt = null;
-    await promptEvent.prompt();
-    const choice = await promptEvent.userChoice;
-    close(choice.outcome === 'dismissed');
-    syncButtons();
-  });
-
-  function scheduleAuto(): void {
-    if (dismissedCookie || standalone || autoTimer !== 0 || !available()) {
-      return;
+    try {
+      await promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
+      if (choice.outcome === 'accepted') {
+        appInstalledDetected = true;
+      }
+    } catch {
+      // Ignore prompt error
     }
-    const delay = Number.parseInt(installDialog?.dataset.delay ?? '8', 10) || 0;
-    autoTimer = window.setTimeout(open, delay * 1000);
-  }
-
-  syncButtons();
-  scheduleAuto();
+    syncPwaUI();
+  });
 }
+
+function scheduleAutoPopup(): void {
+  if (!hasUserInteracted || !installDialog || isAppInstalledOrStandalone() || autoTimer !== 0 || isAutoPopupDisabled()) {
+    return;
+  }
+  if (!deferredPrompt && !isIos) {
+    return;
+  }
+  const delay = Number.parseInt(installDialog.dataset.delay ?? '8', 10) || 0;
+  autoTimer = window.setTimeout(openInstallDialog, delay * 1000);
+}
+
+let pwaInitialized = false;
+
+const initPwa = (): void => {
+  if (pwaInitialized) {
+    return;
+  }
+  pwaInitialized = true;
+  if (!hasUserInteracted) {
+    addInteractionListeners();
+  }
+  syncPwaUI();
+  if (hasUserInteracted) {
+    scheduleAutoPopup();
+  }
+};
+
+if (document.readyState !== 'loading') {
+  initPwa();
+} else {
+  document.addEventListener('DOMContentLoaded', initPwa);
+}
+window.addEventListener('load', initPwa);
 
 interface FacebookSdk {
   XFBML: { parse(element?: Element): void };

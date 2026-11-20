@@ -23,3 +23,21 @@ Domain Path: /languages
     --palette-warning-color: #C77D11;
     --palette-error-color: #B42318;
 }
+
+html[data-color-scheme="dark"] .custom-logo.is-inverted,
+html[data-color-scheme="dark"] .custom-logo-link img.is-inverted,
+html[data-color-scheme="dark"] .site-branding img.is-inverted,
+html[data-color-scheme="dark"] .site-branding.is-inverted img,
+html[data-color-scheme="dark"] img.is-inverted {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+@media (prefers-color-scheme: dark) {
+    html[data-color-scheme="system"] .custom-logo.is-inverted,
+    html[data-color-scheme="system"] .custom-logo-link img.is-inverted,
+    html[data-color-scheme="system"] .site-branding img.is-inverted,
+    html[data-color-scheme="system"] .site-branding.is-inverted img,
+    html[data-color-scheme="system"] img.is-inverted {
+        filter: invert(1) hue-rotate(180deg);
+    }
+}

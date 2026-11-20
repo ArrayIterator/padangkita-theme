@@ -5,6 +5,7 @@
 declare(strict_types=1);
 
 get_header();
+\PadangKita\Breadcrumb\Breadcrumb::render('breadcrumb');
 ?>
 <section class="not-found page-section" aria-labelledby="not-found-title">
     <div class="not-found__content">

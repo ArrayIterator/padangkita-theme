@@ -69,6 +69,13 @@ $delay = min(120, max(0, absint(get_theme_mod('padangkita_pwa_install_delay', 8)
                 <li><?php esc_html_e('Choose “Add to Home Screen”.', 'padangkita'); ?></li>
             </ol>
         </div>
+        <div class="pwa-install__browser" data-pwa-install-browser hidden>
+            <p><?php esc_html_e('To install this app on your device:', 'padangkita'); ?></p>
+            <ol>
+                <li><?php esc_html_e('Open your browser menu or address bar.', 'padangkita'); ?></li>
+                <li><?php esc_html_e('Select “Install App” or “Add to Home Screen”.', 'padangkita'); ?></li>
+            </ol>
+        </div>
         <footer class="pwa-install__actions">
             <button class="pwa-install__later" type="button" data-pwa-install-close>
                 <?php esc_html_e('Not now', 'padangkita'); ?>

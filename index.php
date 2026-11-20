@@ -37,7 +37,7 @@ $hasSidebar = is_active_sidebar('news-sidebar') || is_active_sidebar('sticky-new
         <?php endif; ?>
         <?php \PadangKita\Setup\Widgets::area('archive-bottom'); ?>
     </section>
-    <?php get_sidebar(); ?>
+    <?php get_sidebar('news'); ?>
 </div>
 <?php \PadangKita\Setup\Widgets::area('archive-bottom-wide'); ?>
 <?php

@@ -71,6 +71,10 @@ final class PWA
             return;
         }
 
+        if (!is_customize_preview()) {
+            echo "<script>(function(){try{var m=window.matchMedia;if((m&&m('(display-mode:standalone)').matches)||(window.navigator&&window.navigator.standalone===true)||(document.referrer&&document.referrer.indexOf('android-app://')!==-1)||/[?&](?:source|utm_source)=pwa\\b/.test(location.search)){document.documentElement.classList.add('is-pwa-standalone');}}catch(e){}})();</script>\n";
+        }
+
         $themeColor = sanitize_hex_color((string) get_theme_mod('padangkita_pwa_theme_color', '#052962'));
         printf(
             '<link rel="manifest" href="%s">' . "\n",
@@ -85,13 +89,35 @@ final class PWA
         );
     }
 
+    public static function isButtonPosition(string $position): bool
+    {
+        if (!get_theme_mod('padangkita_pwa_enabled', false) || !get_theme_mod('padangkita_pwa_button_enabled', true)) {
+            return false;
+        }
+
+        $style = (string) get_theme_mod('padangkita_pwa_button_style', 'float-bottom-right');
+
+        return $style === $position;
+    }
+
     public function printInstallPrompt(): void
     {
-        if (!$this->isEnabled() || !get_theme_mod('padangkita_pwa_install_prompt', true)) {
+        if (!$this->isEnabled()) {
             return;
         }
 
-        get_template_part('template-parts/pwa/install-prompt', null, ['screenshots' => $this->screenshots()]);
+        if (get_theme_mod('padangkita_pwa_install_prompt', true)) {
+            get_template_part('template-parts/pwa/install-prompt', null, ['screenshots' => $this->screenshots()]);
+        }
+
+        if (self::isButtonPosition('float-bottom-right')
+            || self::isButtonPosition('float-bottom-left')
+            || self::isButtonPosition('float-bottom-center')
+            || self::isButtonPosition('float-bottom')
+        ) {
+            $style = (string) get_theme_mod('padangkita_pwa_button_style', 'float-bottom-right');
+            get_template_part('template-parts/pwa/install-button', null, ['style' => $style]);
+        }
     }
 
     /**
@@ -181,9 +207,16 @@ final class PWA
             'name' => $name !== '' ? $name : get_bloginfo('name'),
             'short_name' => $shortName !== '' ? $shortName : get_bloginfo('name'),
             'description' => $description,
-            'start_url' => home_url('/'),
+            'start_url' => home_url('/?source=pwa'),
             'scope' => home_url('/'),
             'display' => 'standalone',
+            'related_applications' => [
+                [
+                    'platform' => 'webapp',
+                    'url' => home_url('/padangkita-manifest.webmanifest'),
+                    'id' => home_url('/'),
+                ],
+            ],
             'background_color' => $backgroundColor ?: '#FFFFFF',
             'theme_color' => $themeColor ?: '#052962',
             'icons' => [

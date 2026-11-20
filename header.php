@@ -45,6 +45,9 @@ if (in_array($cookieColorScheme, ['light', 'dark'], true)) {
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="skip-link screen-reader-text" href="#main-content"><?php esc_html_e('Skip to content', 'padangkita'); ?></a>
+<?php if (\PadangKita\PWA\PWA::isButtonPosition('above-header')) : ?>
+    <?php get_template_part('template-parts/pwa/install-button', null, ['style' => 'above-header']); ?>
+<?php endif; ?>
 <?php get_template_part('template-parts/header/top-bar'); ?>
 <?php get_template_part('template-parts/header/breaking-news'); ?>
 <header
@@ -125,15 +128,19 @@ if (in_array($cookieColorScheme, ['light', 'dark'], true)) {
                 <?php echo \PadangKita\Icons\Icon::render('search'); ?>
             </button>
             <?php if (get_theme_mod('padangkita_dark_mode_toggle_enabled', true)) : ?>
+                <?php
+                $isDarkInit = $colorScheme === 'dark';
+                $toggleLabel = $isDarkInit ? __('Switch to light theme', 'padangkita') : __('Switch to dark theme', 'padangkita');
+                ?>
                 <button
                     type="button"
                     data-theme-toggle
-                    aria-pressed="false"
-                    aria-label="<?php esc_attr_e('Toggle dark theme', 'padangkita'); ?>"
+                    aria-pressed="<?php echo $isDarkInit ? 'true' : 'false'; ?>"
+                    aria-label="<?php echo esc_attr($toggleLabel); ?>"
                 >
                     <?php echo \PadangKita\Icons\Icon::render('material:dark_mode', ['class' => 'theme-icon-dark']); ?>
                     <?php echo \PadangKita\Icons\Icon::render('material:light_mode', ['class' => 'theme-icon-light']); ?>
-                    <span class="screen-reader-text"><?php esc_html_e('Toggle dark theme', 'padangkita'); ?></span>
+                    <span class="screen-reader-text"><?php echo esc_html($toggleLabel); ?></span>
                 </button>
             <?php endif; ?>
         </div>

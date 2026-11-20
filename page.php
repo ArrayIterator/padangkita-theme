@@ -5,6 +5,7 @@
 declare(strict_types=1);
 
 get_header();
+\PadangKita\Breadcrumb\Breadcrumb::render('breadcrumb');
 ?>
 <div class="content-layout content-layout--article">
     <div class="single-content">

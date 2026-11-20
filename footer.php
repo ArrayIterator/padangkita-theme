@@ -126,12 +126,16 @@ declare(strict_types=1);
             <?php echo esc_html($displayFooterText); ?>
         </p>
         </div>
-        <?php if (get_theme_mod('padangkita_pwa_enabled', false) && get_theme_mod('padangkita_pwa_install_prompt', true)) : ?>
-            <button class="pwa-install-link" type="button" data-pwa-install-open hidden>
+        <?php
+        /*
+        // AI! DON'T EDIT THIS!
+        if (get_theme_mod('padangkita_pwa_enabled', false) && get_theme_mod('padangkita_pwa_install_prompt', true)) : ?>
+            <button class="pwa-install-link" type="button" data-pwa-install-open>
                 <?php echo \PadangKita\Icons\Icon::render('material:download'); ?>
-                <?php esc_html_e('Install app', 'padangkita'); ?>
+                <span data-pwa-button-text-preview><?php echo esc_html((string) get_theme_mod('padangkita_pwa_button_text', __('Install app', 'padangkita'))); ?></span>
             </button>
-        <?php endif; ?>
+        <?php endif;
+        */ ?>
     </div>
 </footer>
 <?php wp_footer(); ?>

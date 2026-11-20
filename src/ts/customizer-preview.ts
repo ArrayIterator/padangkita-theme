@@ -62,6 +62,14 @@ if (customize) {
       }
     });
 
+    customize('padangkita_logo_invert_dark')?.bind((value) => {
+      const enabled = value === true || value === 1 || value === '1' || value === 'true';
+      const logos = document.querySelectorAll<HTMLElement>('.custom-logo, .site-branding img, .custom-logo-link img');
+      logos.forEach((logo) => {
+        logo.classList.toggle('is-inverted', enabled);
+      });
+    });
+
     customize('padangkita_breaking_news_enabled')?.bind((value) => {
       const ticker = document.querySelector<HTMLElement>('[data-breaking-ticker]');
       if (ticker) {
@@ -157,5 +165,28 @@ if (customize) {
         }
       });
     }
+
+    customize('padangkita_pwa_button_enabled')?.bind((value) => {
+      const enabled = value === true || value === 1 || value === '1' || value === 'true';
+      document.querySelectorAll<HTMLElement>('[data-pwa-button]').forEach((button) => {
+        button.hidden = !enabled;
+      });
+    });
+
+    customize('padangkita_pwa_button_text')?.bind((value) => {
+      const text = typeof value === 'string' && value.trim() !== '' ? value : 'Install App';
+      document.querySelectorAll<HTMLElement>('[data-pwa-button-text-preview]').forEach((el) => {
+        el.textContent = text;
+      });
+    });
+
+    customize('padangkita_pwa_button_desc')?.bind((value) => {
+      const desc = typeof value === 'string' && value.trim() !== '' ? value : '';
+      const appName = document.querySelector<HTMLElement>('.site-title a, .site-branding a')?.textContent?.trim() || 'App';
+      const formatted = desc.replace(/\{app_name\}/gi, appName);
+      document.querySelectorAll<HTMLElement>('[data-pwa-button-desc-preview]').forEach((el) => {
+        el.textContent = formatted;
+      });
+    });
   });
 }

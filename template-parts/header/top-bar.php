@@ -74,6 +74,9 @@ $conditions = [
                     <time data-clock-time><?php echo esc_html($clockNow->format($clockFormat)); ?></time>
                 </p>
             <?php endif; ?>
+            <?php if (\PadangKita\PWA\PWA::isButtonPosition('beside-clock')) : ?>
+                <?php get_template_part('template-parts/pwa/install-button', null, ['style' => 'beside-clock']); ?>
+            <?php endif; ?>
         </div>
         <div class="top-bar__end">
             <?php if ($hasMenu) : ?>
@@ -122,6 +125,9 @@ $conditions = [
                         </button>
                     <?php endif; ?>
                 </div>
+            <?php endif; ?>
+            <?php if (\PadangKita\PWA\PWA::isButtonPosition('beside-weather')) : ?>
+                <?php get_template_part('template-parts/pwa/install-button', null, ['style' => 'beside-weather']); ?>
             <?php endif; ?>
         </div>
     </div>

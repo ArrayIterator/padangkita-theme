@@ -5,8 +5,9 @@
 declare(strict_types=1);
 
 get_header();
+\PadangKita\Breadcrumb\Breadcrumb::render('breadcrumb');
 ?>
-    <div class="content-layout content-layout--article">
+<div class="content-layout content-layout--article">
     <div class="single-content">
         <?php
 if (have_posts()) :
@@ -21,7 +22,7 @@ if (have_posts()) :
 endif;
         ?>
     </div>
-    <?php get_sidebar(); ?>
+    <?php get_sidebar('single'); ?>
 </div>
 <?php \PadangKita\Setup\Widgets::area('single-bottom-wide'); ?>
 <?php

@@ -5,6 +5,7 @@
 declare(strict_types=1);
 
 get_header();
+\PadangKita\Breadcrumb\Breadcrumb::render('breadcrumb');
 $archiveLayout = \PadangKita\Setup\Preferences::articleLayout('padangkita_archive_layout', 'archive');
 $hasSidebar = is_active_sidebar('news-sidebar') || is_active_sidebar('sticky-news-sidebar');
 ?>
@@ -38,7 +39,7 @@ $hasSidebar = is_active_sidebar('news-sidebar') || is_active_sidebar('sticky-new
         <?php endif; ?>
         <?php \PadangKita\Setup\Widgets::area('archive-bottom'); ?>
     </section>
-    <?php get_sidebar(); ?>
+    <?php get_sidebar('news'); ?>
 </div>
 <?php \PadangKita\Setup\Widgets::area('archive-bottom-wide'); ?>
 <?php

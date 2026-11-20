@@ -180,3 +180,260 @@ body > .select2-container {
 .padangkita-markets-picker .button {
   justify-self: start;
 }
+
+/* Customizer Weather Location Picker */
+.padangkita-location-picker-control {
+  margin-top: 8px;
+}
+
+.padangkita-location-picker-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.padangkita-location-picker-current {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #50575e;
+}
+
+/* Modal dialog in Admin / Customizer */
+dialog.padangkita-dialog {
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  max-width: min(32rem, calc(100vw - 2rem));
+  padding: 0;
+  width: 100%;
+  color: #1d2327;
+  background: #ffffff;
+  overflow: hidden;
+  z-index: 1000001;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+}
+
+dialog.padangkita-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+  z-index: 1000000;
+}
+
+.padangkita-dialog__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: transparent;
+  border: 0;
+  font-size: 24px;
+  line-height: 1;
+  color: #8c8f94;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.padangkita-dialog__close:hover {
+  color: #1d2327;
+}
+
+.padangkita-dialog__content {
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+/* Weather dialog styling in Admin */
+.weather-dialog__head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-right: 2rem;
+}
+
+.weather-dialog__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 12px;
+  background: rgba(5, 41, 98, 0.1);
+  color: #052962;
+  font-size: 1.4rem;
+  flex: none;
+}
+
+.weather-dialog__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+  color: #1d2327;
+}
+
+.weather-dialog__intro {
+  font-size: 0.82rem;
+  color: #646970;
+  margin: 0.2rem 0 0;
+}
+
+.weather-dialog__search {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid #8c8f94;
+  border-radius: 999px;
+  padding: 0.3rem 0.3rem 0.3rem 0.9rem;
+  background: #f6f7f7;
+}
+
+.weather-dialog__search:focus-within {
+  border-color: #2271b1;
+  box-shadow: 0 0 0 1px #2271b1;
+  background: #ffffff;
+}
+
+.weather-dialog__search input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  outline: 0;
+  box-shadow: none;
+  font-size: 13px;
+  padding: 0.4rem 0.2rem;
+  color: #1d2327;
+}
+
+.weather-dialog__btn {
+  border: 1px solid #8c8f94;
+  border-radius: 999px;
+  background: #f6f7f7;
+  color: #2c3338;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.weather-dialog__btn:hover {
+  background: #f0f0f1;
+  border-color: #2271b1;
+  color: #2271b1;
+}
+
+.weather-dialog__btn--primary {
+  background: #2271b1;
+  border-color: #2271b1;
+  color: #ffffff;
+}
+
+.weather-dialog__btn--primary:hover {
+  background: #135e96;
+  border-color: #135e96;
+  color: #ffffff;
+}
+
+.weather-dialog__results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 14rem;
+  overflow-y: auto;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.weather-dialog__results:empty {
+  display: none;
+}
+
+.weather-dialog__results button {
+  width: 100%;
+  display: grid;
+  text-align: left;
+  padding: 0.6rem 0.8rem;
+  border: 0;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.weather-dialog__results button:hover,
+.weather-dialog__results button:focus-visible {
+  background: rgba(34, 113, 177, 0.08);
+}
+
+.weather-dialog__result-name {
+  font-weight: 700;
+  color: #1d2327;
+}
+
+.weather-dialog__result-meta {
+  font-size: 0.78rem;
+  color: #646970;
+}
+
+.weather-dialog__divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: #646970;
+  margin: 0;
+  letter-spacing: 0.06em;
+}
+
+.weather-dialog__divider::before,
+.weather-dialog__divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #dcdcde;
+}
+
+.weather-dialog__coords {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.6rem;
+  align-items: end;
+}
+
+.weather-dialog__coords label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #2c3338;
+}
+
+.weather-dialog__coords input {
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #8c8f94;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.weather-dialog__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.weather-dialog__actions .weather-dialog__btn {
+  flex: 1;
+}
+
+.weather-dialog__status {
+  font-size: 0.8rem;
+  color: #646970;
+  margin: 0;
+  min-height: 1.2em;
+}

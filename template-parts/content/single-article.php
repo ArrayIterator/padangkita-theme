@@ -121,48 +121,54 @@ $featuredImageLink = in_array($featuredImageLink, ['post', 'image', 'none'], tru
             $shareTitle = get_the_title();
             ?>
             <div class="article-sharing" data-article-sharing>
-                <span class="article-sharing__label"><?php esc_html_e('Share this news', 'padangkita'); ?></span>
-                <a
-                    href="<?php echo esc_url('https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode($shareUrl)); ?>"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="<?php esc_attr_e('Share on Facebook', 'padangkita'); ?>"
-                ><?php echo \PadangKita\Icons\Icon::render('facebook'); ?></a>
-                <a
-                    href="<?php echo esc_url('https://twitter.com/intent/tweet?url=' . rawurlencode($shareUrl) . '&text=' . rawurlencode($shareTitle)); ?>"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="<?php esc_attr_e('Share on X', 'padangkita'); ?>"
-                ><?php echo \PadangKita\Icons\Icon::render('x'); ?></a>
-                <a
-                    href="<?php echo esc_url('https://api.whatsapp.com/send?text=' . rawurlencode($shareTitle . ' ' . $shareUrl)); ?>"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="<?php esc_attr_e('Share on WhatsApp', 'padangkita'); ?>"
-                ><?php echo \PadangKita\Icons\Icon::render('whatsapp'); ?></a>
-                <a
-                    href="<?php echo esc_url('mailto:?subject=' . rawurlencode($shareTitle) . '&body=' . rawurlencode($shareUrl)); ?>"
-                    aria-label="<?php esc_attr_e('Share by email', 'padangkita'); ?>"
-                ><?php echo \PadangKita\Icons\Icon::render('mail'); ?></a>
-                <button
-                    type="button"
-                    data-share-copy
-                    data-share-url="<?php echo esc_url($shareUrl); ?>"
-                    data-copy-success="<?php echo esc_attr__('Link copied to clipboard.', 'padangkita'); ?>"
-                    data-copy-error="<?php echo esc_attr__('The link could not be copied.', 'padangkita'); ?>"
-                >
-                    <?php echo \PadangKita\Icons\Icon::render('copy'); ?>
-                    <?php esc_html_e('Copy link', 'padangkita'); ?>
-                </button>
-                <button type="button" data-share-native>
-                    <?php echo \PadangKita\Icons\Icon::render('share'); ?>
-                    <?php esc_html_e('More options', 'padangkita'); ?>
-                </button>
-                <span data-share-status aria-live="polite"></span>
-                <button type="button" data-share-print>
-                    <?php echo \PadangKita\Icons\Icon::render('print'); ?>
-                    <?php esc_html_e('Print', 'padangkita'); ?>
-                </button>
+                <div class="article-sharing__label">
+                    <?php esc_html_e('Share this news', 'padangkita'); ?>
+                </div>
+                <div class="article-sharing__buttons">
+                    <a
+                        href="<?php echo esc_url('https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode($shareUrl)); ?>"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="<?php esc_attr_e('Share on Facebook', 'padangkita'); ?>"
+                    ><?php echo \PadangKita\Icons\Icon::render('facebook'); ?></a>
+                    <a
+                        href="<?php echo esc_url('https://twitter.com/intent/tweet?url=' . rawurlencode($shareUrl) . '&text=' . rawurlencode($shareTitle)); ?>"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="<?php esc_attr_e('Share on X', 'padangkita'); ?>"
+                    ><?php echo \PadangKita\Icons\Icon::render('x'); ?></a>
+                    <a
+                        href="<?php echo esc_url('https://api.whatsapp.com/send?text=' . rawurlencode($shareTitle . ' ' . $shareUrl)); ?>"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="<?php esc_attr_e('Share on WhatsApp', 'padangkita'); ?>"
+                    ><?php echo \PadangKita\Icons\Icon::render('whatsapp'); ?></a>
+                    <a
+                        href="<?php echo esc_url('mailto:?subject=' . rawurlencode($shareTitle) . '&body=' . rawurlencode($shareUrl)); ?>"
+                        aria-label="<?php esc_attr_e('Share by email', 'padangkita'); ?>"
+                    ><?php echo \PadangKita\Icons\Icon::render('mail'); ?></a>
+                    <div class="article-sharing__copy">
+                        <button
+                            type="button"
+                            data-share-copy
+                            data-share-url="<?php echo esc_url($shareUrl); ?>"
+                            data-copy-success="<?php echo esc_attr__('Link copied to clipboard.', 'padangkita'); ?>"
+                            data-copy-error="<?php echo esc_attr__('The link could not be copied.', 'padangkita'); ?>"
+                        >
+                            <?php echo \PadangKita\Icons\Icon::render('copy'); ?>
+                            <?php esc_html_e('Copy link', 'padangkita'); ?>
+                        </button>
+                        <span data-share-status aria-live="polite"></span>
+                    </div>
+                    <button type="button" data-share-native>
+                        <?php echo \PadangKita\Icons\Icon::render('share'); ?>
+                        <?php esc_html_e('More options', 'padangkita'); ?>
+                    </button>
+                    <button type="button" data-share-print>
+                        <?php echo \PadangKita\Icons\Icon::render('print'); ?>
+                        <?php esc_html_e('Print', 'padangkita'); ?>
+                    </button>
+                </div>
             </div>
         <?php endif; ?>
     </footer>

@@ -52,25 +52,37 @@ final class Widgets
     public static function register(): void
     {
         $areas = [
+
+            // homepage
             'homepage-top' => __('Homepage: Below Header (replaces the global below-header area)', 'padangkita'),
             'homepage-featured-sidebar' => __('Homepage Featured Sidebar', 'padangkita'),
             'homepage-sidebar' => __('Homepage Sidebar', 'padangkita'),
             'homepage-latest' => __('Homepage Latest News', 'padangkita'),
-            'single-before-article' => __('Single Post: Below Header (replaces the global area)', 'padangkita'),
-            'single-after-article' => __('Single Post: After Article (replaces related news when used)', 'padangkita'),
             'homepage-after-latest' => __('Homepage: After Latest News', 'padangkita'),
+
+            // single posts
+            'single-before-article' => __('Single Post: Below Header (replaces the global area)', 'padangkita'),
+            'single-sidebar' => __('Single Post Sidebar (single posts only)', 'padangkita'),
+            'sticky-single-sidebar' => __('Sticky Single Post Sidebar', 'padangkita'),
+            'single-after-article' => __('Single Post: After Article (replaces related news when used)', 'padangkita'),
             'single-bottom-wide' => __('Single Post: Full Width Below Content and Sidebar', 'padangkita'),
+
+            // static pages with sidebar template
+            'page-sidebar' => __('Page Sidebar (static pages with sidebar template)', 'padangkita'),
+            'sticky-page-sidebar' => __('Sticky Page Sidebar', 'padangkita'),
+
+            // archive, blog and search
+            'sticky-news-sidebar' => __('Sticky News Sidebar', 'padangkita'),
+            'news-sidebar' => __('News Sidebar (posts list, archives, search and blog; not pages, no single post)', 'padangkita'),
             'archive-bottom-wide' => __('Archive, Blog & Search: Full Width Below List and Sidebar', 'padangkita'),
             'archive-top' => __('Archive & Blog: Above List (replaces the global below-header area)', 'padangkita'),
             'archive-bottom' => __('Archive & Blog: Below List', 'padangkita'),
             'search-top' => __('Search: Above Results (replaces the global below-header area)', 'padangkita'),
             'search-bottom' => __('Search: Below Results', 'padangkita'),
+
+            // global
             'header-below' => __('Global: Below Header (Leaderboard)', 'padangkita'),
             'content-bottom' => __('Global: Above Footer', 'padangkita'),
-            'news-sidebar' => __('News Sidebar (posts, archives, search and blog; not pages)', 'padangkita'),
-            'sticky-news-sidebar' => __('Sticky News Sidebar', 'padangkita'),
-            'page-sidebar' => __('Page Sidebar (static pages with sidebar template)', 'padangkita'),
-            'sticky-page-sidebar' => __('Sticky Page Sidebar', 'padangkita'),
             'footer-one' => __('Footer Column One', 'padangkita'),
             'footer-two' => __('Footer Column Two', 'padangkita'),
         ];

@@ -8,6 +8,24 @@ if (post_password_required()) {
     return;
 }
 
+$commentsDisabled = (bool) get_theme_mod('padangkita_comments_disabled', false);
+if ($commentsDisabled) {
+    $hideExisting = (bool) get_theme_mod('padangkita_comments_hide_existing', true);
+    if ($hideExisting || !have_comments()) {
+        return;
+    }
+    ?>
+    <section class="comments-area" aria-labelledby="comments-heading">
+        <h2 id="comments-heading"><?php esc_html_e('Comments', 'padangkita'); ?></h2>
+        <ol class="comment-list">
+            <?php wp_list_comments(['style' => 'ol', 'short_ping' => true]); ?>
+        </ol>
+        <?php the_comments_pagination(); ?>
+    </section>
+    <?php
+    return;
+}
+
 $provider = get_theme_mod('padangkita_comments_provider', 'wordpress');
 $provider = in_array($provider, ['wordpress', 'facebook', 'both'], true) ? $provider : 'wordpress';
 $showFacebook = $provider !== 'wordpress' && comments_open();

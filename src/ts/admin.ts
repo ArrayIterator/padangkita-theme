@@ -69,6 +69,7 @@ interface CustomizerApi {
 interface FieldCondition {
   setting: string;
   values?: unknown[];
+  negate?: boolean;
 }
 
 interface CustomizerData {
@@ -420,6 +421,11 @@ const fieldConditions: Record<string, FieldCondition[]> = {
     { setting: 'padangkita_top_bar_enabled' },
     { setting: 'padangkita_weather_enabled' },
   ],
+  padangkita_weather_location_picker: [
+    { setting: 'padangkita_top_bar_enabled' },
+    { setting: 'padangkita_weather_enabled' },
+  ],
+  padangkita_logo_invert_dark: [],
   padangkita_breaking_source: [{ setting: 'padangkita_breaking_news_enabled' }],
   padangkita_breaking_category_ids: [
     { setting: 'padangkita_breaking_news_enabled' },
@@ -468,12 +474,34 @@ const fieldConditions: Record<string, FieldCondition[]> = {
     { setting: 'padangkita_homepage_category_blocks_enabled' },
     { setting: 'padangkita_homepage_category_3_enabled' },
   ],
-  padangkita_facebook_app_id: [{ setting: 'padangkita_comments_provider', values: ['facebook', 'both'] }],
-  padangkita_facebook_comments_count: [{ setting: 'padangkita_comments_provider', values: ['facebook', 'both'] }],
-  padangkita_facebook_comments_order: [{ setting: 'padangkita_comments_provider', values: ['facebook', 'both'] }],
-  padangkita_facebook_language: [{ setting: 'padangkita_comments_provider', values: ['facebook', 'both'] }],
-  padangkita_facebook_colorscheme: [{ setting: 'padangkita_comments_provider', values: ['facebook', 'both'] }],
-  padangkita_facebook_load: [{ setting: 'padangkita_comments_provider', values: ['facebook', 'both'] }],
+  padangkita_facebook_app_id: [
+    { setting: 'padangkita_comments_disabled', negate: true },
+    { setting: 'padangkita_comments_provider', values: ['facebook', 'both'] },
+  ],
+  padangkita_facebook_comments_count: [
+    { setting: 'padangkita_comments_disabled', negate: true },
+    { setting: 'padangkita_comments_provider', values: ['facebook', 'both'] },
+  ],
+  padangkita_facebook_comments_order: [
+    { setting: 'padangkita_comments_disabled', negate: true },
+    { setting: 'padangkita_comments_provider', values: ['facebook', 'both'] },
+  ],
+  padangkita_facebook_language: [
+    { setting: 'padangkita_comments_disabled', negate: true },
+    { setting: 'padangkita_comments_provider', values: ['facebook', 'both'] },
+  ],
+  padangkita_facebook_colorscheme: [
+    { setting: 'padangkita_comments_disabled', negate: true },
+    { setting: 'padangkita_comments_provider', values: ['facebook', 'both'] },
+  ],
+  padangkita_facebook_load: [
+    { setting: 'padangkita_comments_disabled', negate: true },
+    { setting: 'padangkita_comments_provider', values: ['facebook', 'both'] },
+  ],
+  padangkita_comments_hide_existing: [{ setting: 'padangkita_comments_disabled' }],
+  padangkita_comments_provider: [
+    { setting: 'padangkita_comments_disabled', negate: true },
+  ],
   padangkita_single_related_count: [{ setting: 'padangkita_single_show_related' }],
   padangkita_pwa_name: [{ setting: 'padangkita_pwa_enabled' }],
   padangkita_pwa_short_name: [{ setting: 'padangkita_pwa_enabled' }],
@@ -485,6 +513,19 @@ const fieldConditions: Record<string, FieldCondition[]> = {
   padangkita_pwa_install_delay: [
     { setting: 'padangkita_pwa_enabled' },
     { setting: 'padangkita_pwa_install_prompt' },
+  ],
+  padangkita_pwa_button_enabled: [{ setting: 'padangkita_pwa_enabled' }],
+  padangkita_pwa_button_style: [
+    { setting: 'padangkita_pwa_enabled' },
+    { setting: 'padangkita_pwa_button_enabled' },
+  ],
+  padangkita_pwa_button_text: [
+    { setting: 'padangkita_pwa_enabled' },
+    { setting: 'padangkita_pwa_button_enabled' },
+  ],
+  padangkita_pwa_button_desc: [
+    { setting: 'padangkita_pwa_enabled' },
+    { setting: 'padangkita_pwa_button_enabled' },
   ],
   padangkita_pwa_screenshot_1: [{ setting: 'padangkita_pwa_enabled' }],
   padangkita_pwa_screenshot_2: [{ setting: 'padangkita_pwa_enabled' }],
@@ -511,7 +552,8 @@ function initializeFieldConditions(): void {
       const update = (): void => {
         const visible = conditions.every((condition) => {
           const value = customize(condition.setting)?.get();
-          return condition.values ? condition.values.includes(value) : Boolean(value);
+          const match = condition.values ? condition.values.includes(value) : Boolean(value);
+          return condition.negate ? !match : match;
         });
         control.container.toggle(visible);
       };
@@ -1157,8 +1199,240 @@ function initializeMarketsPickers(root: ParentNode): void {
   });
 }
 
+function openCustomizerLocationDialog(
+  container: HTMLElement,
+  onChoose: (place: { label: string; lat: string; lon: string }) => void,
+): void {
+  const strings = {
+    dialogTitle: container.dataset.dialogTitle || 'Weather location',
+    dialogIntro: container.dataset.dialogIntro || 'Pick a place to see its current weather.',
+    searchPlaceholder: container.dataset.searchPlaceholder || 'Search for a city or district',
+    searchLabel: container.dataset.searchLabel || 'Search',
+    noResults: container.dataset.noResults || 'No places found.',
+    searching: container.dataset.searching || 'Searching…',
+    error: container.dataset.error || 'Something went wrong. Please try again.',
+    orCoords: container.dataset.orCoords || 'or use coordinates',
+    latitudeLabel: container.dataset.latitudeLabel || 'Latitude',
+    longitudeLabel: container.dataset.longitudeLabel || 'Longitude',
+    applyLabel: container.dataset.applyLabel || 'Apply',
+    useMyLocation: container.dataset.useMyLocation || 'Use my location',
+    closeLabel: container.dataset.closeLabel || 'Close',
+  };
+
+  const { form, input, spinner } = searchBar(strings.searchPlaceholder, true, strings.searchLabel);
+  const results = h('ul', { class: 'weather-dialog__results', 'aria-live': 'polite' });
+  const status = h('p', { class: 'weather-dialog__status', role: 'status' });
+
+  const divider = h('p', { class: 'weather-dialog__divider' }, h('span', {}, strings.orCoords));
+
+  const latInput = h('input', { type: 'number', step: '0.0001', min: '-90', max: '90', placeholder: '-0.9471', required: '' });
+  const lonInput = h('input', { type: 'number', step: '0.0001', min: '-180', max: '180', placeholder: '100.4172', required: '' });
+  const coordsSubmit = h('button', { type: 'submit', class: 'weather-dialog__btn' }, strings.applyLabel);
+  const coordsForm = h(
+    'form',
+    { class: 'weather-dialog__coords' },
+    h('label', {}, h('span', {}, strings.latitudeLabel), latInput),
+    h('label', {}, h('span', {}, strings.longitudeLabel), lonInput),
+    coordsSubmit,
+  );
+
+  const locateBtn = h('button', { type: 'button', class: 'weather-dialog__btn' }, strings.useMyLocation);
+  const actions = h('div', { class: 'weather-dialog__actions' }, locateBtn);
+
+  const body: HTMLElement[] = [form, results, divider, coordsForm, actions, status];
+
+  const dialog = openPickerDialog('📍', strings.dialogTitle, strings.dialogIntro, body, strings.closeLabel);
+
+  const choose = (place: { label: string; lat: string; lon: string }): void => {
+    onChoose(place);
+    dialog.close();
+  };
+
+  coordsForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const latNum = parseFloat(latInput.value);
+    const lonNum = parseFloat(lonInput.value);
+    if (!Number.isFinite(latNum) || !Number.isFinite(lonNum)) {
+      return;
+    }
+    const latStr = (Math.min(90, Math.max(-90, latNum))).toFixed(4);
+    const lonStr = (Math.min(180, Math.max(-180, lonNum))).toFixed(4);
+    choose({ label: `${latStr}, ${lonStr}`, lat: latStr, lon: lonStr });
+  });
+
+  locateBtn.addEventListener('click', () => {
+    if (!('geolocation' in navigator)) {
+      status.textContent = strings.error;
+      return;
+    }
+    locateBtn.setAttribute('aria-busy', 'true');
+    status.textContent = strings.searching;
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        locateBtn.removeAttribute('aria-busy');
+        const lat = pos.coords.latitude.toFixed(4);
+        const lon = pos.coords.longitude.toFixed(4);
+        let name = '';
+        try {
+          const url = new URL('https://api.bigdatacloud.net/data/reverse-geocode-client');
+          url.searchParams.set('latitude', lat);
+          url.searchParams.set('longitude', lon);
+          url.searchParams.set('localityLanguage', document.documentElement.lang.slice(0, 2) || 'id');
+          const resp = await fetch(url, { credentials: 'omit' });
+          if (resp.ok) {
+            const data = (await resp.json()) as { locality?: string; city?: string };
+            name = (data.locality || data.city || '').trim();
+          }
+        } catch {
+          // ignore
+        }
+        choose({ label: name || `${lat}, ${lon}`, lat, lon });
+      },
+      () => {
+        locateBtn.removeAttribute('aria-busy');
+        status.textContent = strings.error;
+      },
+      { maximumAge: 10 * 60 * 1000, timeout: 10000 },
+    );
+  });
+
+  let token = 0;
+  let timer = 0;
+  const search = (): void => {
+    const term = input.value.trim();
+    if (term.length < 2) {
+      results.replaceChildren();
+      status.textContent = '';
+      return;
+    }
+    const current = ++token;
+    spinner.classList.add('is-active');
+    status.textContent = strings.searching;
+    const url = new URL('https://geocoding-api.open-meteo.com/v1/search');
+    url.searchParams.set('name', term);
+    url.searchParams.set('count', '10');
+    url.searchParams.set('language', document.documentElement.lang.slice(0, 2) || 'id');
+    void fetch(url, { credentials: 'omit' })
+      .then(async (response) => {
+        if (!response.ok) {
+          throw new Error(`Geocoding failed with status ${response.status}`);
+        }
+        return ((await response.json()) as { results?: PickerGeocode[] }).results ?? [];
+      })
+      .then((found) => {
+        if (current !== token) {
+          return;
+        }
+        status.textContent = found.length === 0 ? strings.noResults : '';
+        results.replaceChildren(
+          ...found.map((item) => {
+            const latStr = item.latitude.toFixed(4);
+            const lonStr = item.longitude.toFixed(4);
+            const area = [item.admin4, item.admin3, item.admin2, item.admin1, item.country]
+              .filter((part, position, all) => part && part !== item.name && all.indexOf(part) === position)
+              .join(', ');
+            const nameSpan = h('span', { class: 'weather-dialog__result-name' }, item.name ?? '');
+            const metaSpan = h('span', { class: 'weather-dialog__result-meta' }, `${area ? area + ' · ' : ''}${latStr}, ${lonStr}`);
+            const button = h('button', { type: 'button' }, nameSpan, metaSpan);
+            button.addEventListener('click', () => {
+              const label = cleanLabel(item.name ?? '');
+              choose({ label, lat: latStr, lon: lonStr });
+            });
+            return h('li', {}, button);
+          }),
+        );
+      })
+      .catch((err: unknown) => {
+        if (current === token) {
+          status.textContent = strings.error;
+        }
+        console.warn('Padangkita location search failed:', err);
+      })
+      .finally(() => {
+        if (current === token) {
+          spinner.classList.remove('is-active');
+        }
+      });
+  };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    window.clearTimeout(timer);
+    search();
+  });
+  input.addEventListener('input', () => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(search, 400);
+  });
+
+  input.focus();
+}
+
+function initializeLocationPickers(root: ParentNode): void {
+  const containers = pickerElements(root, '[data-customizer-location-picker]');
+  containers.forEach((container) => {
+    if (readyPickers.has(container)) {
+      return;
+    }
+    const openBtn = container.querySelector<HTMLButtonElement>('[data-location-picker-open]');
+    const currentDisplay = container.querySelector<HTMLElement>('[data-location-picker-current]');
+    if (!openBtn) {
+      return;
+    }
+    readyPickers.add(container);
+
+    const latSetting = container.dataset.latSetting ?? 'padangkita_weather_lat';
+    const lonSetting = container.dataset.lonSetting ?? 'padangkita_weather_lon';
+    const labelSetting = container.dataset.labelSetting ?? 'padangkita_weather_label';
+
+    const customize = (window as Window & { wp?: { customize?: CustomizerApi } }).wp?.customize;
+
+    const updateDisplay = (): void => {
+      if (!currentDisplay) {
+        return;
+      }
+      const label = String(customize?.(labelSetting)?.get() ?? '');
+      const lat = String(customize?.(latSetting)?.get() ?? '');
+      const lon = String(customize?.(lonSetting)?.get() ?? '');
+      if (label || (lat && lon)) {
+        currentDisplay.textContent = `📍 ${label || 'Selected'} (${lat}, ${lon})`;
+      } else {
+        currentDisplay.textContent = '';
+      }
+    };
+
+    customize?.(latSetting)?.bind(updateDisplay);
+    customize?.(lonSetting)?.bind(updateDisplay);
+    customize?.(labelSetting)?.bind(updateDisplay);
+    updateDisplay();
+
+    openBtn.addEventListener('click', () => {
+      openCustomizerLocationDialog(container, (place) => {
+        if (customize) {
+          customize(latSetting)?.set(place.lat);
+          customize(lonSetting)?.set(place.lon);
+          customize(labelSetting)?.set(place.label);
+        }
+        const updateField = (id: string, value: string) => {
+          const input = document.querySelector<HTMLInputElement>(`#_customize-input-${id}, input[data-customize-setting-link="${id}"]`);
+          if (input) {
+            input.value = value;
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        };
+        updateField(latSetting, place.lat);
+        updateField(lonSetting, place.lon);
+        updateField(labelSetting, place.label);
+        updateDisplay();
+      });
+    });
+  });
+}
+
 initializePlacePickers(document);
 initializeMarketsPickers(document);
+initializeLocationPickers(document);
 
 initializeFieldConditions();
 initializeResetButtons();
@@ -1172,6 +1446,7 @@ const observer = new MutationObserver((records) => {
         initializeMenuOptions(node);
         initializePlacePickers(node);
         initializeMarketsPickers(node);
+        initializeLocationPickers(node);
       }
     });
   });
@@ -1181,12 +1456,13 @@ observer.observe(document.body, { childList: true, subtree: true });
 // Widget forms can be injected or cloned by WordPress in ways a mutation observer may miss.
 ['pointerdown', 'focusin', 'click'].forEach((type) => {
   document.addEventListener(type, (event) => {
-    const target = event.target instanceof HTMLElement ? event.target.closest<HTMLElement>('.widget, .widget-inside, .wp-block-legacy-widget') : null;
+    const target = event.target instanceof HTMLElement ? event.target.closest<HTMLElement>('.widget, .widget-inside, .wp-block-legacy-widget, .customize-control') : null;
     if (target) {
       initializeTermSelects(target);
       initializeSearchSelects(target);
       initializePlacePickers(target);
       initializeMarketsPickers(target);
+      initializeLocationPickers(target);
     }
   }, true);
 });
@@ -1197,5 +1473,6 @@ jquery?.(document).on('widget-added widget-updated', (_event: unknown, widget: u
     initializeSearchSelects(element);
     initializePlacePickers(element);
     initializeMarketsPickers(element);
+    initializeLocationPickers(element);
   }
 });

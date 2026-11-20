@@ -1,10 +1,8 @@
-# Copyright (C) 2026 Padangkita
-# This file is distributed under the same license as the Padangkita theme.
 msgid ""
 msgstr ""
 "Project-Id-Version: Padangkita 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/padangkita\n"
-"POT-Creation-Date: 2026-11-19T18:47:37+00:00\n"
+"POT-Creation-Date: 2026-11-20T08:51:11+00:00\n"
 "PO-Revision-Date: 2026-11-18 18:00+0700\n"
 "Last-Translator: Padangkita\n"
 "Language-Team: Indonesian\n"
@@ -18,7 +16,7 @@ msgstr ""
 
 #. Theme Name of the theme
 #. Author of the theme
-#: style.css inc/Widgets/Blocks.php:217
+#: style.css inc/Widgets/Blocks.php:216
 msgid "Padangkita"
 msgstr ""
 
@@ -36,15 +34,15 @@ msgstr ""
 "Tema berita editorial responsif dengan beranda modern, tata letak artikel, "
 "dan warna merek yang dapat disesuaikan."
 
-#: 404.php:11
+#: 404.php:12
 msgid "Error 404"
 msgstr "Kesalahan 404"
 
-#: 404.php:12
+#: 404.php:13 inc/Breadcrumb/Breadcrumb.php:165
 msgid "Page not found"
 msgstr "Halaman tidak ditemukan"
 
-#: 404.php:15
+#: 404.php:16
 msgid ""
 "The page you requested could not be found. Try a search or return to the "
 "homepage."
@@ -52,46 +50,47 @@ msgstr ""
 "Halaman yang Anda cari tidak ditemukan. Coba pencarian atau kembali ke "
 "beranda."
 
-#: 404.php:23 header.php:196 search.php:71
+#: 404.php:24 header.php:203 search.php:72
 msgid "Search for:"
 msgstr "Cari:"
 
-#: 404.php:32 header.php:197 search.php:81
+#: 404.php:33 header.php:204 search.php:82
 msgid "Search news…"
 msgstr "Cari berita…"
 
-#: 404.php:34 header.php:181 header.php:190 header.php:198
-#: inc/Widgets/Blocks.php:381 inc/Widgets/PlacePicker.php:59 search.php:83
-#: template-parts/header/top-bar.php:151
+#: 404.php:35 header.php:188 header.php:197 header.php:205
+#: inc/Customizer/WeatherLocationPickerControl.php:42
+#: inc/Widgets/Blocks.php:356 inc/Widgets/PlacePicker.php:59 search.php:84
+#: template-parts/header/top-bar.php:157
 msgid "Search"
 msgstr "Cari"
 
-#: 404.php:38 search.php:87
+#: 404.php:39 search.php:88
 msgid "Back to homepage"
 msgstr "Kembali ke beranda"
 
-#: archive.php:15
+#: archive.php:16
 msgid "Browse the archive"
 msgstr "Telusuri arsip"
 
-#: archive.php:37
+#: archive.php:38
 msgid "No news was found in this archive."
 msgstr "Tidak ada berita di arsip ini."
 
-#: comments.php:38 inc/Customizer/Customizer.php:744
-msgid "Facebook comments"
-msgstr "Komentar Facebook"
-
-#: comments.php:38 comments.php:60 comments.php:66
-#: inc/Customizer/Customizer.php:91
+#: comments.php:19 comments.php:56 comments.php:78 comments.php:84
+#: inc/Customizer/Customizer.php:101
 msgid "Comments"
 msgstr "Komentar"
 
-#: comments.php:42
+#: comments.php:56 inc/Customizer/Customizer.php:802
+msgid "Facebook comments"
+msgstr "Komentar Facebook"
+
+#: comments.php:60
 msgid "Load Facebook comments"
 msgstr "Muat komentar Facebook"
 
-#: comments.php:71
+#: comments.php:89
 msgid "Comments are closed."
 msgstr "Komentar ditutup."
 
@@ -129,10 +128,6 @@ msgstr ""
 msgid "Social media"
 msgstr "Media sosial"
 
-#: footer.php:132
-msgid "Install app"
-msgstr "Pasang aplikasi"
-
 #: front-page.php:41
 msgid "Featured news"
 msgstr "Berita pilihan"
@@ -141,7 +136,7 @@ msgstr "Berita pilihan"
 msgid "Featured sidebar"
 msgstr "Sidebar pilihan"
 
-#: front-page.php:70 inc/Customizer/Customizer.php:532
+#: front-page.php:70 inc/Customizer/Customizer.php:570
 msgid "Editors' Picks"
 msgstr "Pilihan Editor"
 
@@ -179,47 +174,51 @@ msgstr "Kelola plugin"
 msgid "Skip to content"
 msgstr "Lompat ke konten"
 
-#: header.php:78 header.php:83
+#: header.php:81 header.php:86
 msgid "Open navigation"
 msgstr "Buka navigasi"
 
-#: header.php:79 header.php:160
+#: header.php:82 header.php:167
 msgid "Close navigation"
 msgstr "Tutup navigasi"
 
-#: header.php:88
+#: header.php:91
 msgid "Primary navigation"
 msgstr "Navigasi utama"
 
-#: header.php:108
+#: header.php:111
 msgid "More navigation links"
 msgstr "Tautan navigasi lainnya"
 
-#: header.php:124
+#: header.php:127
 msgid "Open search"
 msgstr "Buka pencarian"
 
-#: header.php:132 header.php:136
-msgid "Toggle dark theme"
-msgstr "Ganti tema gelap"
+#: header.php:133
+msgid "Switch to light theme"
+msgstr "Beralih ke tema terang"
 
-#: header.php:152
+#: header.php:133
+msgid "Switch to dark theme"
+msgstr "Beralih ke tema gelap"
+
+#: header.php:159
 msgid "Mobile navigation"
 msgstr "Navigasi seluler"
 
-#: header.php:154 header.php:165
+#: header.php:161 header.php:172
 msgid "Back"
 msgstr "Kembali"
 
-#: header.php:184
+#: header.php:191
 msgid "Close search"
 msgstr "Tutup pencarian"
 
-#: header.php:191
+#: header.php:198
 msgid "Find news, topics and writers."
 msgstr "Temukan berita, topik, dan penulis."
 
-#: inc/Assets/ViteLoader.php:94 inc/Assets/ViteLoader.php:273
+#: inc/Assets/ViteLoader.php:116 inc/Assets/ViteLoader.php:315
 msgid ""
 "The Padangkita production asset manifest is missing. Run npm run build in "
 "the theme directory."
@@ -228,16 +227,16 @@ msgstr ""
 "direktori tema."
 
 #. translators: %s: JSON error message
-#: inc/Assets/ViteLoader.php:112 inc/Assets/ViteLoader.php:292
+#: inc/Assets/ViteLoader.php:134 inc/Assets/ViteLoader.php:334
 #, php-format
 msgid "The Padangkita asset manifest is invalid: %s"
 msgstr "Manifes aset Padangkita tidak valid: %s"
 
-#: inc/Assets/ViteLoader.php:120 inc/Assets/ViteLoader.php:300
+#: inc/Assets/ViteLoader.php:142 inc/Assets/ViteLoader.php:342
 msgid "The Padangkita asset manifest has an unexpected format."
 msgstr "Manifes aset Padangkita memiliki format yang tidak terduga."
 
-#: inc/Assets/ViteLoader.php:127
+#: inc/Assets/ViteLoader.php:149
 msgid ""
 "The bundled Select2 library is missing. Run npm run build in the theme "
 "directory."
@@ -245,545 +244,607 @@ msgstr ""
 "Pustaka Select2 bawaan tidak ditemukan. Jalankan npm run build di direktori "
 "tema."
 
-#: inc/Assets/ViteLoader.php:325
+#: inc/Assets/ViteLoader.php:367
 #, php-format
 msgid "The Padangkita asset manifest does not contain %s."
 msgstr "Manifes aset Padangkita tidak memuat %s."
 
-#: inc/Assets/ViteLoader.php:335
+#: inc/Assets/ViteLoader.php:377
 msgid "The Padangkita stylesheet entry is invalid."
 msgstr "Entri stylesheet Padangkita tidak valid."
 
-#: inc/Assets/ViteLoader.php:342 inc/Assets/ViteLoader.php:366
-#: inc/Assets/ViteLoader.php:402
+#: inc/Assets/ViteLoader.php:384 inc/Assets/ViteLoader.php:408
+#: inc/Assets/ViteLoader.php:444
 #, php-format
 msgid "A Padangkita build asset is missing: %s."
 msgstr "Aset build Padangkita tidak ditemukan: %s."
 
-#: inc/Assets/ViteLoader.php:359
+#: inc/Assets/ViteLoader.php:401
 msgid "A Padangkita script entry is invalid."
 msgstr "Entri skrip Padangkita tidak valid."
 
-#: inc/Assets/ViteLoader.php:391
+#: inc/Assets/ViteLoader.php:433
 msgid "A Padangkita script has an invalid CSS asset list."
 msgstr "Sebuah skrip Padangkita memiliki daftar aset CSS yang tidak valid."
 
-#: inc/Customizer/Customizer.php:80
+#: inc/Breadcrumb/Breadcrumb.php:51
+msgid "Home"
+msgstr "Beranda"
+
+#: inc/Breadcrumb/Breadcrumb.php:121
+#, php-format
+msgid "Tag: %s"
+msgstr "Tag: %s"
+
+#: inc/Breadcrumb/Breadcrumb.php:128
+#, php-format
+msgid "Author: %s"
+msgstr "Penulis: %s"
+
+#: inc/Breadcrumb/Breadcrumb.php:160
+#, php-format
+msgid "Search results for: “%s”"
+msgstr "Hasil pencarian untuk: “%s”"
+
+#: inc/Customizer/Customizer.php:90
 msgid "Padangkita Theme Options"
 msgstr "Opsi Tema Padangkita"
 
-#: inc/Customizer/Customizer.php:86
+#: inc/Customizer/Customizer.php:96
 msgid "Color Palette"
 msgstr "Palet Warna"
 
-#: inc/Customizer/Customizer.php:87
+#: inc/Customizer/Customizer.php:97
 msgid "Typography"
 msgstr "Tipografi"
 
-#: inc/Customizer/Customizer.php:88
+#: inc/Customizer/Customizer.php:98
 msgid "Header & Breaking News"
 msgstr "Header & Berita Terkini"
 
-#: inc/Customizer/Customizer.php:89
+#: inc/Customizer/Customizer.php:99
 msgid "Homepage Layout"
 msgstr "Tata Letak Beranda"
 
-#: inc/Customizer/Customizer.php:90
+#: inc/Customizer/Customizer.php:100
 msgid "Single Post"
 msgstr "Artikel Tunggal"
 
-#: inc/Customizer/Customizer.php:92
+#: inc/Customizer/Customizer.php:102
 msgid "Appearance & Accessibility"
 msgstr "Tampilan & Aksesibilitas"
 
-#: inc/Customizer/Customizer.php:93
+#: inc/Customizer/Customizer.php:103
 msgid "Images & Performance"
 msgstr "Gambar & Performa"
 
-#: inc/Customizer/Customizer.php:94
+#: inc/Customizer/Customizer.php:104
 msgid "Advanced Performance & Cleanup"
 msgstr "Performa Lanjutan & Pembersihan"
 
-#: inc/Customizer/Customizer.php:95
+#: inc/Customizer/Customizer.php:105 template-parts/content/breadcrumb.php:16
+msgid "Breadcrumbs"
+msgstr "Breadcrumbs"
+
+#: inc/Customizer/Customizer.php:106
 msgid "Footer"
 msgstr "Footer"
 
-#: inc/Customizer/Customizer.php:96
+#: inc/Customizer/Customizer.php:107
 msgid "Progressive Web App"
 msgstr "Aplikasi Web Progresif"
 
-#: inc/Customizer/Customizer.php:108
+#: inc/Customizer/Customizer.php:119
+msgid "Invert logo colors in dark mode"
+msgstr "Balik warna logo dalam mode gelap"
+
+#: inc/Customizer/Customizer.php:124
+msgid "Applies a CSS invert filter to the site logo when dark mode is active."
+msgstr "Menerapkan filter inversi CSS pada logo situs saat mode gelap aktif."
+
+#: inc/Customizer/Customizer.php:131
 msgid "Post and page title size (pixels)"
 msgstr "Ukuran judul artikel dan halaman (piksel)"
 
-#: inc/Customizer/Customizer.php:118
+#: inc/Customizer/Customizer.php:141
 msgid "Article title size in lists (pixels)"
 msgstr "Ukuran judul artikel di daftar (piksel)"
 
-#: inc/Customizer/Customizer.php:128
+#: inc/Customizer/Customizer.php:151
 msgid "Excerpt size in archives and search (pixels)"
 msgstr "Ukuran kutipan di arsip dan pencarian (piksel)"
 
-#: inc/Customizer/Customizer.php:139
+#: inc/Customizer/Customizer.php:162
 msgid "Site font family"
 msgstr "Jenis font situs"
 
-#: inc/Customizer/Customizer.php:146
+#: inc/Customizer/Customizer.php:169
 msgid "System UI (recommended)"
 msgstr "UI sistem (disarankan)"
 
-#: inc/Customizer/Customizer.php:147
+#: inc/Customizer/Customizer.php:170
 msgid "Arial"
 msgstr ""
 
-#: inc/Customizer/Customizer.php:148
+#: inc/Customizer/Customizer.php:171
 msgid "Georgia (editorial serif)"
 msgstr "Georgia (serif editorial)"
 
-#: inc/Customizer/Customizer.php:149
+#: inc/Customizer/Customizer.php:172
 msgid "Trebuchet MS"
 msgstr ""
 
-#: inc/Customizer/Customizer.php:150
+#: inc/Customizer/Customizer.php:173
 msgid "Verdana"
 msgstr ""
 
-#: inc/Customizer/Customizer.php:151
+#: inc/Customizer/Customizer.php:174
 msgid "Palatino (editorial serif)"
 msgstr "Palatino (serif editorial)"
 
-#: inc/Customizer/Customizer.php:183
+#: inc/Customizer/Customizer.php:206
 msgid "Show breaking news ticker"
 msgstr "Tampilkan ticker berita terkini"
 
-#: inc/Customizer/Customizer.php:194
+#: inc/Customizer/Customizer.php:217
 msgid "Breaking news posts"
 msgstr "Sumber berita terkini"
 
-#: inc/Customizer/Customizer.php:201 inc/Customizer/Customizer.php:495
+#: inc/Customizer/Customizer.php:224 inc/Customizer/Customizer.php:533
 msgid "Latest posts"
 msgstr "Artikel terbaru"
 
-#: inc/Customizer/Customizer.php:202 inc/Customizer/Customizer.php:496
+#: inc/Customizer/Customizer.php:225 inc/Customizer/Customizer.php:534
 msgid "Selected categories"
 msgstr "Kategori terpilih"
 
-#: inc/Customizer/Customizer.php:203
+#: inc/Customizer/Customizer.php:226
 msgid "Selected tags"
 msgstr "Tag terpilih"
 
-#: inc/Customizer/Customizer.php:210
+#: inc/Customizer/Customizer.php:233
 msgid "Ticker categories"
 msgstr "Kategori ticker"
 
-#: inc/Customizer/Customizer.php:217
+#: inc/Customizer/Customizer.php:240
 msgid "Ticker tags"
 msgstr "Tag ticker"
 
-#: inc/Customizer/Customizer.php:224
+#: inc/Customizer/Customizer.php:247
 msgid "Seconds between breaking news headlines"
 msgstr "Detik antar judul berita terkini"
 
-#: inc/Customizer/Customizer.php:234
+#: inc/Customizer/Customizer.php:257
 msgid "Show the top bar"
 msgstr "Tampilkan bilah atas"
 
-#: inc/Customizer/Customizer.php:243
+#: inc/Customizer/Customizer.php:266
 msgid "Show today's date in the top bar"
 msgstr "Tampilkan tanggal hari ini di bilah atas"
 
-#: inc/Customizer/Customizer.php:252
+#: inc/Customizer/Customizer.php:275
 msgid "Date format (PHP format, empty uses the site format)"
 msgstr "Format tanggal (format PHP, kosong memakai format situs)"
 
-#: inc/Customizer/Customizer.php:262
+#: inc/Customizer/Customizer.php:285
 msgid "Show a live clock in the top bar"
 msgstr "Tampilkan jam langsung di bilah atas"
 
-#: inc/Customizer/Customizer.php:271
+#: inc/Customizer/Customizer.php:294
 msgid "Clock time zone"
 msgstr "Zona waktu jam"
 
-#: inc/Customizer/Customizer.php:278
+#: inc/Customizer/Customizer.php:301
 msgid "Site time zone (Settings > General)"
 msgstr "Zona waktu situs (Pengaturan > Umum)"
 
-#: inc/Customizer/Customizer.php:279
+#: inc/Customizer/Customizer.php:302
 msgid "Visitor device time"
 msgstr "Waktu perangkat pengunjung"
 
-#: inc/Customizer/Customizer.php:280 inc/Customizer/Customizer.php:287
+#: inc/Customizer/Customizer.php:303 inc/Customizer/Customizer.php:310
 msgid "Custom time zone"
 msgstr "Zona waktu kustom"
 
-#: inc/Customizer/Customizer.php:298
+#: inc/Customizer/Customizer.php:321
 msgid "Show seconds and tick every second"
 msgstr "Tampilkan detik dan perbarui tiap detik"
 
-#: inc/Customizer/Customizer.php:307
+#: inc/Customizer/Customizer.php:330
 msgid "Time separator"
 msgstr "Pemisah waktu"
 
-#: inc/Customizer/Customizer.php:314
+#: inc/Customizer/Customizer.php:337
 msgid "Colon (14:05:30)"
 msgstr "Titik dua (14:05:30)"
 
-#: inc/Customizer/Customizer.php:315
+#: inc/Customizer/Customizer.php:338
 msgid "Dot (14.05.30)"
 msgstr "Titik (14.05.30)"
 
-#: inc/Customizer/Customizer.php:322 inc/Widgets/WorldClockWidget.php:173
+#: inc/Customizer/Customizer.php:345 inc/Widgets/WorldClockWidget.php:173
 msgid "Use the 24-hour format"
 msgstr "Gunakan format 24 jam"
 
-#: inc/Customizer/Customizer.php:331
+#: inc/Customizer/Customizer.php:354
 msgid "Show weather in the top bar"
 msgstr "Tampilkan cuaca di bilah atas"
 
-#: inc/Customizer/Customizer.php:340
+#: inc/Customizer/Customizer.php:363
 msgid "Default location name"
 msgstr "Nama lokasi bawaan"
 
-#: inc/Customizer/Customizer.php:349
+#: inc/Customizer/Customizer.php:372
 msgid "Default latitude"
 msgstr "Lintang bawaan"
 
-#: inc/Customizer/Customizer.php:358
+#: inc/Customizer/Customizer.php:381
 msgid "Default longitude"
 msgstr "Bujur bawaan"
 
-#: inc/Customizer/Customizer.php:367 inc/Widgets/Blocks.php:108
+#: inc/Customizer/Customizer.php:392
+#: inc/Customizer/WeatherLocationPickerControl.php:59
+msgid "Pick location"
+msgstr "Pilih lokasi"
+
+#: inc/Customizer/Customizer.php:393
+msgid "Search for a city or use coordinates instead of entering them manually."
+msgstr "Cari kota atau gunakan koordinat daripada memasukkannya secara manual."
+
+#: inc/Customizer/Customizer.php:405 inc/Widgets/Blocks.php:108
 msgid "Temperature unit"
 msgstr "Satuan suhu"
 
-#: inc/Customizer/Customizer.php:374 inc/Widgets/WeatherWidget.php:200
+#: inc/Customizer/Customizer.php:412 inc/Widgets/WeatherWidget.php:233
 msgid "Celsius (°C)"
 msgstr "Celsius (°C)"
 
-#: inc/Customizer/Customizer.php:375 inc/Widgets/WeatherWidget.php:201
+#: inc/Customizer/Customizer.php:413 inc/Widgets/WeatherWidget.php:234
 msgid "Fahrenheit (°F)"
 msgstr "Fahrenheit (°F)"
 
-#: inc/Customizer/Customizer.php:382
+#: inc/Customizer/Customizer.php:420
 msgid "Show the condition (clear, cloudy, drizzle, rain...)"
 msgstr "Tampilkan kondisi (cerah, berawan, gerimis, hujan...)"
 
-#: inc/Customizer/Customizer.php:391
+#: inc/Customizer/Customizer.php:429
 msgid ""
 "Let visitors change the weather location (search, coordinates, my location)"
 msgstr ""
 "Izinkan pengunjung mengubah lokasi cuaca (cari, koordinat, lokasi saya)"
 
-#: inc/Customizer/Customizer.php:400
+#: inc/Customizer/Customizer.php:438
 msgid "Weather cache in minutes (per location, in the visitor browser)"
 msgstr "Cache cuaca dalam menit (per lokasi, di peramban pengunjung)"
 
-#: inc/Customizer/Customizer.php:410
+#: inc/Customizer/Customizer.php:448
 msgid "Enable sticky header"
 msgstr "Aktifkan header lengket"
 
-#: inc/Customizer/Customizer.php:426
+#: inc/Customizer/Customizer.php:464
 msgid "Show the featured top news area"
 msgstr "Tampilkan area berita utama pilihan"
 
-#: inc/Customizer/Customizer.php:435
+#: inc/Customizer/Customizer.php:473
 msgid "Featured area title"
 msgstr "Judul area pilihan"
 
-#: inc/Customizer/Customizer.php:437 template-parts/home/hero-grid.php:9
+#: inc/Customizer/Customizer.php:475 template-parts/home/hero-grid.php:9
 msgid "Top News"
 msgstr "Berita Utama"
 
-#: inc/Customizer/Customizer.php:444
+#: inc/Customizer/Customizer.php:482
 msgid "Featured area subtitle"
 msgstr "Subjudul area pilihan"
 
-#: inc/Customizer/Customizer.php:446 template-parts/home/hero-grid.php:13
+#: inc/Customizer/Customizer.php:484 template-parts/home/hero-grid.php:13
 msgid "The latest from Padangkita"
 msgstr "Kabar terbaru dari Padangkita"
 
-#: inc/Customizer/Customizer.php:453
+#: inc/Customizer/Customizer.php:491
 msgid "Featured news presentation"
 msgstr "Tampilan berita pilihan"
 
-#: inc/Customizer/Customizer.php:460
+#: inc/Customizer/Customizer.php:498
 msgid "Latest news grid"
 msgstr "Grid berita terbaru"
 
-#: inc/Customizer/Customizer.php:461
+#: inc/Customizer/Customizer.php:499
 msgid "Featured news slider"
 msgstr "Slider berita pilihan"
 
-#: inc/Customizer/Customizer.php:468
+#: inc/Customizer/Customizer.php:506
 msgid "Top stories title max lines (clamp)"
 msgstr "Batas baris judul berita utama (clamp)"
 
-#: inc/Customizer/Customizer.php:478
+#: inc/Customizer/Customizer.php:516
 msgid "Number of featured news"
 msgstr "Jumlah berita pilihan"
 
-#: inc/Customizer/Customizer.php:488
+#: inc/Customizer/Customizer.php:526
 msgid "Featured news source"
 msgstr "Sumber berita pilihan"
 
-#: inc/Customizer/Customizer.php:503
+#: inc/Customizer/Customizer.php:541
 msgid "Featured categories"
 msgstr "Kategori pilihan"
 
-#: inc/Customizer/Customizer.php:510
+#: inc/Customizer/Customizer.php:548
 msgid "Featured sidebar title"
 msgstr "Judul sidebar pilihan"
 
-#: inc/Customizer/Customizer.php:512
+#: inc/Customizer/Customizer.php:550
 #: template-parts/home/featured-sidebar.php:30
 #: template-parts/home/latest-news.php:67
 msgid "More to read"
 msgstr "Bacaan lainnya"
 
-#: inc/Customizer/Customizer.php:521
+#: inc/Customizer/Customizer.php:559
 msgid "Show homepage highlights (Editors' Picks)"
 msgstr "Tampilkan sorotan beranda (Pilihan Editor)"
 
-#: inc/Customizer/Customizer.php:530
+#: inc/Customizer/Customizer.php:568
 msgid "Homepage highlights title"
 msgstr "Judul sorotan beranda"
 
-#: inc/Customizer/Customizer.php:539
+#: inc/Customizer/Customizer.php:577
 msgid "Highlights display style"
 msgstr "Tampilan sorotan beranda"
 
-#: inc/Customizer/Customizer.php:546
+#: inc/Customizer/Customizer.php:584 inc/Customizer/Customizer.php:991
 msgid "Grid (Cards)"
 msgstr "Grid (Kartu)"
 
-#: inc/Customizer/Customizer.php:547
+#: inc/Customizer/Customizer.php:585
 msgid "Horizontal Slider"
 msgstr "Slider Horizontal"
 
-#: inc/Customizer/Customizer.php:554
+#: inc/Customizer/Customizer.php:592
 msgid "Number of highlight stories"
 msgstr "Jumlah berita sorotan"
 
-#: inc/Customizer/Customizer.php:564
+#: inc/Customizer/Customizer.php:602
 msgid "Highlights categories"
 msgstr "Kategori sorotan"
 
-#: inc/Customizer/Customizer.php:567
+#: inc/Customizer/Customizer.php:605
 msgid "Select one or more categories for homepage highlights."
 msgstr "Pilih satu atau lebih kategori untuk sorotan beranda."
 
-#: inc/Customizer/Customizer.php:572
+#: inc/Customizer/Customizer.php:610
 msgid "Highlights tags"
 msgstr "Tag sorotan"
 
-#: inc/Customizer/Customizer.php:575
+#: inc/Customizer/Customizer.php:613
 msgid "Select one or more tags for homepage highlights."
 msgstr "Pilih satu atau lebih tag untuk sorotan beranda."
 
-#: inc/Customizer/Customizer.php:582
+#: inc/Customizer/Customizer.php:620
 msgid "Latest news section title"
 msgstr "Judul bagian berita terbaru"
 
-#: inc/Customizer/Customizer.php:584 inc/Widgets/RecentPostsWidget.php:19
+#: inc/Customizer/Customizer.php:622 inc/Widgets/RecentPostsWidget.php:19
 #: index.php:16 template-parts/home/latest-news.php:11
 msgid "Latest News"
 msgstr "Berita Terbaru"
 
-#: inc/Customizer/Customizer.php:591
+#: inc/Customizer/Customizer.php:629
 msgid "Latest news subtitle"
 msgstr "Subjudul berita terbaru"
 
-#: inc/Customizer/Customizer.php:593 template-parts/home/latest-news.php:13
+#: inc/Customizer/Customizer.php:631 template-parts/home/latest-news.php:13
 msgid "More from the newsroom"
 msgstr "Lainnya dari redaksi"
 
-#: inc/Customizer/Customizer.php:600
+#: inc/Customizer/Customizer.php:638
 msgid "Homepage article layout"
 msgstr "Tata letak artikel beranda"
 
-#: inc/Customizer/Customizer.php:607 inc/Customizer/Customizer.php:622
+#: inc/Customizer/Customizer.php:645 inc/Customizer/Customizer.php:660
 #: inc/Widgets/AbstractStoryWidget.php:144
 #: template-parts/content/layout-switcher.php:20
 msgid "Cards"
 msgstr "Kartu"
 
-#: inc/Customizer/Customizer.php:608 inc/Customizer/Customizer.php:623
-#: inc/Widgets/AbstractStoryWidget.php:141 inc/Widgets/Blocks.php:25
-#: inc/Widgets/Blocks.php:48 inc/Widgets/Blocks.php:84
-#: template-parts/content/layout-switcher.php:24
+#: inc/Customizer/Customizer.php:646 inc/Customizer/Customizer.php:661
+#: inc/Customizer/Customizer.php:992 inc/Widgets/AbstractStoryWidget.php:141
+#: inc/Widgets/Blocks.php:25 inc/Widgets/Blocks.php:48
+#: inc/Widgets/Blocks.php:84 template-parts/content/layout-switcher.php:24
 msgid "List"
 msgstr "Daftar"
 
-#: inc/Customizer/Customizer.php:615
+#: inc/Customizer/Customizer.php:653
 msgid "Archive and search article layout"
 msgstr "Tata letak artikel arsip dan pencarian"
 
-#: inc/Customizer/Customizer.php:630
+#: inc/Customizer/Customizer.php:668
 msgid "Show homepage category sections"
 msgstr "Tampilkan bagian kategori di beranda"
 
-#: inc/Customizer/Customizer.php:639
+#: inc/Customizer/Customizer.php:677
 msgid "Homepage news items per category"
 msgstr "Jumlah berita per kategori di beranda"
 
-#: inc/Customizer/Customizer.php:649
+#: inc/Customizer/Customizer.php:687
 msgid "Let readers switch between card and list layouts"
 msgstr "Izinkan pembaca beralih antara tampilan kartu dan daftar"
 
-#: inc/Customizer/Customizer.php:658
+#: inc/Customizer/Customizer.php:696
 msgid "Article sidebar position"
 msgstr "Posisi sidebar artikel"
 
-#: inc/Customizer/Customizer.php:665
+#: inc/Customizer/Customizer.php:703
 msgid "Normal"
 msgstr "Normal"
 
-#: inc/Customizer/Customizer.php:666
+#: inc/Customizer/Customizer.php:704
 msgid "Sticky while scrolling"
 msgstr "Lengket saat menggulir"
 
-#: inc/Customizer/Customizer.php:673
+#: inc/Customizer/Customizer.php:711
 msgid "Show author on articles"
 msgstr "Tampilkan penulis di artikel"
 
-#: inc/Customizer/Customizer.php:682
+#: inc/Customizer/Customizer.php:720
 msgid "Article text size (pixels)"
 msgstr "Ukuran teks artikel (piksel)"
 
-#: inc/Customizer/Customizer.php:692
+#: inc/Customizer/Customizer.php:730
 msgid "Show related news"
 msgstr "Tampilkan berita terkait"
 
-#: inc/Customizer/Customizer.php:701
+#: inc/Customizer/Customizer.php:739
 msgid "Number of related news items"
 msgstr "Jumlah berita terkait"
 
-#: inc/Customizer/Customizer.php:711
+#: inc/Customizer/Customizer.php:749
 msgid "Space above the main content (rem)"
 msgstr "Jarak di atas konten utama (rem)"
 
-#: inc/Customizer/Customizer.php:721
+#: inc/Customizer/Customizer.php:759
 msgid "Mobile menu slides from"
 msgstr "Menu seluler muncul dari"
 
-#: inc/Customizer/Customizer.php:728
+#: inc/Customizer/Customizer.php:766
 msgid "Start (left in LTR, right in RTL)"
 msgstr "Awal (kiri pada LTR, kanan pada RTL)"
 
-#: inc/Customizer/Customizer.php:729
+#: inc/Customizer/Customizer.php:767
 msgid "End (right in LTR, left in RTL)"
 msgstr "Akhir (kanan pada LTR, kiri pada RTL)"
 
-#: inc/Customizer/Customizer.php:736
+#: inc/Customizer/Customizer.php:774
+msgid "Totally disable comments"
+msgstr "Nonaktifkan komentar sepenuhnya"
+
+#: inc/Customizer/Customizer.php:779
+msgid "Removes the comment form and hides all comment sections site-wide."
+msgstr ""
+"Menghapus formulir komentar dan menyembunyikan semua bagian komentar di "
+"seluruh situs."
+
+#: inc/Customizer/Customizer.php:784
+msgid "Hide existing comments"
+msgstr "Sembunyikan komentar yang ada"
+
+#: inc/Customizer/Customizer.php:789
+msgid ""
+"When comments are totally disabled, hide previously submitted comments as "
+"well."
+msgstr ""
+"Saat komentar dinonaktifkan sepenuhnya, sembunyikan juga komentar yang sudah "
+"ada sebelumnya."
+
+#: inc/Customizer/Customizer.php:794
 msgid "Comment system"
 msgstr "Sistem komentar"
 
-#: inc/Customizer/Customizer.php:743
+#: inc/Customizer/Customizer.php:801
 msgid "WordPress comments"
 msgstr "Komentar WordPress"
 
-#: inc/Customizer/Customizer.php:745
+#: inc/Customizer/Customizer.php:803
 msgid "Facebook and WordPress comments"
 msgstr "Komentar Facebook dan WordPress"
 
-#: inc/Customizer/Customizer.php:752
+#: inc/Customizer/Customizer.php:810
 msgid "Facebook App ID"
 msgstr "ID Aplikasi Facebook"
 
-#: inc/Customizer/Customizer.php:757
+#: inc/Customizer/Customizer.php:815
 msgid "Optional. Needed for comment moderation in Facebook."
 msgstr "Opsional. Diperlukan untuk moderasi komentar di Facebook."
 
-#: inc/Customizer/Customizer.php:762
+#: inc/Customizer/Customizer.php:820
 msgid "Facebook comments shown"
 msgstr "Jumlah komentar Facebook ditampilkan"
 
-#: inc/Customizer/Customizer.php:772
+#: inc/Customizer/Customizer.php:830
 msgid "Facebook comments order"
 msgstr "Urutan komentar Facebook"
 
-#: inc/Customizer/Customizer.php:779
+#: inc/Customizer/Customizer.php:837
 msgid "Most relevant"
 msgstr "Paling relevan"
 
-#: inc/Customizer/Customizer.php:780
+#: inc/Customizer/Customizer.php:838
 msgid "Newest first"
 msgstr "Terbaru dulu"
 
-#: inc/Customizer/Customizer.php:781
+#: inc/Customizer/Customizer.php:839
 msgid "Oldest first"
 msgstr "Terlama dulu"
 
-#: inc/Customizer/Customizer.php:788
+#: inc/Customizer/Customizer.php:846
 msgid "Facebook comments language"
 msgstr "Bahasa komentar Facebook"
 
-#: inc/Customizer/Customizer.php:791
+#: inc/Customizer/Customizer.php:849
 msgid "Automatic (site language)"
 msgstr "Otomatis (bahasa situs)"
 
-#: inc/Customizer/Customizer.php:792
+#: inc/Customizer/Customizer.php:850
 msgid "Languages"
 msgstr "Bahasa"
 
-#: inc/Customizer/Customizer.php:798
+#: inc/Customizer/Customizer.php:856
 msgid "Facebook comments colors"
 msgstr "Warna komentar Facebook"
 
-#: inc/Customizer/Customizer.php:805
+#: inc/Customizer/Customizer.php:863
 msgid "Follow the site light/dark theme"
 msgstr "Ikuti tema terang/gelap situs"
 
-#: inc/Customizer/Customizer.php:806
+#: inc/Customizer/Customizer.php:864
 msgid "Always light"
 msgstr "Selalu terang"
 
-#: inc/Customizer/Customizer.php:807
+#: inc/Customizer/Customizer.php:865
 msgid "Always dark"
 msgstr "Selalu gelap"
 
-#: inc/Customizer/Customizer.php:814
+#: inc/Customizer/Customizer.php:872
 msgid "When to load Facebook comments"
 msgstr "Kapan memuat komentar Facebook"
 
-#: inc/Customizer/Customizer.php:821
+#: inc/Customizer/Customizer.php:879
 msgid "When scrolled near (recommended)"
 msgstr "Saat digulir mendekati (disarankan)"
 
-#: inc/Customizer/Customizer.php:822
+#: inc/Customizer/Customizer.php:880
 msgid "Only after a click"
 msgstr "Hanya setelah diklik"
 
-#: inc/Customizer/Customizer.php:823
+#: inc/Customizer/Customizer.php:881
 msgid "Immediately"
 msgstr "Langsung"
 
-#: inc/Customizer/Customizer.php:825
+#: inc/Customizer/Customizer.php:883
 msgid "Facebook scripts are heavy; loading on demand keeps pages fast."
 msgstr ""
 "Skrip Facebook berat; memuat sesuai kebutuhan menjaga halaman tetap cepat."
 
-#: inc/Customizer/Customizer.php:831
+#: inc/Customizer/Customizer.php:889
 msgid "News pagination"
 msgstr "Penomoran halaman berita"
 
-#: inc/Customizer/Customizer.php:838
+#: inc/Customizer/Customizer.php:896
 msgid "Page numbers"
 msgstr "Nomor halaman"
 
-#: inc/Customizer/Customizer.php:839
+#: inc/Customizer/Customizer.php:897
 msgid "Load more"
 msgstr "Muat lebih banyak"
 
-#: inc/Customizer/Customizer.php:840
+#: inc/Customizer/Customizer.php:898
 msgid "Infinite scroll"
 msgstr "Gulir tanpa batas"
 
-#: inc/Customizer/Customizer.php:858
+#: inc/Customizer/Customizer.php:916
 msgid "Serve images through the WordPress.com static CDN (i0.wp.com)"
 msgstr "Sajikan gambar melalui CDN statis WordPress.com (i0.wp.com)"
 
-#: inc/Customizer/Customizer.php:864
+#: inc/Customizer/Customizer.php:922
 msgid ""
 "Rewrites uploaded image URLs to i0.wp.com and adds a DNS prefetch hint. The "
 "site must be publicly reachable."
@@ -791,11 +852,11 @@ msgstr ""
 "Mengubah URL gambar unggahan ke i0.wp.com dan menambahkan petunjuk DNS "
 "prefetch. Situs harus dapat diakses publik."
 
-#: inc/Customizer/Customizer.php:883
+#: inc/Customizer/Customizer.php:941
 msgid "Default thumbnail"
 msgstr "Thumbnail bawaan"
 
-#: inc/Customizer/Customizer.php:884
+#: inc/Customizer/Customizer.php:942
 msgid ""
 "Shown when a post has no featured image. Recommended size: 1200 x 675 pixels "
 "(16:9). The built-in placeholder is used when empty."
@@ -804,119 +865,239 @@ msgstr ""
 "1200 x 675 piksel (16:9). Placeholder bawaan dipakai bila kosong."
 
 #. translators: %d: category section number
-#: inc/Customizer/Customizer.php:899
+#: inc/Customizer/Customizer.php:957
 #, php-format
 msgid "Show homepage category section %d"
 msgstr "Tampilkan bagian kategori beranda %d"
 
 #. translators: %d: category section number
-#: inc/Customizer/Customizer.php:912
+#: inc/Customizer/Customizer.php:970
 #, php-format
 msgid "Category for section %d"
 msgstr "Kategori untuk bagian %d"
 
-#: inc/Customizer/Customizer.php:917
+#: inc/Customizer/Customizer.php:975
 msgid "Optional. Leave empty to use the most active categories in order."
 msgstr ""
 "Opsional. Kosongkan untuk memakai kategori paling aktif secara berurutan."
 
-#: inc/Customizer/Customizer.php:923
+#. translators: %d: category section number
+#: inc/Customizer/Customizer.php:982
+#, php-format
+msgid "Default layout for section %d"
+msgstr "Tata letak bawaan untuk bagian %d"
+
+#: inc/Customizer/Customizer.php:1000
 msgid "Default color scheme"
 msgstr "Skema warna bawaan"
 
-#: inc/Customizer/Customizer.php:930
+#: inc/Customizer/Customizer.php:1007
 msgid "Use device setting"
 msgstr "Ikuti pengaturan perangkat"
 
-#: inc/Customizer/Customizer.php:931
+#: inc/Customizer/Customizer.php:1008
 msgid "Light"
 msgstr "Terang"
 
-#: inc/Customizer/Customizer.php:932
+#: inc/Customizer/Customizer.php:1009
 msgid "Dark"
 msgstr "Gelap"
 
-#: inc/Customizer/Customizer.php:940
+#: inc/Customizer/Customizer.php:1017
 msgid "Show the dark-mode switch in the header"
 msgstr "Tampilkan tombol mode gelap di header"
 
-#: inc/Customizer/Customizer.php:949
+#: inc/Customizer/Customizer.php:1026
 msgid "Featured image link on articles"
 msgstr "Tautan gambar unggulan di artikel"
 
-#: inc/Customizer/Customizer.php:956
+#: inc/Customizer/Customizer.php:1033
 msgid "Link to the article"
 msgstr "Tautkan ke artikel"
 
-#: inc/Customizer/Customizer.php:957
+#: inc/Customizer/Customizer.php:1034
 msgid "Link to the full-size image"
 msgstr "Tautkan ke gambar ukuran penuh"
 
-#: inc/Customizer/Customizer.php:958
+#: inc/Customizer/Customizer.php:1035
 msgid "Do not link"
 msgstr "Jangan tautkan"
 
 #. translators: %s: post type label
-#: inc/Customizer/Customizer.php:971
+#: inc/Customizer/Customizer.php:1048
 #, php-format
 msgid "Show featured image on %s"
 msgstr "Tampilkan gambar unggulan di %s"
 
-#: inc/Customizer/Customizer.php:983
+#: inc/Customizer/Customizer.php:1060
 msgid "Enable installable app support"
 msgstr "Aktifkan dukungan aplikasi yang dapat dipasang"
 
-#: inc/Customizer/Customizer.php:992
+#: inc/Customizer/Customizer.php:1069
 msgid "App name"
 msgstr "Nama aplikasi"
 
-#: inc/Customizer/Customizer.php:1001
+#: inc/Customizer/Customizer.php:1078
 msgid "Short app name"
 msgstr "Nama singkat aplikasi"
 
-#: inc/Customizer/Customizer.php:1010
+#: inc/Customizer/Customizer.php:1087
 msgid "App description"
 msgstr "Deskripsi aplikasi"
 
-#: inc/Customizer/Customizer.php:1017
+#: inc/Customizer/Customizer.php:1094
 msgid "App theme color"
 msgstr "Warna tema aplikasi"
 
-#: inc/Customizer/Customizer.php:1018
+#: inc/Customizer/Customizer.php:1095
 msgid "App background color"
 msgstr "Warna latar aplikasi"
 
-#: inc/Customizer/Customizer.php:1047
+#: inc/Customizer/Customizer.php:1124
 msgid "App icon"
 msgstr "Ikon aplikasi"
 
-#: inc/Customizer/Customizer.php:1055
+#: inc/Customizer/Customizer.php:1132
 msgid "Show install app popup"
 msgstr "Tampilkan popup pasang aplikasi"
 
-#: inc/Customizer/Customizer.php:1064
+#: inc/Customizer/Customizer.php:1141
 msgid "Show popup after (seconds)"
 msgstr "Tampilkan popup setelah (detik)"
 
+#: inc/Customizer/Customizer.php:1151
+msgid "Show install app button"
+msgstr "Tampilkan tombol pasang aplikasi"
+
+#: inc/Customizer/Customizer.php:1156
+msgid "Shows an install button/banner on the site when PWA is available."
+msgstr ""
+"Menampilkan tombol/banner pemasangan aplikasi di situs jika PWA tersedia."
+
+#: inc/Customizer/Customizer.php:1161
+msgid "Install button position & style"
+msgstr "Posisi & gaya tombol pasang aplikasi"
+
+#: inc/Customizer/Customizer.php:1168
+msgid "Bottom Float"
+msgstr "Mengambang di Bawah (Bottom Float)"
+
+#: inc/Customizer/Customizer.php:1169
+msgid "Float Bottom Right"
+msgstr "Mengambang Kanan Bawah (Float Bottom Right)"
+
+#: inc/Customizer/Customizer.php:1170
+msgid "Float Bottom Left"
+msgstr "Mengambang Kiri Bawah (Float Bottom Left)"
+
+#: inc/Customizer/Customizer.php:1171
+msgid "Float Bottom Center"
+msgstr "Mengambang Tengah Bawah (Float Bottom Center)"
+
+#: inc/Customizer/Customizer.php:1172
+msgid "Beside Weather (Right)"
+msgstr "Di Samping Cuaca (Kanan)"
+
+#: inc/Customizer/Customizer.php:1173
+msgid "Beside Clock (Left)"
+msgstr "Di Samping Jam (Kiri)"
+
+#: inc/Customizer/Customizer.php:1174
+msgid "Above Top Header (Slide Animation)"
+msgstr "Di Atas Header (Animasi Slide Down)"
+
+#: inc/Customizer/Customizer.php:1176
+msgid ""
+"Select where and how the install app prompt button is displayed: floating at "
+"the bottom corners/center, full bottom bar, inline in the top bar header, or "
+"sliding down as a banner above the top header."
+msgstr ""
+"Pilih di mana dan bagaimana tombol prompt pemasangan aplikasi ditampilkan: "
+"mengambang di sudut/tengah bawah, bilah bawah penuh, sejajar di bilah atas "
+"header, atau meluncur ke bawah sebagai banner di atas header."
+
+#: inc/Customizer/Customizer.php:1182
+msgid "Install button text"
+msgstr "Teks tombol pasang aplikasi"
+
+#: inc/Customizer/Customizer.php:1184 template-parts/pwa/install-button.php:16
+#: template-parts/pwa/install-button.php:18
+msgid "Install App"
+msgstr "Pasang Aplikasi"
+
+#: inc/Customizer/Customizer.php:1187
+msgid "Label displayed on the install button or action button."
+msgstr "Label yang ditampilkan pada tombol pasang atau tombol aksi."
+
+#: inc/Customizer/Customizer.php:1193
+msgid "Banner & floating description"
+msgstr "Deskripsi banner & floating"
+
+#: inc/Customizer/Customizer.php:1195
+msgid "Install {app_name} on your device for a faster and smoother experience."
+msgstr ""
+"Pasang {app_name} di perangkat Anda untuk pengalaman yang lebih cepat dan "
+"lancar."
+
+#: inc/Customizer/Customizer.php:1198
+msgid ""
+"Description shown on the above-header banner and full bottom float bar. Use "
+"{app_name} as placeholder for the site/app name."
+msgstr ""
+"Deskripsi yang ditampilkan pada banner di atas header dan bilah bawah penuh. "
+"Gunakan {app_name} sebagai placeholder untuk nama situs/aplikasi."
+
 #. translators: %d: screenshot number.
-#: inc/Customizer/Customizer.php:1082
+#: inc/Customizer/Customizer.php:1212
 #, php-format
 msgid "App screenshot %d"
 msgstr "Tangkapan layar aplikasi %d"
 
-#: inc/Customizer/Customizer.php:1086
+#: inc/Customizer/Customizer.php:1216
 msgid "Shown in the install popup and the browser install dialog."
 msgstr "Ditampilkan di popup pemasangan dan dialog pemasangan peramban."
 
-#: inc/Customizer/Customizer.php:1095
+#: inc/Customizer/Customizer.php:1226
+msgid "Enable breadcrumbs"
+msgstr "Aktifkan breadcrumbs"
+
+#: inc/Customizer/Customizer.php:1231
+msgid "Display hierarchical breadcrumb navigation on your site."
+msgstr "Tampilkan navigasi breadcrumb hierarkis di situs Anda."
+
+#: inc/Customizer/Customizer.php:1236
+msgid "Enable in single posts"
+msgstr "Aktifkan di pos tunggal"
+
+#: inc/Customizer/Customizer.php:1245
+msgid "Enable in static pages"
+msgstr "Aktifkan di halaman statis"
+
+#: inc/Customizer/Customizer.php:1254
+msgid "Enable in archives"
+msgstr "Aktifkan di arsip"
+
+#: inc/Customizer/Customizer.php:1259
+msgid "Category, tag, author, date, and taxonomy archives."
+msgstr "Arsip kategori, tag, penulis, tanggal, dan taksonomi."
+
+#: inc/Customizer/Customizer.php:1264
+msgid "Enable in search results"
+msgstr "Aktifkan di hasil pencarian"
+
+#: inc/Customizer/Customizer.php:1273
+msgid "Enable in 404 page"
+msgstr "Aktifkan di halaman 404"
+
+#: inc/Customizer/Customizer.php:1283
 msgid "Show share links on articles"
 msgstr "Tampilkan tautan bagikan di artikel"
 
-#: inc/Customizer/Customizer.php:1104
+#: inc/Customizer/Customizer.php:1292
 msgid "Footer copyright text"
 msgstr "Teks hak cipta footer"
 
-#: inc/Customizer/Customizer.php:1110
+#: inc/Customizer/Customizer.php:1298
 msgid ""
 "Tokens: {year}, {month}, {month_number}, {day}, {date}, {site_name}, "
 "{site_url}, {home_url}."
@@ -924,43 +1105,43 @@ msgstr ""
 "Token: {year}, {month}, {month_number}, {day}, {date}, {site_name}, "
 "{site_url}, {home_url}."
 
-#: inc/Customizer/Customizer.php:1120
+#: inc/Customizer/Customizer.php:1308
 msgid "Copyright alignment"
 msgstr "Perataan hak cipta"
 
-#: inc/Customizer/Customizer.php:1127
+#: inc/Customizer/Customizer.php:1315
 msgid "Left"
 msgstr "Kiri"
 
-#: inc/Customizer/Customizer.php:1128
+#: inc/Customizer/Customizer.php:1316
 msgid "Center"
 msgstr "Tengah"
 
-#: inc/Customizer/Customizer.php:1129
+#: inc/Customizer/Customizer.php:1317
 msgid "Right"
 msgstr "Kanan"
 
-#: inc/Customizer/Customizer.php:1135
+#: inc/Customizer/Customizer.php:1323
 msgid "Facebook URL"
 msgstr ""
 
-#: inc/Customizer/Customizer.php:1136
+#: inc/Customizer/Customizer.php:1324
 msgid "Instagram URL"
 msgstr ""
 
-#: inc/Customizer/Customizer.php:1137
+#: inc/Customizer/Customizer.php:1325
 msgid "X URL"
 msgstr ""
 
-#: inc/Customizer/Customizer.php:1138
+#: inc/Customizer/Customizer.php:1326
 msgid "YouTube URL"
 msgstr ""
 
-#: inc/Customizer/Customizer.php:1139
+#: inc/Customizer/Customizer.php:1327
 msgid "WhatsApp URL"
 msgstr ""
 
-#: inc/Customizer/Customizer.php:1258 template-parts/header/top-bar.php:171
+#: inc/Customizer/Customizer.php:1466 template-parts/header/top-bar.php:177
 msgid "Reset to default"
 msgstr "Kembalikan ke bawaan"
 
@@ -981,6 +1162,74 @@ msgstr "kategori"
 #, php-format
 msgid "Search %s"
 msgstr "Cari %s"
+
+#: inc/Customizer/WeatherLocationPickerControl.php:41
+#: inc/Widgets/Blocks.php:372 inc/Widgets/PlacePicker.php:58
+#: template-parts/header/top-bar.php:156
+msgid "Search for a city or district"
+msgstr "Cari kota atau kecamatan"
+
+#: inc/Customizer/WeatherLocationPickerControl.php:43
+#: inc/Widgets/Blocks.php:360 inc/Widgets/PlacePicker.php:39
+#: template-parts/header/top-bar.php:137
+msgid "No places found."
+msgstr "Lokasi tidak ditemukan."
+
+#: inc/Customizer/WeatherLocationPickerControl.php:44
+#: inc/Widgets/Blocks.php:359 inc/Widgets/PlacePicker.php:41
+#: template-parts/header/top-bar.php:138
+msgid "Searching…"
+msgstr "Mencari…"
+
+#: inc/Customizer/WeatherLocationPickerControl.php:45
+#: inc/Widgets/PlacePicker.php:40 template-parts/header/top-bar.php:139
+msgid "Something went wrong. Please try again."
+msgstr "Terjadi kesalahan. Silakan coba lagi."
+
+#: inc/Customizer/WeatherLocationPickerControl.php:46
+#: template-parts/header/top-bar.php:160
+msgid "or use coordinates"
+msgstr "atau gunakan koordinat"
+
+#: inc/Customizer/WeatherLocationPickerControl.php:47
+#: template-parts/header/top-bar.php:163
+msgid "Latitude"
+msgstr "Lintang"
+
+#: inc/Customizer/WeatherLocationPickerControl.php:48
+#: template-parts/header/top-bar.php:167
+msgid "Longitude"
+msgstr "Bujur"
+
+#: inc/Customizer/WeatherLocationPickerControl.php:49
+#: template-parts/header/top-bar.php:170
+msgid "Apply"
+msgstr "Terapkan"
+
+#: inc/Customizer/WeatherLocationPickerControl.php:50
+#: template-parts/header/top-bar.php:175
+msgid "Use my location"
+msgstr "Gunakan lokasi saya"
+
+#: inc/Customizer/WeatherLocationPickerControl.php:51
+#: inc/Setup/MenuItemOptions.php:162 inc/Widgets/Blocks.php:358
+#: inc/Widgets/PlacePicker.php:45 template-parts/header/top-bar.php:143
+#: template-parts/pwa/install-button.php:73
+#: template-parts/pwa/install-button.php:128
+#: template-parts/pwa/install-button.php:129
+#: template-parts/pwa/install-prompt.php:31
+msgid "Close"
+msgstr "Tutup"
+
+#: inc/Customizer/WeatherLocationPickerControl.php:52
+msgid "Pick weather location"
+msgstr "Pilih lokasi cuaca"
+
+#: inc/Customizer/WeatherLocationPickerControl.php:53
+msgid ""
+"Search for a city, district or village to set the default weather location."
+msgstr ""
+"Cari kota, kecamatan, atau kelurahan untuk mengatur lokasi cuaca bawaan."
 
 #: inc/Performance/Performance.php:21
 msgid "Disable texturize on content and excerpts"
@@ -1039,7 +1288,7 @@ msgid "Disable self pingbacks"
 msgstr "Nonaktifkan pingback ke diri sendiri"
 
 #. translators: 1: app name, 2: screenshot number.
-#: inc/PWA/PWA.php:127
+#: inc/PWA/PWA.php:153
 #, php-format
 msgid "%1$s screenshot %2$d"
 msgstr "Tangkapan layar %1$s %2$d"
@@ -1071,12 +1320,6 @@ msgstr "Pilih ikon menu"
 #: inc/Setup/MenuItemOptions.php:159
 msgid "Remove icon"
 msgstr "Hapus ikon"
-
-#: inc/Setup/MenuItemOptions.php:162 inc/Widgets/Blocks.php:383
-#: inc/Widgets/PlacePicker.php:45 template-parts/header/top-bar.php:137
-#: template-parts/pwa/install-prompt.php:31
-msgid "Close"
-msgstr "Tutup"
 
 #: inc/Setup/MenuItemOptions.php:166
 msgid "Search icons"
@@ -1110,93 +1353,105 @@ msgstr "Navigasi Footer Kedua"
 msgid "Sponsored content and widgets"
 msgstr "Konten sponsor dan widget"
 
-#: inc/Setup/Widgets.php:55
+#: inc/Setup/Widgets.php:57
 msgid "Homepage: Below Header (replaces the global below-header area)"
 msgstr "Beranda: Di Bawah Header (menggantikan area global di bawah header)"
 
-#: inc/Setup/Widgets.php:56
+#: inc/Setup/Widgets.php:58
 msgid "Homepage Featured Sidebar"
 msgstr "Sidebar Pilihan Beranda"
 
-#: inc/Setup/Widgets.php:57
+#: inc/Setup/Widgets.php:59
 msgid "Homepage Sidebar"
 msgstr "Sidebar Beranda"
 
-#: inc/Setup/Widgets.php:58
+#: inc/Setup/Widgets.php:60
 msgid "Homepage Latest News"
 msgstr "Berita Terbaru Beranda"
-
-#: inc/Setup/Widgets.php:59
-msgid "Single Post: Below Header (replaces the global area)"
-msgstr "Artikel Tunggal: Di Bawah Header (menggantikan area global)"
-
-#: inc/Setup/Widgets.php:60
-msgid "Single Post: After Article (replaces related news when used)"
-msgstr ""
-"Artikel Tunggal: Setelah Artikel (menggantikan berita terkait bila dipakai)"
 
 #: inc/Setup/Widgets.php:61
 msgid "Homepage: After Latest News"
 msgstr "Beranda: Setelah Berita Terbaru"
 
-#: inc/Setup/Widgets.php:62
+#: inc/Setup/Widgets.php:64
+msgid "Single Post: Below Header (replaces the global area)"
+msgstr "Artikel Tunggal: Di Bawah Header (menggantikan area global)"
+
+#: inc/Setup/Widgets.php:65
+msgid "Single Post Sidebar (single posts only)"
+msgstr "Sidebar Pos Tunggal (hanya pos tunggal)"
+
+#: inc/Setup/Widgets.php:66
+msgid "Sticky Single Post Sidebar"
+msgstr "Sidebar Pos Tunggal Lengket"
+
+#: inc/Setup/Widgets.php:67
+msgid "Single Post: After Article (replaces related news when used)"
+msgstr ""
+"Artikel Tunggal: Setelah Artikel (menggantikan berita terkait bila dipakai)"
+
+#: inc/Setup/Widgets.php:68
 msgid "Single Post: Full Width Below Content and Sidebar"
 msgstr "Artikel Tunggal: Lebar Penuh di Bawah Konten dan Sidebar"
 
-#: inc/Setup/Widgets.php:63
+#: inc/Setup/Widgets.php:71
+msgid "Page Sidebar (static pages with sidebar template)"
+msgstr "Sidebar Halaman (halaman statis dengan template sidebar)"
+
+#: inc/Setup/Widgets.php:72
+msgid "Sticky Page Sidebar"
+msgstr "Sidebar Halaman Lengket"
+
+#: inc/Setup/Widgets.php:75
+msgid "Sticky News Sidebar"
+msgstr "Sidebar Berita Lengket"
+
+#: inc/Setup/Widgets.php:76
+msgid ""
+"News Sidebar (posts list, archives, search and blog; not pages, no single "
+"post)"
+msgstr ""
+"Sidebar Berita (daftar pos, arsip, pencarian, dan blog; bukan halaman, tanpa "
+"pos tunggal)"
+
+#: inc/Setup/Widgets.php:77
 msgid "Archive, Blog & Search: Full Width Below List and Sidebar"
 msgstr "Arsip, Blog & Pencarian: Lebar Penuh di Bawah Daftar dan Sidebar"
 
-#: inc/Setup/Widgets.php:64
+#: inc/Setup/Widgets.php:78
 msgid "Archive & Blog: Above List (replaces the global below-header area)"
 msgstr ""
 "Arsip & Blog: Di Atas Daftar (menggantikan area global di bawah header)"
 
-#: inc/Setup/Widgets.php:65
+#: inc/Setup/Widgets.php:79
 msgid "Archive & Blog: Below List"
 msgstr "Arsip & Blog: Di Bawah Daftar"
 
-#: inc/Setup/Widgets.php:66
+#: inc/Setup/Widgets.php:80
 msgid "Search: Above Results (replaces the global below-header area)"
 msgstr "Pencarian: Di Atas Hasil (menggantikan area global di bawah header)"
 
-#: inc/Setup/Widgets.php:67
+#: inc/Setup/Widgets.php:81
 msgid "Search: Below Results"
 msgstr "Pencarian: Di Bawah Hasil"
 
-#: inc/Setup/Widgets.php:68
+#: inc/Setup/Widgets.php:84
 msgid "Global: Below Header (Leaderboard)"
 msgstr "Global: Di Bawah Header (Leaderboard)"
 
-#: inc/Setup/Widgets.php:69
+#: inc/Setup/Widgets.php:85
 msgid "Global: Above Footer"
 msgstr "Global: Di Atas Footer"
 
-#: inc/Setup/Widgets.php:70
-msgid "News Sidebar (posts, archives, search and blog; not pages)"
-msgstr "Sidebar Berita (berita, arsip, pencarian, dan blog; bukan halaman)"
-
-#: inc/Setup/Widgets.php:71
-msgid "Sticky News Sidebar"
-msgstr "Sidebar Berita Lengket"
-
-#: inc/Setup/Widgets.php:72
-msgid "Page Sidebar (static pages with sidebar template)"
-msgstr "Sidebar Halaman (halaman statis dengan template sidebar)"
-
-#: inc/Setup/Widgets.php:73
-msgid "Sticky Page Sidebar"
-msgstr "Sidebar Halaman Lengket"
-
-#: inc/Setup/Widgets.php:74
+#: inc/Setup/Widgets.php:86
 msgid "Footer Column One"
 msgstr "Kolom Footer Satu"
 
-#: inc/Setup/Widgets.php:75
+#: inc/Setup/Widgets.php:87
 msgid "Footer Column Two"
 msgstr "Kolom Footer Dua"
 
-#: inc/Setup/Widgets.php:83
+#: inc/Setup/Widgets.php:95
 msgid "Widgets displayed in this theme area."
 msgstr "Widget yang ditampilkan di area tema ini."
 
@@ -1205,7 +1460,7 @@ msgid "No published news found."
 msgstr "Tidak ada berita yang ditemukan."
 
 #: inc/Widgets/AbstractStoryWidget.php:71 inc/Widgets/MarketsWidget.php:268
-#: inc/Widgets/PagesWidget.php:62 inc/Widgets/WeatherWidget.php:183
+#: inc/Widgets/PagesWidget.php:62 inc/Widgets/WeatherWidget.php:216
 #: inc/Widgets/WorldClockWidget.php:147
 msgid "Title:"
 msgstr "Judul:"
@@ -1306,7 +1561,7 @@ msgid "Carousel"
 msgstr "Carousel"
 
 #: inc/Widgets/Blocks.php:83 inc/Widgets/Blocks.php:133
-#: inc/Widgets/MarketsWidget.php:287 inc/Widgets/WeatherWidget.php:193
+#: inc/Widgets/MarketsWidget.php:287 inc/Widgets/WeatherWidget.php:226
 msgid "Full-width strip"
 msgstr "Strip lebar penuh"
 
@@ -1318,15 +1573,15 @@ msgstr "Lokasi"
 msgid "Let visitors add places"
 msgstr "Izinkan pengunjung menambah lokasi"
 
-#: inc/Widgets/Blocks.php:96 inc/Widgets/WeatherWidget.php:220
+#: inc/Widgets/Blocks.php:96 inc/Widgets/WeatherWidget.php:253
 msgid "Show the condition (rain, cloudy...)"
 msgstr "Tampilkan kondisi (hujan, berawan...)"
 
-#: inc/Widgets/Blocks.php:100 inc/Widgets/WeatherWidget.php:215
+#: inc/Widgets/Blocks.php:100 inc/Widgets/WeatherWidget.php:248
 msgid "Preload weather before showing the widget"
 msgstr "Muat awal cuaca sebelum menampilkan widget"
 
-#: inc/Widgets/Blocks.php:101 inc/Widgets/WeatherWidget.php:216
+#: inc/Widgets/Blocks.php:101 inc/Widgets/WeatherWidget.php:249
 msgid ""
 "When enabled, the widget stays hidden and shows a loader until weather for "
 "all places is ready."
@@ -1445,172 +1700,157 @@ msgstr "Titik dua (12:30:45)"
 msgid "Dot (12.30.45)"
 msgstr "Titik (12.30.45)"
 
-#: inc/Widgets/Blocks.php:380 inc/Widgets/WeatherWidget.php:101
+#: inc/Widgets/Blocks.php:355 inc/Widgets/WeatherWidget.php:120
 #: inc/Widgets/WorldClockWidget.php:91
 msgid "Remove"
 msgstr "Hapus"
 
-#: inc/Widgets/Blocks.php:382
+#: inc/Widgets/Blocks.php:357
 msgid "Done"
 msgstr "Selesai"
 
-#: inc/Widgets/Blocks.php:384 inc/Widgets/PlacePicker.php:41
-#: template-parts/header/top-bar.php:132
-msgid "Searching…"
-msgstr "Mencari…"
-
-#: inc/Widgets/Blocks.php:385 inc/Widgets/PlacePicker.php:39
-#: template-parts/header/top-bar.php:131
-msgid "No places found."
-msgstr "Lokasi tidak ditemukan."
-
-#: inc/Widgets/Blocks.php:386
+#: inc/Widgets/Blocks.php:361
 msgid "Search failed. Please try again."
 msgstr "Pencarian gagal. Silakan coba lagi."
 
-#: inc/Widgets/Blocks.php:387
+#: inc/Widgets/Blocks.php:362
 msgid "You can add up to 12 places."
 msgstr "Anda dapat menambah hingga 12 lokasi."
 
-#: inc/Widgets/Blocks.php:388
+#: inc/Widgets/Blocks.php:363
 msgid "You can add up to 16 instruments."
 msgstr "Anda dapat menambahkan hingga 16 instrumen."
 
-#: inc/Widgets/Blocks.php:389
+#: inc/Widgets/Blocks.php:364
 msgid "More settings"
 msgstr "Pengaturan lainnya"
 
-#: inc/Widgets/Blocks.php:390
+#: inc/Widgets/Blocks.php:365
 msgid "No places yet. Use the button below to add one."
 msgstr "Belum ada tempat. Gunakan tombol di bawah untuk menambah."
 
-#: inc/Widgets/Blocks.php:391 inc/Widgets/PlacePicker.php:86
+#: inc/Widgets/Blocks.php:366 inc/Widgets/PlacePicker.php:86
 msgid "+ Add location"
 msgstr "+ Tambah lokasi"
 
-#: inc/Widgets/Blocks.php:392 inc/Widgets/PlacePicker.php:86
+#: inc/Widgets/Blocks.php:367 inc/Widgets/PlacePicker.php:86
 msgid "+ Add clock"
 msgstr "+ Tambah jam"
 
-#: inc/Widgets/Blocks.php:393 inc/Widgets/PlacePicker.php:35
+#: inc/Widgets/Blocks.php:368 inc/Widgets/PlacePicker.php:35
 msgid "Add a weather location"
 msgstr "Tambah lokasi cuaca"
 
-#: inc/Widgets/Blocks.php:394 inc/Widgets/PlacePicker.php:36
+#: inc/Widgets/Blocks.php:369 inc/Widgets/PlacePicker.php:36
 #: inc/Widgets/WorldClockWidget.php:121
 msgid "Add a clock"
 msgstr "Tambah jam"
 
-#: inc/Widgets/Blocks.php:395 inc/Widgets/PlacePicker.php:37
+#: inc/Widgets/Blocks.php:370 inc/Widgets/PlacePicker.php:37
 msgid "Search for a city, district or village."
 msgstr "Cari kota, kecamatan, atau kelurahan."
 
-#: inc/Widgets/Blocks.php:396 inc/Widgets/PlacePicker.php:38
+#: inc/Widgets/Blocks.php:371 inc/Widgets/PlacePicker.php:38
 msgid "Search for a place to show its local time."
 msgstr "Cari tempat untuk menampilkan waktu setempat."
 
-#: inc/Widgets/Blocks.php:397 inc/Widgets/PlacePicker.php:58
-#: template-parts/header/top-bar.php:150
-msgid "Search for a city or district"
-msgstr "Cari kota atau kecamatan"
-
-#: inc/Widgets/Blocks.php:398
+#: inc/Widgets/Blocks.php:373
 msgid "Nothing selected yet."
 msgstr "Belum ada yang dipilih."
 
-#: inc/Widgets/Blocks.php:399 inc/Widgets/MarketsWidget.php:279
+#: inc/Widgets/Blocks.php:374 inc/Widgets/MarketsWidget.php:279
 msgid "+ Add instruments"
 msgstr "+ Tambah instrumen"
 
-#: inc/Widgets/Blocks.php:400 inc/Widgets/MarketsWidget.php:197
+#: inc/Widgets/Blocks.php:375 inc/Widgets/MarketsWidget.php:197
 msgid "Filter instruments"
 msgstr "Filter instrumen"
 
-#: inc/Widgets/Blocks.php:401
+#: inc/Widgets/Blocks.php:376
 msgid "Choose instruments"
 msgstr "Pilih instrumen"
 
-#: inc/Widgets/Blocks.php:402
+#: inc/Widgets/Blocks.php:377
 msgid ""
 "Pick gold, stocks, crypto or currency pairs and rename them if you like."
 msgstr ""
 "Pilih emas, saham, kripto atau pasangan mata uang dan ganti namanya jika "
 "perlu."
 
-#: inc/Widgets/Blocks.php:403
+#: inc/Widgets/Blocks.php:378
 msgid "Search instruments…"
 msgstr "Cari instrumen…"
 
-#: inc/Widgets/Blocks.php:404
+#: inc/Widgets/Blocks.php:379
 msgid "No instruments match."
 msgstr "Tidak ada instrumen yang cocok."
 
-#: inc/Widgets/Blocks.php:405
+#: inc/Widgets/Blocks.php:380
 msgid "Online results"
 msgstr "Hasil online"
 
-#: inc/Widgets/Blocks.php:406
+#: inc/Widgets/Blocks.php:381
 msgid "Selected"
 msgstr "Terpilih"
 
-#: inc/Widgets/Blocks.php:407
+#: inc/Widgets/Blocks.php:382
 msgid "Display title"
 msgstr "Judul tampilan"
 
-#: inc/Widgets/Blocks.php:408
+#: inc/Widgets/Blocks.php:383
 msgid "Currency for crypto and gold"
 msgstr "Mata uang untuk kripto dan emas"
 
-#: inc/Widgets/Blocks.php:410
+#: inc/Widgets/Blocks.php:385
 msgid "Gold (per gram)"
 msgstr "Emas (per gram)"
 
-#: inc/Widgets/Blocks.php:411
+#: inc/Widgets/Blocks.php:386
 msgid "Currency pair"
 msgstr "Pasangan mata uang"
 
-#: inc/Widgets/Blocks.php:412
+#: inc/Widgets/Blocks.php:387
 msgid "From currency"
 msgstr "Dari mata uang"
 
-#: inc/Widgets/Blocks.php:413
+#: inc/Widgets/Blocks.php:388
 msgid "To currency"
 msgstr "Ke mata uang"
 
-#: inc/Widgets/Blocks.php:414
+#: inc/Widgets/Blocks.php:389
 msgid "Add pair"
 msgstr "Tambah pasangan"
 
-#: inc/Widgets/Blocks.php:415 inc/Widgets/MarketsWidget.php:198
+#: inc/Widgets/Blocks.php:390 inc/Widgets/MarketsWidget.php:198
 msgid "All"
 msgstr "Semua"
 
-#: inc/Widgets/Blocks.php:416
+#: inc/Widgets/Blocks.php:391
 msgid "Gold & commodities"
 msgstr "Emas & komoditas"
 
-#: inc/Widgets/Blocks.php:417
+#: inc/Widgets/Blocks.php:392
 msgid "Stocks & indices"
 msgstr "Saham & indeks"
 
-#: inc/Widgets/Blocks.php:418 inc/Widgets/Blocks.php:421
+#: inc/Widgets/Blocks.php:393 inc/Widgets/Blocks.php:396
 #: inc/Widgets/MarketsWidget.php:58
 msgid "Crypto"
 msgstr "Kripto"
 
-#: inc/Widgets/Blocks.php:419
+#: inc/Widgets/Blocks.php:394
 msgid "Currencies"
 msgstr "Mata uang"
 
-#: inc/Widgets/Blocks.php:422 inc/Widgets/MarketsWidget.php:59
+#: inc/Widgets/Blocks.php:397 inc/Widgets/MarketsWidget.php:59
 msgid "Gold"
 msgstr "Emas"
 
-#: inc/Widgets/Blocks.php:423 inc/Widgets/MarketsWidget.php:60
+#: inc/Widgets/Blocks.php:398 inc/Widgets/MarketsWidget.php:60
 msgid "Stock / index"
 msgstr "Saham / indeks"
 
-#: inc/Widgets/Blocks.php:424 inc/Widgets/MarketsWidget.php:61
+#: inc/Widgets/Blocks.php:399 inc/Widgets/MarketsWidget.php:61
 msgid "Currency"
 msgstr "Mata uang"
 
@@ -1662,7 +1902,7 @@ msgstr "Berikutnya"
 msgid "Refresh prices"
 msgstr "Segarkan harga"
 
-#: inc/Widgets/MarketsWidget.php:282 inc/Widgets/WeatherWidget.php:188
+#: inc/Widgets/MarketsWidget.php:282 inc/Widgets/WeatherWidget.php:221
 #: inc/Widgets/WorldClockWidget.php:152
 msgid "Display:"
 msgstr "Tampilan:"
@@ -1708,13 +1948,9 @@ msgstr "Halaman"
 msgid "Number of pages:"
 msgstr "Jumlah halaman:"
 
-#: inc/Widgets/PlacePicker.php:33 inc/Widgets/WeatherWidget.php:100
+#: inc/Widgets/PlacePicker.php:33 inc/Widgets/WeatherWidget.php:119
 msgid "Add a place"
 msgstr "Tambah lokasi"
-
-#: inc/Widgets/PlacePicker.php:40 template-parts/header/top-bar.php:133
-msgid "Something went wrong. Please try again."
-msgstr "Terjadi kesalahan. Silakan coba lagi."
 
 #: inc/Widgets/PlacePicker.php:57
 msgid "Search for a place"
@@ -1774,119 +2010,122 @@ msgstr "Berita Kategori dan Tag"
 msgid "Leave both fields empty to show posts without a term filter."
 msgstr "Kosongkan kedua kolom untuk menampilkan artikel tanpa filter istilah."
 
-#: inc/Widgets/WeatherWidget.php:26
+#: inc/Widgets/WeatherWidget.php:45
 msgid "Padangkita: Weather"
 msgstr "Padangkita: Cuaca"
 
-#: inc/Widgets/WeatherWidget.php:27
+#: inc/Widgets/WeatherWidget.php:46
 msgid "Current weather for one or more places, loaded in the visitor browser."
 msgstr ""
 "Cuaca saat ini untuk satu atau beberapa lokasi, dimuat di peramban "
 "pengunjung."
 
-#: inc/Widgets/WeatherWidget.php:67 template-parts/header/top-bar.php:44
+#: inc/Widgets/WeatherWidget.php:86 template-parts/header/top-bar.php:44
 msgid "Clear"
 msgstr "Cerah"
 
-#: inc/Widgets/WeatherWidget.php:68 template-parts/header/top-bar.php:45
+#: inc/Widgets/WeatherWidget.php:87 template-parts/header/top-bar.php:45
 msgid "Clear night"
 msgstr "Malam cerah"
 
-#: inc/Widgets/WeatherWidget.php:69 template-parts/header/top-bar.php:46
+#: inc/Widgets/WeatherWidget.php:88 template-parts/header/top-bar.php:46
 msgid "Partly cloudy"
 msgstr "Berawan sebagian"
 
-#: inc/Widgets/WeatherWidget.php:70 template-parts/header/top-bar.php:47
+#: inc/Widgets/WeatherWidget.php:89 template-parts/header/top-bar.php:47
 msgid "Cloudy"
 msgstr "Berawan"
 
-#: inc/Widgets/WeatherWidget.php:71 template-parts/header/top-bar.php:48
+#: inc/Widgets/WeatherWidget.php:90 template-parts/header/top-bar.php:48
 msgid "Fog"
 msgstr "Berkabut"
 
-#: inc/Widgets/WeatherWidget.php:72 inc/Widgets/WeatherWidget.php:150
-#: template-parts/header/top-bar.php:49
+#: inc/Widgets/WeatherWidget.php:91 template-parts/header/top-bar.php:49
 msgid "Drizzle"
 msgstr "Gerimis"
 
-#: inc/Widgets/WeatherWidget.php:73 template-parts/header/top-bar.php:50
+#: inc/Widgets/WeatherWidget.php:92 template-parts/header/top-bar.php:50
 msgid "Rain"
 msgstr "Hujan"
 
-#: inc/Widgets/WeatherWidget.php:74 template-parts/header/top-bar.php:51
+#: inc/Widgets/WeatherWidget.php:93 template-parts/header/top-bar.php:51
 msgid "Showers"
 msgstr "Hujan sesekali"
 
-#: inc/Widgets/WeatherWidget.php:75 template-parts/header/top-bar.php:52
+#: inc/Widgets/WeatherWidget.php:94 template-parts/header/top-bar.php:52
 msgid "Snow"
 msgstr "Salju"
 
-#: inc/Widgets/WeatherWidget.php:76 template-parts/header/top-bar.php:53
+#: inc/Widgets/WeatherWidget.php:95 template-parts/header/top-bar.php:53
 msgid "Thunderstorm"
 msgstr "Badai petir"
 
-#: inc/Widgets/WeatherWidget.php:93 inc/Widgets/WeatherWidget.php:152
-#: inc/Widgets/WeatherWidget.php:171
+#: inc/Widgets/WeatherWidget.php:112 inc/Widgets/WeatherWidget.php:185
+#: inc/Widgets/WeatherWidget.php:204
 msgid "Weather"
 msgstr "Cuaca"
 
-#: inc/Widgets/WeatherWidget.php:102
+#: inc/Widgets/WeatherWidget.php:121
 msgid "Change place"
 msgstr "Ubah lokasi"
 
-#: inc/Widgets/WeatherWidget.php:103
+#: inc/Widgets/WeatherWidget.php:122
 msgid "Weather is unavailable right now."
 msgstr "Cuaca tidak tersedia saat ini."
 
-#: inc/Widgets/WeatherWidget.php:104 inc/Widgets/WeatherWidget.php:137
+#: inc/Widgets/WeatherWidget.php:123 inc/Widgets/WeatherWidget.php:156
 msgid "Loading weather…"
 msgstr "Memuat cuaca…"
 
-#: inc/Widgets/WeatherWidget.php:105
+#: inc/Widgets/WeatherWidget.php:124
 msgid "Previous place"
 msgstr "Lokasi sebelumnya"
 
-#: inc/Widgets/WeatherWidget.php:106
+#: inc/Widgets/WeatherWidget.php:125
 msgid "Next place"
 msgstr "Lokasi berikutnya"
 
-#: inc/Widgets/WeatherWidget.php:186
+#: inc/Widgets/WeatherWidget.php:183
+msgid "Gerimis"
+msgstr "Gerimis"
+
+#: inc/Widgets/WeatherWidget.php:219
 msgid "Places"
 msgstr "Lokasi"
 
-#: inc/Widgets/WeatherWidget.php:190
+#: inc/Widgets/WeatherWidget.php:223
 msgid "Slider (one place at a time)"
 msgstr "Slider (satu lokasi per tampilan)"
 
-#: inc/Widgets/WeatherWidget.php:191
+#: inc/Widgets/WeatherWidget.php:224
 msgid "Carousel (several cards, scrolls)"
 msgstr "Carousel (beberapa kartu, dapat digulir)"
 
-#: inc/Widgets/WeatherWidget.php:192
+#: inc/Widgets/WeatherWidget.php:225
 msgid "Grid of cards"
 msgstr "Grid kartu"
 
-#: inc/Widgets/WeatherWidget.php:194
+#: inc/Widgets/WeatherWidget.php:227
 msgid "List (all places)"
 msgstr "Daftar (semua lokasi)"
 
-#: inc/Widgets/WeatherWidget.php:198
+#: inc/Widgets/WeatherWidget.php:231
 msgid "Temperature unit:"
 msgstr "Satuan suhu:"
 
-#: inc/Widgets/WeatherWidget.php:205
+#: inc/Widgets/WeatherWidget.php:238
 msgid "Seconds between slides:"
 msgstr "Detik antar slide:"
 
-#: inc/Widgets/WeatherWidget.php:209
+#: inc/Widgets/WeatherWidget.php:242
 msgid "Cache in minutes (visitor browser):"
 msgstr "Cache dalam menit (peramban pengunjung):"
 
-#: inc/Widgets/WeatherWidget.php:224
+#: inc/Widgets/WeatherWidget.php:257
 msgid "Let visitors add their own places"
 msgstr "Izinkan pengunjung menambah lokasi sendiri"
 
-#: inc/Widgets/WeatherWidget.php:227
+#: inc/Widgets/WeatherWidget.php:260
 msgid "Most places a visitor can add:"
 msgstr "Jumlah lokasi maksimum yang dapat ditambah pengunjung:"
 
@@ -1942,27 +2181,27 @@ msgstr "Dari redaksi"
 msgid "No news has been published yet."
 msgstr "Belum ada berita yang diterbitkan."
 
-#: search.php:16
+#: search.php:17
 msgid "Search the newsroom"
 msgstr "Cari di redaksi"
 
 #. translators: %s: search query
-#: search.php:21
+#: search.php:22
 #, php-format
 msgid "Results for: %s"
 msgstr "Hasil untuk: %s"
 
-#: search.php:51
+#: search.php:52
 msgid "No Results"
 msgstr "Tidak Ada Hasil"
 
 #. translators: %s: search query
-#: search.php:56
+#: search.php:57
 #, php-format
 msgid "No results for \"%s\""
 msgstr "Tidak ada hasil untuk \"%s\""
 
-#: search.php:63
+#: search.php:64
 msgid ""
 "No news matched your search. Try a different keyword or return to the "
 "homepage."
@@ -1970,13 +2209,18 @@ msgstr ""
 "Tidak ada berita yang cocok dengan pencarian Anda. Coba kata kunci lain atau "
 "kembali ke beranda."
 
+#: sidebar-news.php:10 sidebar.php:10
+msgid "News sidebar"
+msgstr "Sidebar berita"
+
 #: sidebar-page.php:10
 msgid "Page sidebar"
 msgstr "Sidebar halaman"
 
-#: sidebar.php:10
-msgid "News sidebar"
-msgstr "Sidebar berita"
+#: sidebar-single.php:10
+#, fuzzy
+msgid "Single post sidebar"
+msgstr "Artikel Tunggal"
 
 #. Template Name of the theme
 msgid "Full Width"
@@ -1993,6 +2237,10 @@ msgstr "Tampilkan sebagai"
 #: template-parts/content/pagination.php:16
 msgid "News pages"
 msgstr "Halaman berita"
+
+#: template-parts/content/pagination.php:24
+msgid "Lihat Halaman Berikutnya ›"
+msgstr "Lihat Halaman Berikutnya ›"
 
 #: template-parts/content/pagination.php:25
 msgid "Load more news"
@@ -2026,51 +2274,51 @@ msgstr "Atur ulang"
 msgid "Pages:"
 msgstr "Halaman:"
 
-#: template-parts/content/single-article.php:124
+#: template-parts/content/single-article.php:125
 msgid "Share this news"
 msgstr "Bagikan berita ini"
 
-#: template-parts/content/single-article.php:129
+#: template-parts/content/single-article.php:132
 msgid "Share on Facebook"
 msgstr "Bagikan ke Facebook"
 
-#: template-parts/content/single-article.php:135
+#: template-parts/content/single-article.php:138
 msgid "Share on X"
 msgstr "Bagikan ke X"
 
-#: template-parts/content/single-article.php:141
+#: template-parts/content/single-article.php:144
 msgid "Share on WhatsApp"
 msgstr "Bagikan ke WhatsApp"
 
-#: template-parts/content/single-article.php:145
+#: template-parts/content/single-article.php:148
 msgid "Share by email"
 msgstr "Bagikan lewat email"
 
-#: template-parts/content/single-article.php:151
+#: template-parts/content/single-article.php:155
 msgid "Link copied to clipboard."
 msgstr "Tautan disalin ke papan klip."
 
-#: template-parts/content/single-article.php:152
+#: template-parts/content/single-article.php:156
 msgid "The link could not be copied."
 msgstr "Tautan tidak dapat disalin."
 
-#: template-parts/content/single-article.php:155
+#: template-parts/content/single-article.php:159
 msgid "Copy link"
 msgstr "Salin tautan"
 
-#: template-parts/content/single-article.php:159
+#: template-parts/content/single-article.php:165
 msgid "More options"
 msgstr "Opsi lainnya"
 
-#: template-parts/content/single-article.php:164
+#: template-parts/content/single-article.php:169
 msgid "Print"
 msgstr "Cetak"
 
-#: template-parts/content/single-article.php:171
+#: template-parts/content/single-article.php:177
 msgid "More news"
 msgstr "Berita lainnya"
 
-#: template-parts/content/single-article.php:183
+#: template-parts/content/single-article.php:189
 msgid "Related news"
 msgstr "Berita terkait"
 
@@ -2102,49 +2350,29 @@ msgstr "Jeda"
 msgid "Resume"
 msgstr "Lanjutkan"
 
-#: template-parts/header/top-bar.php:80
+#: template-parts/header/top-bar.php:83
 msgid "Top bar navigation"
 msgstr "Navigasi bilah atas"
 
-#: template-parts/header/top-bar.php:103
+#: template-parts/header/top-bar.php:106
 msgid "My location"
 msgstr "Lokasi saya"
 
-#: template-parts/header/top-bar.php:118 template-parts/header/top-bar.php:119
+#: template-parts/header/top-bar.php:121 template-parts/header/top-bar.php:122
 msgid "Change weather location"
 msgstr "Ubah lokasi cuaca"
 
-#: template-parts/header/top-bar.php:130 template-parts/header/top-bar.php:143
+#: template-parts/header/top-bar.php:136 template-parts/header/top-bar.php:149
 msgid "Weather location"
 msgstr "Lokasi cuaca"
 
-#: template-parts/header/top-bar.php:144
+#: template-parts/header/top-bar.php:150
 msgid "Pick a place to see its current weather."
 msgstr "Pilih lokasi untuk melihat cuaca saat ini."
 
-#: template-parts/header/top-bar.php:149
+#: template-parts/header/top-bar.php:155
 msgid "Search for a city"
 msgstr "Cari kota"
-
-#: template-parts/header/top-bar.php:154
-msgid "or use coordinates"
-msgstr "atau gunakan koordinat"
-
-#: template-parts/header/top-bar.php:157
-msgid "Latitude"
-msgstr "Lintang"
-
-#: template-parts/header/top-bar.php:161
-msgid "Longitude"
-msgstr "Bujur"
-
-#: template-parts/header/top-bar.php:164
-msgid "Apply"
-msgstr "Terapkan"
-
-#: template-parts/header/top-bar.php:169
-msgid "Use my location"
-msgstr "Gunakan lokasi saya"
 
 #: template-parts/home/category-block.php:35
 msgid "View all"
@@ -2180,6 +2408,19 @@ msgstr "Berita berikutnya"
 msgid "More news and resources"
 msgstr "Berita dan sumber lainnya"
 
+#. translators: %s: app name placeholder
+#: template-parts/pwa/install-button.php:23
+#, php-format
+msgid "Install %s on your device for a faster and smoother experience."
+msgstr ""
+"Pasang %s di perangkat Anda untuk pengalaman yang lebih cepat dan lancar."
+
+#: template-parts/pwa/install-button.php:89
+#: template-parts/pwa/install-button.php:117
+#, php-format
+msgid "Install %s"
+msgstr "Pasang %s"
+
 #: template-parts/pwa/install-prompt.php:47
 msgid "Screenshots"
 msgstr "Tangkapan layar"
@@ -2196,140 +2437,25 @@ msgstr "Ketuk tombol Bagikan di Safari."
 msgid "Choose “Add to Home Screen”."
 msgstr "Pilih “Tambah ke Layar Utama”."
 
-#: template-parts/pwa/install-prompt.php:74
+#: template-parts/pwa/install-prompt.php:73
+msgid "To install this app on your device:"
+msgstr "Untuk memasang aplikasi ini di perangkat Anda:"
+
+#: template-parts/pwa/install-prompt.php:75
+msgid "Open your browser menu or address bar."
+msgstr "Buka menu browser atau bilah alamat."
+
+#: template-parts/pwa/install-prompt.php:76
+msgid "Select “Install App” or “Add to Home Screen”."
+msgstr "Pilih “Pasang Aplikasi” atau “Tambahkan ke Layar Utama”."
+
+#: template-parts/pwa/install-prompt.php:81
 msgid "Not now"
 msgstr "Nanti saja"
 
-#: template-parts/pwa/install-prompt.php:77
+#: template-parts/pwa/install-prompt.php:84
 msgid "Install"
 msgstr "Pasang"
 
-#~ msgid "Homepage Highlights"
-#~ msgstr "Sorotan Beranda"
-
-#~ msgid "Padangkita: Homepage Highlights"
-#~ msgstr "Padangkita: Sorotan Beranda"
-
-#~ msgid "Display sticky news as homepage editor picks."
-#~ msgstr "Tampilkan berita lengket sebagai pilihan editor di beranda."
-
-#~ msgid "Padangkita: Posts by Tag or Category"
-#~ msgstr "Padangkita: Berita menurut Tag atau Kategori"
-
-#~ msgid "Filter news by one or more tags and categories."
-#~ msgstr "Saring berita berdasarkan satu atau beberapa tag dan kategori."
-
-#~ msgid "Tagged News"
-#~ msgstr "Berita Bertag"
-
-#~ msgid "Show filter tabs"
-#~ msgstr "Tampilkan tab filter"
-
-#~ msgid "Show filter tabs (when there is more than one type)"
-#~ msgstr "Tampilkan tab filter (jika ada lebih dari satu jenis)"
-
-#~ msgid "Preload weather for all places"
-#~ msgstr "Muat awal cuaca untuk semua lokasi"
-
-#~ msgid ""
-#~ "When disabled, each place loads when first shown. A newly added place "
-#~ "starts loading immediately."
-#~ msgstr ""
-#~ "Jika dinonaktifkan, cuaca tiap lokasi dimuat saat pertama kali "
-#~ "ditampilkan. Lokasi yang baru ditambahkan langsung mulai dimuat."
-
-#, php-format
-#~ msgid "Updated %s"
-#~ msgstr "Diperbarui %s"
-
-#~ msgid "Prices are delayed and for information only."
-#~ msgstr "Harga tertunda dan hanya untuk informasi."
-
-#~ msgid "Archive & Search: Full Width Below List and Sidebar"
-#~ msgstr "Arsip & Pencarian: Lebar Penuh di Bawah Daftar dan Sidebar"
-
-#~ msgid "Archive: Above List (replaces the global below-header area)"
-#~ msgstr "Arsip: Di Atas Daftar (menggantikan area global di bawah header)"
-
-#~ msgid "Archive: Below List"
-#~ msgstr "Arsip: Di Bawah Daftar"
-
-#~ msgid "News Sidebar"
-#~ msgstr "Sidebar Berita"
-
-#~ msgid "Places (one per line: Name|lat|lon)"
-#~ msgstr "Lokasi (satu per baris: Nama|lat|lon)"
-
-#~ msgid ""
-#~ "Instruments (one per line: type|id|label, types: crypto, gold, stock, "
-#~ "forex)"
-#~ msgstr ""
-#~ "Instrumen (satu per baris: tipe|id|label, tipe: crypto, gold, stock, "
-#~ "forex)"
-
-#~ msgid "Clocks (one per line: Label|Time zone)"
-#~ msgstr "Jam (satu per baris: Label|Zona waktu)"
-
-#~ msgid "Gold futures"
-#~ msgstr "Kontrak berjangka emas"
-
-#~ msgid "Silver futures"
-#~ msgstr "Kontrak berjangka perak"
-
-#~ msgid "Crude oil (WTI)"
-#~ msgstr "Minyak mentah (WTI)"
-
-#~ msgid "Brent crude"
-#~ msgstr "Minyak Brent"
-
-#~ msgid "Add instruments"
-#~ msgstr "Tambah instrumen"
-
-#~ msgid "Custom instrument"
-#~ msgstr "Instrumen kustom"
-
-#~ msgid "Type"
-#~ msgstr "Tipe"
-
-#~ msgid "Symbol or ID"
-#~ msgstr "Simbol atau ID"
-
-#~ msgid "Label"
-#~ msgstr "Label"
-
-#~ msgid "Add"
-#~ msgstr "Tambah"
-
-#~ msgid "Change instrument"
-#~ msgstr "Ganti instrumen"
-
-#~ msgid "Replace instrument"
-#~ msgstr "Ganti instrumen"
-
-#~ msgid "Crypto (CoinGecko ID, e.g. bitcoin)"
-#~ msgstr "Kripto (ID CoinGecko, mis. bitcoin)"
-
-#~ msgid "Gold per gram (CoinGecko ID)"
-#~ msgstr "Emas per gram (ID CoinGecko)"
-
-#~ msgid "Stock, index or commodity (Yahoo symbol, e.g. BBCA.JK)"
-#~ msgstr "Saham, indeks, atau komoditas (simbol Yahoo, mis. BBCA.JK)"
-
-#~ msgid "Currency pair (e.g. USD/IDR)"
-#~ msgstr "Pasangan mata uang (mis. USD/IDR)"
-
-#~ msgid "Add clock"
-#~ msgstr "Tambah jam"
-
-#~ msgid "Add location"
-#~ msgstr "Tambah lokasi"
-
-#~ msgid "No places yet. Search below to add one."
-#~ msgstr "Belum ada lokasi. Cari di bawah untuk menambah."
-
-#~ msgid "Custom time zone (for example Asia/Jakarta)"
-#~ msgstr "Zona waktu kustom (misalnya Asia/Jakarta)"
-
-#, php-format
-#~ msgid "1 of %d"
-#~ msgstr "1 dari %d"
+#~ msgid "Install app"
+#~ msgstr "Pasang aplikasi"
