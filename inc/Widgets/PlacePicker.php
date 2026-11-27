@@ -37,7 +37,7 @@ final class PlacePicker
             data-intro-weather="<?php esc_attr_e('Search for a city, district or village.', 'padangkita'); ?>"
             data-intro-clock="<?php esc_attr_e('Search for a place to show its local time.', 'padangkita'); ?>"
             data-no-results="<?php esc_attr_e('No places found.', 'padangkita'); ?>"
-            data-error-message="<?php esc_attr_e('Something went wrong. Please try again.', 'padangkita'); ?>"
+            data-error-message="<?php esc_attr_e('Request failed. Please try again.', 'padangkita'); ?>"
             data-searching="<?php esc_attr_e('Searching…', 'padangkita'); ?>"
         >
             <button class="search-dialog__backdrop" type="button" data-place-close aria-hidden="true" tabindex="-1"></button>

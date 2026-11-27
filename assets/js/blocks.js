@@ -227,7 +227,7 @@
         return el('li', { key: index },
           el('button', { type: 'button', onClick: function () { add(item.name || '', meta); } },
             el('span', { className: 'weather-dialog__result-name' }, (has(meta) ? '✓ ' : '') + (item.name || '')),
-            el('span', { className: 'weather-dialog__result-meta' }, area + (mode === 'clock' && item.timezone ? ' · ' + item.timezone : ''))));
+            el('span', { className: 'weather-dialog__result-meta' }, area + (mode === 'clock' && item.timezone ? ' - ' + item.timezone : ''))));
       })),
       el('p', { className: 'weather-dialog__status', role: 'status' }, status),
       el('div', { className: 'padangkita-modal__footer' },
@@ -396,12 +396,12 @@
           marketThumb(entry),
           el('span', { className: 'padangkita-items__text' },
             el('strong', null, entry.label),
-            el('small', null, [t.types[entry.type], entry.note].filter(Boolean).join(' · '))),
+            el('small', null, [t.types[entry.type], entry.note].filter(Boolean).join(' - '))),
           el('span', { className: 'padangkita-pick', 'aria-hidden': 'true' }, picked ? '✓' : '+')));
     }
 
     var currencyOptions = (reference.currencies || []).map(function (currency) {
-      return el('option', { key: currency.code, value: currency.code }, currency.code + ' — ' + currency.name);
+      return el('option', { key: currency.code, value: currency.code }, currency.code + ' - ' + currency.name);
     });
 
     return el(C.Modal, {
@@ -420,7 +420,7 @@
       (tab === 'currencies' || tab === 'all') ? el('div', { className: 'padangkita-pair' },
         el('span', null, t.pair),
         el('select', { 'aria-label': t.from, value: pair.from, onChange: function (event) { setPair({ from: event.target.value, to: pair.to }); } }, currencyOptions),
-        el('span', { 'aria-hidden': 'true' }, '→'),
+        el('span', { 'aria-hidden': 'true' }, '->'),
         el('select', { 'aria-label': t.to, value: pair.to, onChange: function (event) { setPair({ from: pair.from, to: event.target.value }); } }, currencyOptions),
         el('button', {
           type: 'button', className: 'weather-dialog__btn',
@@ -477,7 +477,7 @@
                   })));
                 }
               }),
-              el('small', null, [t.types[item.type], item.id].join(' · '))),
+              el('small', null, [t.types[item.type], item.id].join(' - '))),
             el(RemoveButton, {
               label: item.label,
               onClick: function () { props.onChange(writeMarkets(items.filter(function (_, position) { return position !== index; }))); }

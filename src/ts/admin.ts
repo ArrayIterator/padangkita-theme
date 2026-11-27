@@ -712,7 +712,7 @@ function itemRow(
   onRemove: () => void,
   onRename?: (value: string) => void,
 ): HTMLLIElement {
-  const remove = h('button', { type: 'button', class: 'padangkita-remove button-link-delete', title: removeLabel, 'aria-label': `${removeLabel}: ${title}` }, '×');
+  const remove = h('button', { type: 'button', class: 'padangkita-remove button-link-delete', title: removeLabel, 'aria-label': `${removeLabel}: ${title}` }, 'x');
   remove.addEventListener('click', onRemove);
   let name: HTMLElement = h('strong', {}, title);
   if (onRename) {
@@ -732,7 +732,7 @@ function itemRow(
 // A modal popup that looks like the front-end place dialog.
 function openPickerDialog(icon: string, title: string, intro: string, body: HTMLElement[], close: string): HTMLDialogElement {
   const dialog = h('dialog', { class: 'padangkita-dialog', 'aria-label': title });
-  const closeButton = h('button', { type: 'button', class: 'padangkita-dialog__close', 'aria-label': close }, '×');
+  const closeButton = h('button', { type: 'button', class: 'padangkita-dialog__close', 'aria-label': close }, 'x');
   closeButton.addEventListener('click', () => dialog.close());
   const head = h(
     'header',
@@ -853,7 +853,7 @@ function placeDialog(mode: 'weather' | 'clock', getPlaces: () => PickerPlace[], 
               'button',
               { type: 'button' },
               name,
-              h('span', { class: 'weather-dialog__result-meta' }, area + (mode === 'clock' && item.timezone ? ` · ${item.timezone}` : '')),
+              h('span', { class: 'weather-dialog__result-meta' }, area + (mode === 'clock' && item.timezone ? ` - ${item.timezone}` : '')),
             );
             button.addEventListener('click', () => {
               if (has(meta)) {
@@ -995,14 +995,14 @@ function marketsDialog(
   const footer = h('div', { class: 'padangkita-modal__footer' });
 
   const currencyOptions = (marketsReference().currencies ?? []).map((entry) =>
-    h('option', { value: entry.code }, `${entry.code} — ${entry.name}`),
+    h('option', { value: entry.code }, `${entry.code} - ${entry.name}`),
   );
   const from = h('select', { 'aria-label': text.from }, ...currencyOptions.map((option) => option.cloneNode(true)));
   const to = h('select', { 'aria-label': text.to }, ...currencyOptions.map((option) => option.cloneNode(true)));
   from.value = 'USD';
   to.value = 'IDR';
   const addPair = h('button', { type: 'button', class: 'weather-dialog__btn' }, text.addPair);
-  const pair = h('div', { class: 'padangkita-pair' }, h('span', {}, text.pair), from, h('span', { 'aria-hidden': 'true' }, '→'), to, addPair);
+  const pair = h('div', { class: 'padangkita-pair' }, h('span', {}, text.pair), from, h('span', { 'aria-hidden': 'true' }, '->'), to, addPair);
 
   if (currency) {
     const mirror = h('select', {}, ...(text.currencies ?? []).map((code) => h('option', { value: code }, code.toUpperCase())));
@@ -1042,7 +1042,7 @@ function marketsDialog(
         'span',
         { class: 'padangkita-items__text' },
         h('strong', {}, entry.label),
-        h('small', {}, [text.types[entry.type], entry.note].filter(Boolean).join(' · ')),
+        h('small', {}, [text.types[entry.type], entry.note].filter(Boolean).join(' - ')),
       ),
       h('span', { class: 'padangkita-pick', 'aria-hidden': 'true' }, picked ? '✓' : '+'),
     );
@@ -1082,7 +1082,7 @@ function marketsDialog(
             title.addEventListener('change', () => {
               setItems(getItems().map((entry, position) => (position === index ? { ...entry, label: cleanLabel(title.value) || entry.id } : entry)));
             });
-            const remove = h('button', { type: 'button', class: 'padangkita-remove button-link-delete', title: text.remove, 'aria-label': `${text.remove}: ${item.label}` }, '×');
+            const remove = h('button', { type: 'button', class: 'padangkita-remove button-link-delete', title: text.remove, 'aria-label': `${text.remove}: ${item.label}` }, 'x');
             remove.addEventListener('click', () => {
               setItems(getItems().filter((_, position) => position !== index));
               draw();
@@ -1176,7 +1176,7 @@ function initializeMarketsPickers(root: ParentNode): void {
       }
       list.replaceChildren(
         ...items.map((item, index) =>
-          itemRow(marketThumb(item), item.label, [text.types[item.type], item.id].join(' · '), text.remove, () => {
+          itemRow(marketThumb(item), item.label, [text.types[item.type], item.id].join(' - '), text.remove, () => {
             setItems(items.filter((_, position) => position !== index));
           }, (label) => {
             value.value = items
@@ -1210,7 +1210,7 @@ function openCustomizerLocationDialog(
     searchLabel: container.dataset.searchLabel || 'Search',
     noResults: container.dataset.noResults || 'No places found.',
     searching: container.dataset.searching || 'Searching…',
-    error: container.dataset.error || 'Something went wrong. Please try again.',
+    error: container.dataset.error || 'Request failed. Please try again.',
     orCoords: container.dataset.orCoords || 'or use coordinates',
     latitudeLabel: container.dataset.latitudeLabel || 'Latitude',
     longitudeLabel: container.dataset.longitudeLabel || 'Longitude',
@@ -1332,7 +1332,7 @@ function openCustomizerLocationDialog(
               .filter((part, position, all) => part && part !== item.name && all.indexOf(part) === position)
               .join(', ');
             const nameSpan = h('span', { class: 'weather-dialog__result-name' }, item.name ?? '');
-            const metaSpan = h('span', { class: 'weather-dialog__result-meta' }, `${area ? area + ' · ' : ''}${latStr}, ${lonStr}`);
+            const metaSpan = h('span', { class: 'weather-dialog__result-meta' }, `${area ? area + ' - ' : ''}${latStr}, ${lonStr}`);
             const button = h('button', { type: 'button' }, nameSpan, metaSpan);
             button.addEventListener('click', () => {
               const label = cleanLabel(item.name ?? '');

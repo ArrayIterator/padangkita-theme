@@ -1235,7 +1235,7 @@ if (weatherBox) {
     if (showCondition && conditionLabels[condition.key]) {
       parts.push(conditionLabels[condition.key]);
     }
-    text.textContent = parts.filter(Boolean).join(' · ');
+    text.textContent = parts.filter(Boolean).join(' - ');
     box.title = text.textContent;
     text.title = text.textContent;
     if (iconUse) {
@@ -1586,7 +1586,7 @@ function initWeatherWidgets(context: Document | HTMLElement = document): void {
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.className = 'weather-widget__remove';
-      remove.textContent = '×';
+      remove.textContent = 'x';
       remove.setAttribute('aria-label', `${strings.remove}: ${place.name}`);
       remove.addEventListener('click', () => {
         customPlaces = customPlaces.filter((entry) => entry.lat !== place.lat || entry.lon !== place.lon);
@@ -1612,7 +1612,7 @@ function initWeatherWidgets(context: Document | HTMLElement = document): void {
       conditionText.textContent = showCondition ? (labels[condition.key] ?? '') : '';
     }
     const placeName = item.querySelector<HTMLElement>('.weather-widget__place')?.textContent ?? '';
-    item.title = [placeName, temperature?.textContent, labels[condition.key]].filter(Boolean).join(' · ');
+    item.title = [placeName, temperature?.textContent, labels[condition.key]].filter(Boolean).join(' - ');
     if (use) {
       setWeatherIcon(use, condition);
     }
@@ -1974,7 +1974,7 @@ function initWorldClocks(context: Document | HTMLElement = document): void {
         const remove = document.createElement('button');
         remove.type = 'button';
         remove.className = 'world-clock__remove';
-        remove.textContent = '×';
+        remove.textContent = 'x';
         remove.setAttribute('aria-label', `${removeLabel}: ${entry.label}`);
         remove.addEventListener('click', () => {
           custom = custom.filter((other) => other.zone !== entry.zone);
@@ -2718,7 +2718,7 @@ document.querySelectorAll<HTMLElement>('[data-markets-widget]').forEach((root) =
     if (price) {
       price.textContent = formatted;
     }
-    row.title = `${item.label} · ${formatted}`;
+    row.title = `${item.label} - ${formatted}`;
     row.classList.add(up ? 'is-up' : 'is-down');
     if (change !== null && badge) {
       const percent = new Intl.NumberFormat(locale, { maximumFractionDigits: 2, signDisplay: 'exceptZero' }).format(change);

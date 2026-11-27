@@ -42,7 +42,7 @@ final class WeatherLocationPickerControl extends \WP_Customize_Control
              data-search-label="<?php esc_attr_e('Search', 'padangkita'); ?>"
              data-no-results="<?php esc_attr_e('No places found.', 'padangkita'); ?>"
              data-searching="<?php esc_attr_e('Searching…', 'padangkita'); ?>"
-             data-error="<?php esc_attr_e('Something went wrong. Please try again.', 'padangkita'); ?>"
+             data-error="<?php esc_attr_e('Request failed. Please try again.', 'padangkita'); ?>"
              data-or-coords="<?php esc_attr_e('or use coordinates', 'padangkita'); ?>"
              data-latitude-label="<?php esc_attr_e('Latitude', 'padangkita'); ?>"
              data-longitude-label="<?php esc_attr_e('Longitude', 'padangkita'); ?>"

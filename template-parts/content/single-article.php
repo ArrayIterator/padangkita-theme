@@ -94,7 +94,7 @@ $featuredImageLink = in_array($featuredImageLink, ['post', 'image', 'none'], tru
     <div class="article-reading-tools" data-reading-tools data-default-size="<?php echo esc_attr((string) $defaultFontSize); ?>" data-font-size="<?php echo esc_attr((string) $fontSize); ?>">
         <span><?php esc_html_e('Text size', 'padangkita'); ?></span>
         <button type="button" data-font-size-decrease aria-label="<?php esc_attr_e('Decrease text size', 'padangkita'); ?>">
-            A−
+            A-
         </button>
         <output data-font-size-label aria-live="polite"><?php echo esc_html((string) $fontSize); ?>px</output>
         <button type="button" data-font-size-increase aria-label="<?php esc_attr_e('Increase text size', 'padangkita'); ?>">

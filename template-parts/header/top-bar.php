@@ -136,7 +136,7 @@ $conditions = [
     <dialog class="search-dialog weather-dialog" aria-label="<?php esc_attr_e('Weather location', 'padangkita'); ?>" data-weather-dialog
         data-no-results="<?php esc_attr_e('No places found.', 'padangkita'); ?>"
         data-searching="<?php esc_attr_e('Searching…', 'padangkita'); ?>"
-        data-error-message="<?php esc_attr_e('Something went wrong. Please try again.', 'padangkita'); ?>"
+        data-error-message="<?php esc_attr_e('Request failed. Please try again.', 'padangkita'); ?>"
     >
         <button class="search-dialog__backdrop" type="button" data-weather-close aria-hidden="true" tabindex="-1"></button>
         <div class="search-dialog__content weather-dialog__content">

@@ -3,7 +3,7 @@
  * Template Name: Full Width
  * Template Post Type: page
  *
- * A page template without a sidebar – the content spans the entire width.
+ * A page template without a sidebar - the content spans the entire width.
  */
 declare(strict_types=1);
 

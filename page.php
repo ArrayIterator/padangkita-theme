@@ -1,6 +1,6 @@
 <?php
 /**
- * Static page template – with sidebar.
+ * Static page template - with sidebar.
  */
 declare(strict_types=1);
 

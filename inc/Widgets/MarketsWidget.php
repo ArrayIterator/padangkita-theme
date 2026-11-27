@@ -66,7 +66,7 @@ final class MarketsWidget extends \WP_Widget
         if ($item['type'] === 'crypto') {
             foreach (self::reference()['crypto'] ?? [] as $coin) {
                 if (is_array($coin) && ($coin['id'] ?? '') === $item['id']) {
-                    $sub .= ' · ' . esc_html((string) $coin['symbol']);
+                    $sub .= ' - ' . esc_html((string) $coin['symbol']);
                     $thumb = '<img class="markets-widget__thumb" src="' . esc_url((string) $coin['image'])
                         . '" alt="" width="32" height="32" loading="lazy" decoding="async">';
                     break;
@@ -82,7 +82,7 @@ final class MarketsWidget extends \WP_Widget
         } elseif ($item['type'] === 'gold') {
             $thumb = '<span class="markets-widget__thumb is-gold" aria-hidden="true">Au</span>';
         } else {
-            $sub .= ' · ' . $item['id'];
+            $sub .= ' - ' . $item['id'];
         }
 
         return ['thumb' => $thumb, 'sub' => $sub];
@@ -159,7 +159,7 @@ final class MarketsWidget extends \WP_Widget
             $kinds[$item['type']] = self::present($item)['sub'];
         }
         foreach ($kinds as $kind => $sub) {
-            $kinds[$kind] = trim(explode(' · ', $sub)[0]);
+            $kinds[$kind] = trim(explode(' - ', $sub)[0]);
         }
         $types = count($kinds);
         $note = trim((string) ($instance['note'] ?? ''));

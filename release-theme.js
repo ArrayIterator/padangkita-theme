@@ -3,7 +3,7 @@
  * release-theme.js
  *
  * Build & package the theme into a production-ready zip.
- * No external dependencies — uses the system `zip` command.
+ * No external dependencies - uses the system `zip` command.
  *
  * Usage:
  *   node release-theme.js
@@ -15,18 +15,14 @@ import { execSync } from 'node:child_process';
 import { readFileSync, mkdirSync, existsSync, rmSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-// ---------------------------------------------------------------------------
 // Config
-// ---------------------------------------------------------------------------
 
 const THEME_DIR  = resolve(import.meta.dirname);
 const THEME_SLUG = 'padangkita';
 
-/** Read version from package.json */
 const pkg     = JSON.parse(readFileSync(resolve(THEME_DIR, 'package.json'), 'utf8'));
 const VERSION = pkg.version;
 
-/** Where the zip ends up */
 const RELEASES_DIR = resolve(THEME_DIR, 'releases');
 const ZIP_NAME     = `${THEME_SLUG}-${VERSION}.zip`;
 const ZIP_PATH     = resolve(RELEASES_DIR, ZIP_NAME);
@@ -92,15 +88,13 @@ const EXCLUDE = [
   '*.log',
 ];
 
-// ---------------------------------------------------------------------------
 // Helpers
-// ---------------------------------------------------------------------------
 
 function run(cmd, label) {
-  console.log(`\n⏳ ${label}…`);
+  console.log(`\n${label}...`);
   console.log(`   $ ${cmd}`);
   execSync(cmd, { cwd: THEME_DIR, stdio: 'inherit' });
-  console.log(`   ✅ ${label} done.`);
+  console.log(`   ${label} done.`);
 }
 
 function formatSize(bytes) {
@@ -110,39 +104,33 @@ function formatSize(bytes) {
   return `${(kb / 1024).toFixed(2)} MB`;
 }
 
-// ---------------------------------------------------------------------------
 // Steps
-// ---------------------------------------------------------------------------
 
 console.log('');
-console.log('══════════════════════════════════════════');
-console.log(`  📦  Releasing ${THEME_SLUG} v${VERSION}`);
-console.log('══════════════════════════════════════════');
+console.log('==========================================');
+console.log(`  Releasing ${THEME_SLUG} v${VERSION}`);
+console.log('==========================================');
 
-// 1. Install npm deps (needed for the build: icons, vite, etc.)
+// Needed for the build: icons, vite, etc.
 run('npm ci', 'Install npm dependencies');
 
-// 2. Production build (prebuild triggers icons:generate, then vite build + copy-select2)
+// Prebuild triggers icons:generate, then vite build + copy-select2
 run('npm run build', 'Build production assets');
 
-// 3. Composer install (production only — no dev deps)
 run(
   'composer install --prefer-dist --no-progress --no-interaction --no-dev --optimize-autoloader',
   'Install Composer dependencies (production)',
 );
 
-// 4. Create releases/ dir
 mkdirSync(RELEASES_DIR, { recursive: true });
 
-// Remove old zip with same name if it exists
 if (existsSync(ZIP_PATH)) {
   rmSync(ZIP_PATH);
-  console.log(`\n🗑️  Removed existing ${ZIP_NAME}`);
+  console.log(`\nRemoved existing ${ZIP_NAME}`);
 }
 
-// 5. Create the zip
 //    We cd into the parent of the theme dir so the zip root is `padangkita/`.
-console.log(`\n⏳ Creating ${ZIP_NAME}…`);
+console.log(`\nCreating ${ZIP_NAME}...`);
 
 const parentDir = resolve(THEME_DIR, '..');
 const excludeFlags = EXCLUDE.map((p) => `"${THEME_SLUG}/${p}"`).join(' ');
@@ -155,10 +143,10 @@ execSync(
 const zipSize = formatSize(statSync(ZIP_PATH).size);
 
 console.log('');
-console.log(`   ✅ Created ${ZIP_NAME} (${zipSize})`);
-console.log(`   📂 ${ZIP_PATH}`);
+console.log(`   Created ${ZIP_NAME} (${zipSize})`);
+console.log(`   ${ZIP_PATH}`);
 console.log('');
-console.log('══════════════════════════════════════════');
-console.log('  🎉  Release complete!');
-console.log('══════════════════════════════════════════');
+console.log('==========================================');
+console.log('  Release complete!');
+console.log('==========================================');
 console.log('');

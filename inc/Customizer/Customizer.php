@@ -453,9 +453,7 @@ final class Customizer
             [],
             'postMessage'
         );
-        /* -------------------------------------------------------------------------
-         * Section: Homepage Settings (Reorganized logically)
-         * ------------------------------------------------------------------------- */
+        /* Section: Homepage Settings */
 
         // 1. Featured News Area (Top stories, Slider & Grid)
         $this->addSetting(

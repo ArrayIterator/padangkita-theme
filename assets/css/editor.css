@@ -463,9 +463,7 @@ img.padangkita-thumb {
   border-color: var(--pk-accent);
 }
 
-/* ==========================================================================
-   Padangkita Frontend Widget Styles for Block Editor & Widgets Screen
-   ========================================================================== */
+/* Padangkita Frontend Widget Styles for Block Editor & Widgets Screen */
 
 :root,
 .editor-styles-wrapper,

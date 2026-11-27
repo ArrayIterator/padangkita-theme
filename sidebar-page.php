@@ -1,6 +1,6 @@
 <?php
 /**
- * Page sidebar – shown on static pages that use the default (with sidebar) template.
+ * Page sidebar - shown on static pages that use the default (with sidebar) template.
  */
 declare(strict_types=1);
 
