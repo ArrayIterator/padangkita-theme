@@ -2155,13 +2155,36 @@ section.category-block {
 
 .article-content h2,
 .article-content h3,
-.article-content h4 {
+.article-content h4,
+.article-content h5,
+.article-content h6 {
   color: var(--palette-primary-color);
   font-family: var(--theme-font-family, system-ui, sans-serif);
   font-weight: 850;
   letter-spacing: -0.035em;
   line-height: 1.2;
-  margin-top: 2em;
+  margin-bottom: 0.6em;
+  margin-top: 1.18em;
+}
+
+.article-content h2 {
+  font-size: 1.5em;
+}
+
+.article-content h3 {
+  font-size: 1.3em;
+}
+
+.article-content h4 {
+  font-size: 1.15em;
+}
+
+.article-content h5 {
+  font-size: 1.05em;
+}
+
+.article-content h6 {
+  font-size: 0.95em;
 }
 
 .article-content blockquote {
@@ -2434,6 +2457,14 @@ section.category-block {
 
 .footer-menu {
   flex-wrap: wrap;
+}
+
+.site-footer__nav--center .footer-menu {
+  justify-content: center;
+}
+
+.site-footer__nav--right .footer-menu {
+  justify-content: flex-end;
 }
 
 .footer-menu a {

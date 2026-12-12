@@ -1303,7 +1303,7 @@ final class Customizer
         $this->addSetting(
             $customize,
             'padangkita_footer_alignment',
-            __('Copyright alignment', 'padangkita'),
+            __('Footer alignment', 'padangkita'),
             'select',
             'left',
             'padangkita_footer',

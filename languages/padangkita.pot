@@ -1093,7 +1093,7 @@ msgid "Tokens: {year}, {month}, {month_number}, {day}, {date}, {site_name}, {sit
 msgstr ""
 
 #: inc/Customizer/Customizer.php:1308
-msgid "Copyright alignment"
+msgid "Footer alignment"
 msgstr ""
 
 #: inc/Customizer/Customizer.php:1315

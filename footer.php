@@ -14,8 +14,14 @@ declare(strict_types=1);
         <?php if (is_active_sidebar('footer-two')) : ?>
             <div class="site-footer__widgets"><?php dynamic_sidebar('footer-two'); ?></div>
         <?php endif; ?>
+        <?php
+        $footerAlignment = get_theme_mod('padangkita_footer_alignment', 'left');
+        $footerAlignment = in_array($footerAlignment, ['left', 'center', 'right'], true)
+            ? $footerAlignment
+            : 'left';
+        ?>
         <?php if (has_nav_menu('footer') || has_nav_menu('footer-secondary')) : ?>
-            <nav aria-label="<?php esc_attr_e('Footer navigation', 'padangkita'); ?>">
+            <nav class="site-footer__nav site-footer__nav--<?php echo esc_attr($footerAlignment); ?>" aria-label="<?php esc_attr_e('Footer navigation', 'padangkita'); ?>">
                 <?php
                 wp_nav_menu(
                     [
@@ -60,10 +66,6 @@ declare(strict_types=1);
             $footerReplacements['{' . $placeholder . '}'] = (string) $value;
         }
         $displayFooterText = strtr($displayFooterText, $footerReplacements);
-        $footerAlignment = get_theme_mod('padangkita_footer_alignment', 'left');
-        $footerAlignment = in_array($footerAlignment, ['left', 'center', 'right'], true)
-            ? $footerAlignment
-            : 'left';
         $socialLinks = [
             'facebook' => [
                 'url' => get_theme_mod('padangkita_footer_social_facebook', ''),

@@ -128,6 +128,15 @@ if (customize) {
         copyright.classList.add(`site-footer__copyright--${value}`);
         copyright.dataset.footerAlignment = value;
       }
+      const footerNav = document.querySelector<HTMLElement>('.site-footer__nav');
+      if (footerNav) {
+        footerNav.classList.remove(
+          'site-footer__nav--left',
+          'site-footer__nav--center',
+          'site-footer__nav--right',
+        );
+        footerNav.classList.add(`site-footer__nav--${value}`);
+      }
     });
 
     customize('padangkita_font_family')?.bind((value) => {
