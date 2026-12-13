@@ -48,7 +48,7 @@ if ($heroPosts === []) {
                     get_template_part(
                         'template-parts/content/card-news',
                         null,
-                        ['post_id' => $heroPost->ID, 'variant' => 'lead']
+                        ['post_id' => $heroPost->ID, 'variant' => 'lead', 'priority' => $position === 0]
                     );
                     ?>
                 </div>
@@ -80,6 +80,7 @@ if ($heroPosts === []) {
                     [
                         'post_id' => $heroPost->ID,
                         'variant' => $position === 0 ? 'lead' : 'supporting',
+                        'priority' => $position === 0,
                     ]
                 );
                 ?>

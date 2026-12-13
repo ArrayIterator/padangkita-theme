@@ -26,6 +26,20 @@ final class FeaturedImage
         add_filter('wp_get_attachment_image_src', [self::class, 'rewriteImageSource']);
         add_filter('wp_calculate_image_srcset', [self::class, 'rewriteSrcset']);
         add_filter('the_content', [self::class, 'rewriteContent'], 20);
+        add_filter('wp_kses_allowed_html', [self::class, 'allowFetchPriority'], 10, 2);
+    }
+
+    /**
+     * @param array<string, array<string, bool>> $tags
+     * @return array<string, array<string, bool>>
+     */
+    public static function allowFetchPriority(array $tags, string $context): array
+    {
+        if ($context === 'post' && isset($tags['img'])) {
+            $tags['img']['fetchpriority'] = true;
+        }
+
+        return $tags;
     }
 
     /**
