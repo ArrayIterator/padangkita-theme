@@ -4,42 +4,47 @@
  */
 declare(strict_types=1);
 
-$colorScheme = get_theme_mod('padangkita_color_scheme', 'system');
-$colorScheme = in_array($colorScheme, ['system', 'light', 'dark'], true) ? $colorScheme : 'system';
+$darkModeToggleEnabled = (bool) get_theme_mod('padangkita_dark_mode_toggle_enabled', true);
+$colorSchemeSetting = get_theme_mod('padangkita_color_scheme', 'system');
+$colorSchemeSetting = in_array($colorSchemeSetting, ['system', 'light', 'dark'], true) ? $colorSchemeSetting : 'system';
+$colorScheme = $colorSchemeSetting;
 $cookieColorScheme = isset($_COOKIE['padangkita_color_scheme']) && is_string($_COOKIE['padangkita_color_scheme'])
     ? sanitize_key(wp_unslash($_COOKIE['padangkita_color_scheme']))
     : '';
-if (in_array($cookieColorScheme, ['light', 'dark'], true)) {
+$useStoredScheme = $darkModeToggleEnabled && $colorSchemeSetting === 'system';
+if ($useStoredScheme && in_array($cookieColorScheme, ['light', 'dark'], true)) {
     $colorScheme = $cookieColorScheme;
 }
 ?><!doctype html>
 <html <?php language_attributes(); ?> data-color-scheme="<?php echo esc_attr($colorScheme); ?>">
 <head>
     <meta charset="<?php bloginfo('charset'); ?>">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <?php if ($useStoredScheme) : ?>
     <script>
         (() => {
             const root = document.documentElement;
-            if (root.dataset.colorScheme !== 'system') {
-                return;
-            }
-
             try {
+                const cookie = document.cookie.match(/(?:^|; )padangkita_color_scheme=(light|dark)(?:;|$)/);
                 const legacyScheme = window.localStorage.getItem('padangkita:color-scheme');
-                if (legacyScheme === 'light' || legacyScheme === 'dark') {
-                    root.dataset.colorScheme = legacyScheme;
-                    const secure = window.location.protocol === 'https:' ? '; Secure' : '';
-                    document.cookie = `padangkita_color_scheme=${legacyScheme}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+                const scheme = cookie ? cookie[1] : legacyScheme;
+                if (scheme === 'light' || scheme === 'dark') {
+                    root.dataset.colorScheme = scheme;
+                    if (!cookie) {
+                        const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+                        document.cookie = `padangkita_color_scheme=${scheme}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+                    }
                 }
             } catch (error) {
                 if (error instanceof DOMException && error.name === 'SecurityError') {
-                    console.warn('Padangkita could not migrate the saved color preference.', error);
+                    console.warn('Padangkita could not read the saved color preference.', error);
                     return;
                 }
                 throw error;
             }
         })();
     </script>
+    <?php endif; ?>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
@@ -127,7 +132,7 @@ if (in_array($cookieColorScheme, ['light', 'dark'], true)) {
             <button type="button" data-search-open aria-label="<?php esc_attr_e('Open search', 'padangkita'); ?>">
                 <?php echo \PadangKita\Icons\Icon::render('search'); ?>
             </button>
-            <?php if (get_theme_mod('padangkita_dark_mode_toggle_enabled', true)) : ?>
+            <?php if ($darkModeToggleEnabled) : ?>
                 <?php
                 $isDarkInit = $colorScheme === 'dark';
                 $toggleLabel = $isDarkInit ? __('Switch to light theme', 'padangkita') : __('Switch to dark theme', 'padangkita');
