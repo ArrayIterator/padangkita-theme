@@ -15,6 +15,7 @@ use PadangKita\SEO\Seo;
 use PadangKita\Setup\MenuItemOptions;
 use PadangKita\Setup\Menus;
 use PadangKita\Setup\Widgets;
+use PadangKita\Updater\Updater;
 use PadangKita\Widgets\Blocks;
 use TrayDigita\WP\Stack\Source\Stack;
 
@@ -40,6 +41,7 @@ final class Theme
         (new PWA())->register();
         (new Seo())->register();
         (new Performance())->register();
+        (new Updater())->register();
     }
 
     public static function boot(): self

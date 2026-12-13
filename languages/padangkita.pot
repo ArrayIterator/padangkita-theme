@@ -2507,3 +2507,21 @@ msgstr ""
 #: inc/Customizer/Customizer.php:478
 msgid "Keeps homepage sections from repeating the featured lead and latest-news stories."
 msgstr ""
+
+#: inc/Updater/Updater.php
+msgid "See the GitHub release notes."
+msgstr ""
+
+#. translators: %s: installed theme version.
+#, php-format
+#: inc/Updater/Updater.php
+msgid "Padangkita theme %s checks GitHub releases for updates."
+msgstr ""
+
+#: inc/Updater/Updater.php
+msgid "Check for updates now"
+msgstr ""
+
+#: inc/Updater/Updater.php
+msgid "You are not allowed to update themes."
+msgstr ""

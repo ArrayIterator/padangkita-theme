@@ -179,11 +179,11 @@ final class WeatherWidget extends \WP_Widget
                         <span class="weather-widget__info"<?php echo $isEditor ? ' style="display: flex !important; flex-direction: column !important; gap: 0.2rem !important; flex: 1 1 auto !important; min-width: 0 !important; text-align: start !important;"' : ''; ?>>
                             <span class="weather-widget__place"<?php echo $isEditor ? ' style="color: #ffffff !important; font-size: 1rem !important; font-weight: 750 !important; line-height: 1.25 !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"' : ''; ?>><?php echo esc_html($location['name']); ?></span>
                             <span class="weather-widget__condition"<?php echo $isEditor ? ' style="color: rgba(255, 255, 255, 0.85) !important; font-size: 0.8rem !important; line-height: 1.2 !important;"' : ''; ?>><?php
-                                if ($isEditor) {
-                                    echo esc_html__('Gerimis', 'padangkita');
-                                } elseif (!empty($instance['show_condition'])) {
-                                    echo esc_html__('Weather', 'padangkita');
-                                }
+                            if ($isEditor) {
+                                echo esc_html__('Gerimis', 'padangkita');
+                            } elseif (!empty($instance['show_condition'])) {
+                                echo esc_html__('Weather', 'padangkita');
+                            }
                             ?></span>
                         </span>
                         <span class="weather-widget__temp"<?php echo $isEditor ? ' style="color: #ffffff !important; font-size: 1.6rem !important; font-weight: 800 !important; line-height: 1 !important; margin-left: auto !important; flex-shrink: 0 !important;"' : ''; ?>><?php echo $isEditor ? '26°' : '--°'; ?></span>

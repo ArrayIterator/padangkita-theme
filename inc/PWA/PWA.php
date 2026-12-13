@@ -36,7 +36,7 @@ final class PWA
                 'padangkita-manifest.webmanifest',
                 'padangkita-sw.js'
             ];
-            if (isset($_SERVER['REQUEST_URI']) && in_array(ltrim($_SERVER['REQUEST_URI'], '/', ), $allowed)) {
+            if (isset($_SERVER['REQUEST_URI']) && in_array(ltrim($_SERVER['REQUEST_URI'], '/',), $allowed)) {
                 return false;
             }
             return $redirect_url;

@@ -2479,3 +2479,21 @@ msgstr "Hilangkan duplikat Berita Terbaru di beranda"
 #: inc/Customizer/Customizer.php
 msgid "Keeps homepage sections from repeating the featured lead and latest-news stories."
 msgstr "Mencegah bagian beranda mengulang berita utama dan berita terbaru."
+
+#: inc/Updater/Updater.php
+msgid "See the GitHub release notes."
+msgstr "Lihat catatan rilis GitHub."
+
+#. translators: %s: installed theme version.
+#, php-format
+#: inc/Updater/Updater.php
+msgid "Padangkita theme %s checks GitHub releases for updates."
+msgstr "Tema Padangkita %s memeriksa pembaruan dari rilis GitHub."
+
+#: inc/Updater/Updater.php
+msgid "Check for updates now"
+msgstr "Periksa pembaruan sekarang"
+
+#: inc/Updater/Updater.php
+msgid "You are not allowed to update themes."
+msgstr "Anda tidak diizinkan memperbarui tema."

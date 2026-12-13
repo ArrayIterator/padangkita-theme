@@ -12,7 +12,9 @@
  *   releases/padangkita-{version}.zip
  */
 import { execSync } from 'node:child_process';
-import { readFileSync, mkdirSync, existsSync, rmSync, statSync } from 'node:fs';
+import { readFileSync, mkdirSync, existsSync, rmSync, statSync, cpSync } from 'node:fs';
+import { relative, sep, join } from 'node:path';
+import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 
 // Config
@@ -79,6 +81,7 @@ const EXCLUDE = [
 
   // Release output
   'releases/*',
+  'tests/*',
   'release-theme.js',
 
   // Misc
@@ -129,16 +132,36 @@ if (existsSync(ZIP_PATH)) {
   console.log(`\nRemoved existing ${ZIP_NAME}`);
 }
 
-//    We cd into the parent of the theme dir so the zip root is `padangkita/`.
+// Stage under the theme slug so the zip root is `padangkita/` whatever
+// the checkout directory is called.
 console.log(`\nCreating ${ZIP_NAME}...`);
 
-const parentDir = resolve(THEME_DIR, '..');
-const excludeFlags = EXCLUDE.map((p) => `"${THEME_SLUG}/${p}"`).join(' ');
+const stageDir = join(tmpdir(), 'padangkita-release-stage');
+const stagedTheme = resolve(stageDir, THEME_SLUG);
+rmSync(stageDir, { recursive: true, force: true });
+mkdirSync(stagedTheme, { recursive: true });
 
-execSync(
-  `zip -r "${ZIP_PATH}" "${THEME_SLUG}/" -x ${excludeFlags}`,
-  { cwd: parentDir, stdio: 'inherit' },
-);
+const excluded = (rel) => EXCLUDE.some((pattern) => {
+  if (pattern.endsWith('/*')) {
+    const dir = pattern.slice(0, -2);
+    return rel === dir || rel.startsWith(dir + '/');
+  }
+  if (pattern.startsWith('*.')) {
+    return rel.endsWith(pattern.slice(1));
+  }
+  return rel === pattern;
+});
+
+cpSync(THEME_DIR, stagedTheme, {
+  recursive: true,
+  filter: (src) => {
+    const rel = relative(THEME_DIR, src).split(sep).join('/');
+    return rel === '' || !excluded(rel);
+  },
+});
+
+execSync(`zip -r "${ZIP_PATH}" "${THEME_SLUG}/"`, { cwd: stageDir, stdio: 'inherit' });
+rmSync(stageDir, { recursive: true, force: true });
 
 const zipSize = formatSize(statSync(ZIP_PATH).size);
 

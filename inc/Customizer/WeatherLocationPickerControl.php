@@ -12,7 +12,9 @@ namespace PadangKita\Customizer;
 final class WeatherLocationPickerControl extends \WP_Customize_Control
 {
     public string $lat_setting = 'padangkita_weather_lat';
+
     public string $lon_setting = 'padangkita_weather_lon';
+
     public string $label_setting = 'padangkita_weather_label';
 
     public function __construct($manager, $id, array $args = [])
@@ -30,6 +32,7 @@ final class WeatherLocationPickerControl extends \WP_Customize_Control
         }
     }
  
+    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- WordPress core method name.
     protected function render_content(): void
     {
         ?>
