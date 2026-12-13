@@ -20,7 +20,7 @@ if ($useStoredScheme && in_array($cookieColorScheme, ['light', 'dark'], true)) {
 <head>
     <meta charset="<?php bloginfo('charset'); ?>">
     <?php if ($useStoredScheme) : ?>
-    <script>
+    <script data-no-optimize="1" data-no-defer="1" data-cfasync="false">
         (() => {
             const root = document.documentElement;
             try {
