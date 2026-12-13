@@ -67,15 +67,17 @@ $latestPosts = $latestQuery->posts;
                     <?php echo esc_html(sanitize_text_field((string) get_theme_mod('padangkita_homepage_feature_sidebar_title', __('More to read', 'padangkita')))); ?>
                 </h2>
                 <?php
+                $excludeIds = \PadangKita\Homepage\Dedupe::excludeIds();
                 $moreQuery = [
                     'post_type' => 'post',
                     'post_status' => 'publish',
                     'numberposts' => 4,
-                    'offset' => 10,
+                    'offset' => $excludeIds !== [] ? 0 : 10,
                     'ignore_sticky_posts' => true,
+                    'post__not_in' => $excludeIds,
                 ];
                 $morePosts = get_posts($moreQuery);
-                if ($morePosts === []) {
+                if ($morePosts === [] && $excludeIds === []) {
                     $moreQuery['offset'] = 0;
                     $morePosts = get_posts($moreQuery);
                 }

@@ -467,6 +467,21 @@ final class Customizer
         );
         $this->addSetting(
             $customize,
+            'padangkita_homepage_dedupe_latest',
+            __('Dedupe Latest News on the homepage', 'padangkita'),
+            'checkbox',
+            true,
+            'padangkita_homepage',
+            'wp_validate_boolean',
+            [
+                'description' => __(
+                    'Keeps homepage sections from repeating the featured lead and latest-news stories.',
+                    'padangkita'
+                ),
+            ]
+        );
+        $this->addSetting(
+            $customize,
             'padangkita_homepage_feature_title',
             __('Featured area title', 'padangkita'),
             'text',
@@ -707,6 +722,15 @@ final class Customizer
             $customize,
             'padangkita_single_show_author',
             __('Show author on articles', 'padangkita'),
+            'checkbox',
+            true,
+            'padangkita_single',
+            'wp_validate_boolean'
+        );
+        $this->addSetting(
+            $customize,
+            'padangkita_single_show_author_bio',
+            __('Show author bio box on articles', 'padangkita'),
             'checkbox',
             true,
             'padangkita_single',
@@ -1412,7 +1436,12 @@ final class Customizer
             ],
             'article' => [
                 '.single-article',
-                ['padangkita_single_show_author', 'padangkita_single_show_share', 'padangkita_single_font_size'],
+                [
+                    'padangkita_single_show_author',
+                    'padangkita_single_show_author_bio',
+                    'padangkita_single_show_share',
+                    'padangkita_single_font_size',
+                ],
             ],
             'related' => ['.article-related', ['padangkita_single_show_related', 'padangkita_single_related_count']],
             'comments' => [

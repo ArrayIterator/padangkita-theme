@@ -171,6 +171,9 @@ $featuredImageLink = in_array($featuredImageLink, ['post', 'image', 'none'], tru
                 </div>
             </div>
         <?php endif; ?>
+        <?php if (get_post_type() === 'post' && get_theme_mod('padangkita_single_show_author_bio', true)) : ?>
+            <?php get_template_part('template-parts/content/author-box'); ?>
+        <?php endif; ?>
     </footer>
 </article>
 <?php if (get_post_type() === 'post' && is_active_sidebar('single-after-article')) : ?>

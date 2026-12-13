@@ -8,6 +8,7 @@ namespace PadangKita;
 
 use PadangKita\Assets\ViteLoader;
 use PadangKita\Customizer\Customizer;
+use PadangKita\Homepage\Dedupe;
 use PadangKita\Performance\Performance;
 use PadangKita\PWA\PWA;
 use PadangKita\SEO\Seo;
@@ -34,6 +35,7 @@ final class Theme
         \PadangKita\Images\FeaturedImage::register();
         (new ViteLoader())->register();
         (new Customizer())->register();
+        (new Dedupe())->register();
         (new MenuItemOptions())->register();
         (new PWA())->register();
         (new Seo())->register();

@@ -2486,3 +2486,24 @@ msgstr ""
 #: template-parts/pwa/install-prompt.php:84
 msgid "Install"
 msgstr ""
+
+#: inc/Customizer/Customizer.php:733
+msgid "Show author bio box on articles"
+msgstr ""
+
+#: template-parts/content/author-box.php:17
+msgid "About the author"
+msgstr ""
+
+#, php-format
+#: template-parts/content/author-box.php:39
+msgid "View all articles by %s"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:471
+msgid "Dedupe Latest News on the homepage"
+msgstr ""
+
+#: inc/Customizer/Customizer.php:478
+msgid "Keeps homepage sections from repeating the featured lead and latest-news stories."
+msgstr ""

@@ -36,6 +36,7 @@ if ($featureEnabled) {
             : get_posts($queryArgs);
     }
 }
+\PadangKita\Homepage\Dedupe::mark($heroPosts);
 if ($featureEnabled && $heroPosts !== []) :
     ?>
     <section class="home-featured-area page-section" aria-label="<?php esc_attr_e('Featured news', 'padangkita'); ?>">
@@ -117,7 +118,12 @@ if ($highlightsEnabled) :
         $queryArgs['tax_query'] = $taxQuery;
     }
 
+    $excludeIds = \PadangKita\Homepage\Dedupe::excludeIds();
+    if ($excludeIds !== []) {
+        $queryArgs['post__not_in'] = $excludeIds;
+    }
     $highlightPosts = get_posts($queryArgs);
+    \PadangKita\Homepage\Dedupe::mark($highlightPosts);
     if ($highlightPosts !== []) :
         $highlightsLayout = get_theme_mod('padangkita_homepage_highlights_layout', 'grid') === 'slider' ? 'slider' : 'grid';
         ?>

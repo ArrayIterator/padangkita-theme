@@ -22,11 +22,13 @@ $categoryStories = new WP_Query(
         'cat' => $categoryId,
         'post_status' => 'publish',
         'no_found_rows' => true,
+        'post__not_in' => \PadangKita\Homepage\Dedupe::excludeIds(),
     ]
 );
 if (!$categoryStories->have_posts()) {
     return;
 }
+\PadangKita\Homepage\Dedupe::mark($categoryStories->posts);
 ?>
 <section class="category-block page-section">
     <header class="section-heading category-block__heading">

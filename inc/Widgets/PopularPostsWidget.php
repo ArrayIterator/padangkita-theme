@@ -24,6 +24,7 @@ final class PopularPostsWidget extends AbstractStoryWidget
     protected function getPosts(int $count, array $instance): array
     {
         $posts = [];
+        $excludeIds = \PadangKita\Homepage\Dedupe::excludeIds();
         if (class_exists(Stack::class)) {
             $records = Stack::getInstance()->getPopularPosts()->getPopularPosts();
             foreach ($records->getData() as $record) {
@@ -31,7 +32,8 @@ final class PopularPostsWidget extends AbstractStoryWidget
                     continue;
                 }
                 $post = $record->getPost();
-                if (!$post instanceof WP_Post || $post->post_status !== 'publish') {
+                $excluded = $post instanceof WP_Post && in_array($post->ID, $excludeIds, true);
+                if (!$post instanceof WP_Post || $post->post_status !== 'publish' || $excluded) {
                     continue;
                 }
                 $posts[] = $post;
@@ -49,6 +51,7 @@ final class PopularPostsWidget extends AbstractStoryWidget
                 'post_status' => 'publish',
                 'orderby' => 'comment_count',
                 'order' => 'DESC',
+                'post__not_in' => $excludeIds,
             ]);
             if ($fallback !== []) {
                 $posts = $fallback;
@@ -60,6 +63,7 @@ final class PopularPostsWidget extends AbstractStoryWidget
                 'post_status' => 'publish',
                 'orderby' => 'date',
                 'order' => 'DESC',
+                'post__not_in' => $excludeIds,
             ]);
         }
 

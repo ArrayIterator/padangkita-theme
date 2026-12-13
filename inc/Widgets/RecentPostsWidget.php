@@ -24,7 +24,8 @@ final class RecentPostsWidget extends AbstractStoryWidget
     {
         $orderby = $this->queryOrderBy($instance['orderby'] ?? 'date');
         $order = ($instance['order'] ?? 'DESC') === 'ASC' ? 'ASC' : 'DESC';
-        if (class_exists(PostUtil::class) && $orderby === 'date' && $order === 'DESC') {
+        $excludeIds = \PadangKita\Homepage\Dedupe::excludeIds();
+        if ($excludeIds === [] && class_exists(PostUtil::class) && $orderby === 'date' && $order === 'DESC') {
             return PostUtil::find(['post_type' => 'post', 'limit' => $count]);
         }
 
@@ -36,6 +37,7 @@ final class RecentPostsWidget extends AbstractStoryWidget
                 'ignore_sticky_posts' => true,
                 'orderby' => $orderby,
                 'order' => $order,
+                'post__not_in' => $excludeIds,
             ]
         );
     }

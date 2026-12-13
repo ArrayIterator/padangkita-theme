@@ -29,6 +29,7 @@ final class TaxonomyPostsWidget extends AbstractStoryWidget
             'ignore_sticky_posts' => true,
             'orderby' => $this->queryOrderBy($instance['orderby'] ?? 'date'),
             'order' => ($instance['order'] ?? 'DESC') === 'ASC' ? 'ASC' : 'DESC',
+            'post__not_in' => \PadangKita\Homepage\Dedupe::excludeIds(),
         ];
 
         $taxQuery = [];

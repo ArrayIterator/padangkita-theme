@@ -26,6 +26,7 @@ abstract class AbstractStoryWidget extends \WP_Widget
         $instance['show_thumbnail'] = isset($instance['show_thumbnail']) ? !empty($instance['show_thumbnail']) : true;
         $count = min(10, max(1, absint($instance['count'] ?? 5)));
         $posts = $this->getPosts($count, $instance);
+        \PadangKita\Homepage\Dedupe::mark($posts);
         if ($posts === []) {
             if (is_admin() || (defined('REST_REQUEST') && REST_REQUEST)) {
                 echo ($args['before_widget'] ?? '');

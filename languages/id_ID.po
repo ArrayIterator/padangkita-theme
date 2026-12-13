@@ -2459,3 +2459,23 @@ msgstr "Pasang"
 
 #~ msgid "Install app"
 #~ msgstr "Pasang aplikasi"
+
+#: inc/Customizer/Customizer.php
+msgid "Show author bio box on articles"
+msgstr "Tampilkan kotak bio penulis di artikel"
+
+#: template-parts/content/author-box.php
+msgid "About the author"
+msgstr "Tentang penulis"
+
+#: template-parts/content/author-box.php
+msgid "View all articles by %s"
+msgstr "Lihat semua artikel oleh %s"
+
+#: inc/Customizer/Customizer.php
+msgid "Dedupe Latest News on the homepage"
+msgstr "Hilangkan duplikat Berita Terbaru di beranda"
+
+#: inc/Customizer/Customizer.php
+msgid "Keeps homepage sections from repeating the featured lead and latest-news stories."
+msgstr "Mencegah bagian beranda mengulang berita utama dan berita terbaru."

@@ -5,16 +5,18 @@
 declare(strict_types=1);
 
 $featureOffset = isset($args['offset']) ? absint($args['offset']) : 0;
+$excludeIds = \PadangKita\Homepage\Dedupe::excludeIds();
 $featuredSidebarPosts = get_posts(
     [
         'post_type' => 'post',
         'post_status' => 'publish',
         'numberposts' => 5,
-        'offset' => $featureOffset,
+        'offset' => $excludeIds !== [] ? 0 : $featureOffset,
         'ignore_sticky_posts' => true,
+        'post__not_in' => $excludeIds,
     ]
 );
-if ($featuredSidebarPosts === [] && $featureOffset > 0) {
+if ($featuredSidebarPosts === [] && $featureOffset > 0 && $excludeIds === []) {
     $featuredSidebarPosts = get_posts(
         [
             'post_type' => 'post',
@@ -24,6 +26,7 @@ if ($featuredSidebarPosts === [] && $featureOffset > 0) {
         ]
     );
 }
+\PadangKita\Homepage\Dedupe::mark($featuredSidebarPosts);
 ?>
 <section class="widget home-featured-list">
     <h2 class="widget-title">
