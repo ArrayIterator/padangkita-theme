@@ -7,6 +7,7 @@ declare(strict_types=1);
 namespace PadangKita;
 
 use PadangKita\Assets\ViteLoader;
+use PadangKita\Content\CodePreview;
 use PadangKita\Customizer\Customizer;
 use PadangKita\Homepage\Dedupe;
 use PadangKita\Performance\Performance;
@@ -41,6 +42,7 @@ final class Theme
         (new PWA())->register();
         (new Seo())->register();
         (new Performance())->register();
+        (new CodePreview())->register();
         (new Updater())->register();
     }
 

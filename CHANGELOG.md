@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.20
+
+- Code blocks in articles now render as a compact editor preview with language tabs, a mobile language picker and a copy button, loaded only on posts that contain code.
+
 ## 1.0.19
 
 - Theme updates now appear in the standard WordPress Updates and Themes screens like other themes, with no custom admin notice.
