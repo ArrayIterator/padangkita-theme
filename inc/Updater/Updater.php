@@ -312,5 +312,4 @@ final class Updater
             return $update;
         }
     }
-
 }
