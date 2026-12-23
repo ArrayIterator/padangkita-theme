@@ -8,6 +8,7 @@ namespace PadangKita\SEO;
 
 use PadangKita\Images\FeaturedImage;
 use WP_Post;
+use WP_Query;
 
 final class Seo
 {
@@ -21,8 +22,31 @@ final class Seo
 
     public function register(): void
     {
+        add_action('pre_get_posts', [$this, 'sortBySeoScore']);
         add_action('wp_head', [$this, 'render'], 5);
         add_filter('document_title_separator', static fn(): string => '|');
+    }
+
+    public function sortBySeoScore(WP_Query $query): void
+    {
+        if (!is_admin() || !$query->is_main_query()
+            || $query->get('orderby') !== 'rank_math_seo_score') {
+            return;
+        }
+        $order = strtoupper((string) $query->get('order')) === 'DESC' ? 'DESC' : 'ASC';
+        $query->set('meta_query', [
+            'relation' => 'OR',
+            'seo_score' => [
+                'key' => 'rank_math_seo_score',
+                'compare' => 'EXISTS',
+                'type' => 'NUMERIC',
+            ],
+            'seo_score_missing' => [
+                'key' => 'rank_math_seo_score',
+                'compare' => 'NOT EXISTS',
+            ],
+        ]);
+        $query->set('orderby', ['seo_score' => $order]);
     }
 
     public function render(): void

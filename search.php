@@ -28,6 +28,7 @@ $hasSidebar = is_active_sidebar('news-sidebar') || is_active_sidebar('sticky-new
         </header>
         <?php \PadangKita\Setup\Widgets::area('search-top'); ?>
         <?php get_template_part('template-parts/content/layout-switcher', null, ['layout' => $archiveLayout, 'scope' => 'archive']); ?>
+        <?php $cardIndex = 0; ?>
         <div class="news-<?php echo esc_attr($archiveLayout); ?>" data-paginated-feed data-article-layout data-default-layout="<?php echo esc_attr($archiveLayout); ?>">
             <?php while (have_posts()) : ?>
                 <?php the_post(); ?>
@@ -35,10 +36,14 @@ $hasSidebar = is_active_sidebar('news-sidebar') || is_active_sidebar('sticky-new
                 get_template_part(
                     'template-parts/content/card-news',
                     null,
-                    ['variant' => $archiveLayout === 'list' ? 'list' : '']
+                    [
+                        'variant' => $archiveLayout === 'list' ? 'list' : '',
+                        'priority' => $cardIndex === 0 && !is_paged(),
+                        'eager' => $cardIndex < 3 && !is_paged(),
+                    ]
                 );
-                ?>
-            <?php endwhile; ?>
+                $cardIndex++; ?>
+            <?php endwhile; $cardIndex++; ?>
         </div>
         <?php get_template_part('template-parts/content/pagination'); ?>
         <?php \PadangKita\Setup\Widgets::area('search-bottom'); ?>

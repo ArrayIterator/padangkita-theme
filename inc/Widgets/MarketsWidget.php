@@ -68,7 +68,7 @@ final class MarketsWidget extends \WP_Widget
                 if (is_array($coin) && ($coin['id'] ?? '') === $item['id']) {
                     $sub .= ' - ' . esc_html((string) $coin['symbol']);
                     $thumb = '<img class="markets-widget__thumb" src="' . esc_url((string) $coin['image'])
-                        . '" alt="" width="32" height="32" loading="lazy" decoding="async">';
+                        . '" alt="' . esc_attr($item['label']) . '" width="32" height="32" loading="lazy" decoding="async">';
                     break;
                 }
             }

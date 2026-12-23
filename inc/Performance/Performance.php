@@ -41,6 +41,9 @@ final class Performance
             'disable_heartbeat' => [__('Disable the Heartbeat script on the front end', 'padangkita'), false],
             'disable_xmlrpc' => [__('Disable XML-RPC', 'padangkita'), false],
             'disable_self_pingbacks' => [__('Disable self pingbacks', 'padangkita'), false],
+            'disable_category_feed' => [__('Disable category feeds', 'padangkita'), false],
+            'disable_tag_feed' => [__('Disable tag feeds', 'padangkita'), false],
+            'disable_comment_feed' => [__('Disable comment feeds', 'padangkita'), false],
         ];
     }
 
@@ -62,6 +65,44 @@ final class Performance
         add_action('wp_enqueue_scripts', [$this, 'dequeueAssets'], 100);
         add_action('wp_print_styles', [$this, 'dequeueAssets'], 100);
         add_action('pre_ping', [$this, 'removeSelfPings']);
+        add_action('template_redirect', [$this, 'blockDisabledFeed'], 1);
+        add_filter('feed_links_extra_show_category_feed', [$this, 'showCategoryFeedLink']);
+        add_filter('feed_links_extra_show_tag_feed', [$this, 'showTagFeedLink']);
+        add_filter('feed_links_show_comments_feed', [$this, 'showCommentsFeedLink']);
+    }
+
+    public function blockDisabledFeed(): void
+    {
+        if (!is_feed() || !$this->isDisabledFeed()) {
+            return;
+        }
+        status_header(410);
+        nocache_headers();
+        header('Content-Type: text/plain; charset=utf-8');
+        echo esc_html__('This feed is no longer available.', 'padangkita');
+        exit;
+    }
+
+    public function showCategoryFeedLink(bool $show): bool
+    {
+        return $show && !self::enabled('disable_category_feed');
+    }
+
+    public function showTagFeedLink(bool $show): bool
+    {
+        return $show && !self::enabled('disable_tag_feed');
+    }
+
+    public function showCommentsFeedLink(bool $show): bool
+    {
+        return $show && !self::enabled('disable_comment_feed');
+    }
+
+    private function isDisabledFeed(): bool
+    {
+        return (self::enabled('disable_comment_feed') && is_comment_feed())
+            || (self::enabled('disable_category_feed') && is_category())
+            || (self::enabled('disable_tag_feed') && is_tag());
     }
 
     public function apply(): void

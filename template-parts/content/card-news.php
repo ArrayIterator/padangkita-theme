@@ -13,6 +13,7 @@ if (!($postObject instanceof WP_Post)) {
 $categories = get_the_category($postObject->ID);
 $variant = isset($args['variant']) ? sanitize_key((string) $args['variant']) : '';
 $priority = isset($args['priority']) ? (bool) $args['priority'] : $variant === 'lead';
+$eager = $priority || !empty($args['eager']);
 $cardClass = 'news-card';
 if (in_array($variant, ['lead', 'supporting', 'list'], true)) {
     $cardClass .= ' news-card--' . $variant;
@@ -27,7 +28,7 @@ if (in_array($variant, ['lead', 'supporting', 'list'], true)) {
                 $variant === 'lead' ? 'padangkita-hero' : 'padangkita-card',
                 $priority
                     ? ['loading' => 'eager', 'fetchpriority' => 'high']
-                    : ['loading' => 'lazy']
+                    : ['loading' => $eager ? 'eager' : 'lazy']
             )
         );
         ?>

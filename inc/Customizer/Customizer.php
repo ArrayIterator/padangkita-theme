@@ -127,6 +127,18 @@ final class Customizer
 
         $this->addSetting(
             $customize,
+            'padangkita_show_site_description',
+            __('Show site description', 'padangkita'),
+            'checkbox',
+            true,
+            'title_tagline',
+            'wp_validate_boolean',
+            ['description' => __('Shows the tagline under the site logo or title in the header.', 'padangkita')],
+            'postMessage'
+        );
+
+        $this->addSetting(
+            $customize,
             'padangkita_typo_single_title',
             __('Post and page title size (pixels)', 'padangkita'),
             'number',
@@ -1346,6 +1358,7 @@ final class Customizer
             'instagram' => __('Instagram URL', 'padangkita'),
             'x' => __('X URL', 'padangkita'),
             'youtube' => __('YouTube URL', 'padangkita'),
+            'tiktok' => __('TikTok URL', 'padangkita'),
             'whatsapp' => __('WhatsApp URL', 'padangkita'),
         ] as $network => $label) {
             $this->addSetting(
@@ -1374,6 +1387,7 @@ final class Customizer
                     'custom_logo',
                     'padangkita_mobile_menu_side',
                     'padangkita_logo_invert_dark',
+                    'padangkita_show_site_description',
                 ],
             ],
             'breaking' => [

@@ -28,6 +28,7 @@ final class Icon
         'facebook',
         'whatsapp',
         'x',
+        'tiktok',
         'link',
         'copy',
         'print',
@@ -130,11 +131,9 @@ final class Icon
 
     public static function spriteUrl(): string
     {
-        if (class_exists(ThemeDirUrl::class)) {
-            return ThemeDirUrl::styleSheetUri('assets/icons/symbol-defs.svg');
-        }
-
-        return get_theme_file_uri('assets/icons/symbol-defs.svg');
+        return class_exists(ThemeDirUrl::class)
+            ? ThemeDirUrl::styleSheetUri('assets/icons/symbol-defs-v1.0.17.svg')
+            : get_theme_file_uri('assets/icons/symbol-defs-v1.0.17.svg');
     }
 
     /**
@@ -167,11 +166,9 @@ final class Icon
 
     public static function materialSpriteUrl(): string
     {
-        if (class_exists(ThemeDirUrl::class)) {
-            return ThemeDirUrl::styleSheetUri('assets/icons/material-icons.svg');
-        }
-
-        return get_theme_file_uri('assets/icons/material-icons.svg');
+        return class_exists(ThemeDirUrl::class)
+            ? ThemeDirUrl::styleSheetUri('assets/icons/material-icons-v1.0.17.svg')
+            : get_theme_file_uri('assets/icons/material-icons-v1.0.17.svg');
     }
 
     public static function preload(): void

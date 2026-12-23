@@ -73,7 +73,7 @@ if ($useStoredScheme && in_array($cookieColorScheme, ['light', 'dark'], true)) {
                 <?php endif; ?>
             </<?php echo $brandTag; ?>>
             <?php $description = get_bloginfo('description', 'display'); ?>
-            <?php if ($description !== '') : ?>
+            <?php if ($description !== '' && get_theme_mod('padangkita_show_site_description', true)) : ?>
                 <p class="site-description"><?php echo esc_html($description); ?></p>
             <?php endif; ?>
         </div>

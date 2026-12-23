@@ -107,6 +107,10 @@ final class FeaturedImage
     public static function html(WP_Post $post, string $size, array $attributes = []): string
     {
         $id = self::id($post);
+        if (!isset($attributes['alt']) || trim((string) $attributes['alt']) === '') {
+            $attachmentAlt = $id > 0 ? trim((string) get_post_meta($id, '_wp_attachment_image_alt', true)) : '';
+            $attributes['alt'] = $attachmentAlt !== '' ? $attachmentAlt : get_the_title($post);
+        }
         if ($id > 0) {
             $full = wp_get_attachment_image_src($id, 'full');
             $imageSize = $size;
@@ -192,7 +196,7 @@ final class FeaturedImage
             ? self::rewrite($custom)
             : get_theme_file_uri('assets/images/placeholder.svg');
         $attributes = array_merge(
-            ['alt' => '', 'class' => 'is-placeholder', 'loading' => 'lazy', 'decoding' => 'async'],
+            ['alt' => get_bloginfo('name'), 'class' => 'is-placeholder', 'loading' => 'lazy', 'decoding' => 'async'],
             $attributes
         );
         $html = sprintf('<img src="%s" width="%d" height="%d"', esc_url($source), $width, $height);

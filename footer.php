@@ -87,6 +87,11 @@ declare(strict_types=1);
                 'label' => __('YouTube', 'padangkita'),
                 'icon' => 'material:smart_display',
             ],
+            'tiktok' => [
+                'url' => get_theme_mod('padangkita_footer_social_tiktok', ''),
+                'label' => __('TikTok', 'padangkita'),
+                'icon' => 'tiktok',
+            ],
             'whatsapp' => [
                 'url' => get_theme_mod('padangkita_footer_social_whatsapp', ''),
                 'label' => __('WhatsApp', 'padangkita'),

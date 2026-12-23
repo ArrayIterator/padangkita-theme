@@ -9,7 +9,7 @@ const sourceDirectory = join(
   'filled',
 );
 const packageDirectory = join(process.cwd(), 'node_modules', '@material-design-icons', 'svg');
-const spritePath = join(process.cwd(), 'assets', 'icons', 'material-icons.svg');
+const spritePath = join(process.cwd(), 'assets', 'icons', 'material-icons-v1.0.17.svg');
 const catalogPath = join(process.cwd(), 'assets', 'icons', 'material-icons.json');
 const licensePath = join(process.cwd(), 'assets', 'icons', 'MATERIAL-ICONS-LICENSE.txt');
 const iconFiles = (await readdir(sourceDirectory))

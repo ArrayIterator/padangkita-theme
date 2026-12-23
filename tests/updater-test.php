@@ -166,5 +166,13 @@ $transient3->response = ['padangkita' => ['new_version' => '9.9.9']];
 $result3 = $updater->checkForUpdates($transient3);
 $check(!isset($result3->response['padangkita']), 'failed check injects nothing');
 
+$stale = new stdClass();
+$stale->checked = ['padangkita' => '1.0.6'];
+$stale->response = ['padangkita' => ['new_version' => '1.0.6']];
+$pruned = $updater->pruneStaleUpdate($stale);
+$check(!isset($pruned->response['padangkita']), 'stale same-version update pruned on transient read');
+$source = file_get_contents(dirname(__DIR__) . '/inc/Updater/Updater.php');
+$check(!str_contains($source, 'admin_notices'), 'no custom admin notice, standard theme update screens only');
+
 echo $failures === 0 ? 'ALL PASS' . PHP_EOL : $failures . ' FAILURES' . PHP_EOL;
 exit($failures === 0 ? 0 : 1);

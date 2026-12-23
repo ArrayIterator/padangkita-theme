@@ -57,7 +57,7 @@ $hiddenAttr = !$isPreview ? ' hidden' : '';
         <div class="site-shell pwa-banner__inner">
             <div class="pwa-banner__content">
                 <?php if ($icon !== '') : ?>
-                    <img class="pwa-banner__icon" src="<?php echo esc_url($icon); ?>" alt="" width="28" height="28" loading="lazy" decoding="async">
+                    <img class="pwa-banner__icon" src="<?php echo esc_url($icon); ?>" alt="<?php echo esc_attr($appName); ?>" width="28" height="28" loading="lazy" decoding="async">
                 <?php else : ?>
                     <?php echo Icon::render('material:install_mobile', ['class' => 'pwa-banner__svg']); ?>
                 <?php endif; ?>
@@ -101,7 +101,7 @@ $hiddenAttr = !$isPreview ? ' hidden' : '';
         <?php if ($style === 'float-bottom') : ?>
             <div class="pwa-float-btn__content">
                 <?php if ($icon !== '') : ?>
-                    <img class="pwa-float-btn__icon" src="<?php echo esc_url($icon); ?>" alt="" width="24" height="24" loading="lazy" decoding="async">
+                    <img class="pwa-float-btn__icon" src="<?php echo esc_url($icon); ?>" alt="<?php echo esc_attr($appName); ?>" width="24" height="24" loading="lazy" decoding="async">
                 <?php else : ?>
                     <?php echo Icon::render('material:install_mobile', ['class' => 'pwa-float-btn__svg']); ?>
                 <?php endif; ?>

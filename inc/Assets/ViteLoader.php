@@ -163,7 +163,7 @@ final class ViteLoader
 
         $this->enqueueManifestEntry($manifest, 'src/ts/admin.ts', 'admin', $adminDependencies);
 
-        if ($isCustomizer || $isLegacyPreview || ($screen !== null && in_array($screen->base, ['widgets', 'customize'], true))) {
+        if ($isLegacyPreview) {
             wp_enqueue_style(
                 'padangkita-style',
                 $this->stylesheetUri(),

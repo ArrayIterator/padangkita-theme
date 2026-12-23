@@ -33,7 +33,7 @@ $delay = min(120, max(0, absint(get_theme_mod('padangkita_pwa_install_delay', 8)
         </button>
         <header class="pwa-install__header">
             <?php if ($icon !== '') : ?>
-                <img class="pwa-install__icon" src="<?php echo $icon; ?>" alt="" width="64" height="64" loading="lazy" decoding="async">
+                <img class="pwa-install__icon" src="<?php echo $icon; ?>" alt="<?php echo esc_attr($appName); ?>" width="64" height="64" loading="lazy" decoding="async">
             <?php endif; ?>
             <div>
                 <h2 id="pwa-install-title"><?php echo esc_html($appName); ?></h2>

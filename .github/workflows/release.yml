@@ -2,6 +2,7 @@ name: Release
 
 on:
   push:
+    branches: [main]
     tags: ['v*']
 
 permissions:
@@ -20,36 +21,51 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - name: Check tag matches theme version
+      - name: Check version and existing release
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           version="$(grep -Eo '^Version: [0-9]+\.[0-9]+\.[0-9]+' style.css | awk '{print $2}')"
           test -n "$version"
-          test "v$version" = "$GITHUB_REF_NAME"
           grep -q '"version": "'"$version"'"' package.json
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: PHP lint
+        if: steps.version.outputs.exists != 'true'
         run: |
           find . -name '*.php' \
             -not -path './vendor/*' \
             -not -path './node_modules/*' \
             -print0 | xargs -0 -n1 php -l
       - name: Tests
+        if: steps.version.outputs.exists != 'true'
         run: php tests/updater-test.php
       - name: Install dependencies
+        if: steps.version.outputs.exists != 'true'
         run: |
           composer install --prefer-dist --no-progress --no-interaction
           npm ci
       - name: PHPCS
+        if: steps.version.outputs.exists != 'true'
         run: vendor/bin/phpcs --standard=phpcs.xml.dist --warning-severity=0
       - name: Typecheck
+        if: steps.version.outputs.exists != 'true'
         run: npm run typecheck
       - name: Build package
+        if: steps.version.outputs.exists != 'true'
         run: node release-theme.js
       - name: Publish release
+        if: steps.version.outputs.exists != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version="${GITHUB_REF_NAME#v}"
-          gh release create "$GITHUB_REF_NAME" \
+          version="${{ steps.version.outputs.version }}"
+          gh release create "v$version" \
             "releases/padangkita-$version.zip" \
             --title "padangkita $version" \
             --notes "Padangkita theme $version."

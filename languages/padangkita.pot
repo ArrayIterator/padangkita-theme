@@ -1279,6 +1279,22 @@ msgstr ""
 msgid "Disable self pingbacks"
 msgstr ""
 
+#: inc/Performance/Performance.php:44
+msgid "Disable category feeds"
+msgstr ""
+
+#: inc/Performance/Performance.php:45
+msgid "Disable tag feeds"
+msgstr ""
+
+#: inc/Performance/Performance.php:46
+msgid "Disable comment feeds"
+msgstr ""
+
+#: inc/Performance/Performance.php:82
+msgid "This feed is no longer available."
+msgstr ""
+
 #. translators: 1: app name, 2: screenshot number.
 #: inc/PWA/PWA.php:153
 #, php-format

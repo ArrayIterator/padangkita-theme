@@ -72,7 +72,7 @@
     var coin = (reference.crypto || []).find(function (entry) { return entry.id === item.id; });
     var image = (coin && coin.image) || remoteImages[item.id];
     if (item.type === 'crypto' && image) {
-      return el('img', { className: 'padangkita-thumb', src: image, alt: '', loading: 'lazy', width: 28, height: 28 });
+      return el('img', { className: 'padangkita-thumb', src: image, alt: item.label || coin.name || item.id, loading: 'lazy', width: 28, height: 28 });
     }
     if (item.type === 'forex') {
       return el(Badge, { className: 'padangkita-thumb' }, flag(item.id.split('/')[0]));
@@ -630,7 +630,7 @@
   function marketThumb(item) {
     var coin = ((window.padangkitaMarkets || {}).crypto || []).filter(function (c) { return c.id === item.id; })[0];
     if (item.type === 'crypto' && coin) {
-      return el('img', { className: 'markets-widget__thumb', src: coin.image, alt: '', width: 32, height: 32 });
+      return el('img', { className: 'markets-widget__thumb', src: coin.image, alt: item.label || coin.name || item.id, width: 32, height: 32 });
     }
     if (item.type === 'gold') {
       return el('span', { className: 'markets-widget__thumb is-gold' }, 'Au');

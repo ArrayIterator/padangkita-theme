@@ -23,7 +23,7 @@ $authorUrl = get_author_posts_url($authorId);
         tabindex="-1"
         aria-hidden="true"
     >
-        <?php echo get_avatar($authorId, 96, '', '', ['class' => 'author-box__image']); ?>
+        <?php echo get_avatar($authorId, 96, '', $authorName, ['class' => 'author-box__image']); ?>
     </a>
     <div class="author-box__body">
         <p class="author-box__label"><?php esc_html_e('About the author', 'padangkita'); ?></p>

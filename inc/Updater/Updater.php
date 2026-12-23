@@ -23,11 +23,12 @@ final class Updater
 
     public function register(): void
     {
+        add_filter('update_themes_github.com', [$this, 'updateTheme'], 10, 3);
         add_filter('pre_set_site_transient_update_themes', [$this, 'checkForUpdates']);
+        add_filter('site_transient_update_themes', [$this, 'pruneStaleUpdate']);
         add_filter('themes_api', [$this, 'themeApi'], 10, 3);
         add_filter('auto_update_theme', [$this, 'autoUpdate'], 10, 2);
-        add_action('admin_notices', [$this, 'manualCheckNotice']);
-        add_action('admin_post_padangkita_check_theme_update', [$this, 'handleManualCheck']);
+        add_action('upgrader_process_complete', [$this, 'afterUpgrade'], 10, 2);
     }
 
     public static function clearCache(): void
@@ -200,6 +201,68 @@ final class Updater
         }
     }
 
+    public function updateTheme(mixed $update, mixed $themeData = null, mixed $theme = null): mixed
+    {
+        try {
+            if ((string) $theme !== self::STYLESHEET) {
+                return $update;
+            }
+            $release = self::latestRelease();
+            if ($release === null || !self::isNewer(self::currentVersion(), $release['version'])) {
+                return false;
+            }
+            return [
+                'theme' => self::STYLESHEET,
+                'new_version' => $release['version'],
+                'url' => $release['url'],
+                'package' => $release['package'],
+                'requires' => '6.5',
+                'requires_php' => '8.3',
+            ];
+        } catch (Throwable $error) {
+            return false;
+        }
+    }
+
+    public function pruneStaleUpdate(mixed $transient): mixed
+    {
+        try {
+            if (!is_object($transient) || !is_array($transient->response ?? null)) {
+                return $transient;
+            }
+            $entry = $transient->response[self::STYLESHEET] ?? null;
+            $offered = is_array($entry) ? (string) ($entry['new_version'] ?? '') : '';
+            if ($offered !== '' && !self::isNewer(self::currentVersion(), $offered)) {
+                unset($transient->response[self::STYLESHEET]);
+                if (is_array($transient->checked ?? null)) {
+                    $transient->checked[self::STYLESHEET] = self::currentVersion();
+                }
+            }
+            return $transient;
+        } catch (Throwable $error) {
+            return $transient;
+        }
+    }
+
+    public function afterUpgrade(mixed $upgrader = null, mixed $options = null): void
+    {
+        try {
+            if (!is_array($options) || ($options['type'] ?? '') !== 'theme') {
+                return;
+            }
+            $themes = (array) ($options['themes'] ?? []);
+            if (isset($options['theme'])) {
+                $themes[] = $options['theme'];
+            }
+            if (in_array(self::STYLESHEET, $themes, true)) {
+                self::clearCache();
+                delete_site_transient('update_themes');
+            }
+        } catch (Throwable $error) {
+            return;
+        }
+    }
+
     public function themeApi(mixed $result, mixed $action = null, mixed $args = null): mixed
     {
         try {
@@ -250,54 +313,4 @@ final class Updater
         }
     }
 
-    public function manualCheckNotice(): void
-    {
-        try {
-            if (!current_user_can('update_themes')) {
-                return;
-            }
-            $screen = function_exists('get_current_screen') ? get_current_screen() : null;
-            if (!is_object($screen) || !in_array($screen->id ?? '', ['themes', 'update-core'], true)) {
-                return;
-            }
-
-            $url = wp_nonce_url(
-                admin_url('admin-post.php?action=padangkita_check_theme_update'),
-                'padangkita_check_theme_update'
-            );
-            echo '<div class="notice notice-info"><p>';
-            echo esc_html(
-                sprintf(
-                    /* translators: %s: installed theme version. */
-                    __('Padangkita theme %s checks GitHub releases for updates.', 'padangkita'),
-                    self::currentVersion()
-                )
-            );
-            echo ' <a href="' . esc_url($url) . '">';
-            echo esc_html__('Check for updates now', 'padangkita');
-            echo '</a></p></div>';
-        } catch (Throwable $error) {
-            return;
-        }
-    }
-
-    public function handleManualCheck(): void
-    {
-        if (!current_user_can('update_themes')) {
-            wp_die(esc_html__('You are not allowed to update themes.', 'padangkita'));
-        }
-        check_admin_referer('padangkita_check_theme_update');
-        try {
-            self::clearCache();
-            delete_site_transient('update_themes');
-            if (function_exists('wp_update_themes')) {
-                wp_update_themes();
-            }
-            wp_safe_redirect(admin_url('update-core.php'));
-            exit;
-        } catch (Throwable $error) {
-            wp_safe_redirect(admin_url('themes.php'));
-            exit;
-        }
-    }
 }

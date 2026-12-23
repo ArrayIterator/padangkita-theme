@@ -1287,6 +1287,22 @@ msgstr "Nonaktifkan XML-RPC"
 msgid "Disable self pingbacks"
 msgstr "Nonaktifkan pingback ke diri sendiri"
 
+#: inc/Performance/Performance.php:44
+msgid "Disable category feeds"
+msgstr "Nonaktifkan feed kategori"
+
+#: inc/Performance/Performance.php:45
+msgid "Disable tag feeds"
+msgstr "Nonaktifkan feed tag"
+
+#: inc/Performance/Performance.php:46
+msgid "Disable comment feeds"
+msgstr "Nonaktifkan feed komentar"
+
+#: inc/Performance/Performance.php:82
+msgid "This feed is no longer available."
+msgstr "Feed ini sudah tidak tersedia."
+
 #. translators: 1: app name, 2: screenshot number.
 #: inc/PWA/PWA.php:153
 #, php-format
