@@ -5,6 +5,8 @@
     xsi:noNamespaceSchemaLocation="vendor/squizlabs/php_codesniffer/phpcs.xsd"
 >
     <description>Coding Standard</description>
+    <!-- Cache File -->
+    <arg name="cache" value="./.tmp/.phpcs-cache"/>
     <!-- Display Progress -->
     <arg value="p"/>
     <!-- Show Ruleset -->

@@ -44,7 +44,7 @@ jobs:
             -print0 | xargs -0 -n1 php -l
       - name: Tests
         if: steps.version.outputs.exists != 'true'
-        run: php tests/updater-test.php
+        run: composer run test
       - name: Install dependencies
         if: steps.version.outputs.exists != 'true'
         run: |
@@ -52,7 +52,7 @@ jobs:
           npm ci
       - name: PHPCS
         if: steps.version.outputs.exists != 'true'
-        run: vendor/bin/phpcs --standard=phpcs.xml.dist --warning-severity=0
+        run: composer run phpcs
       - name: Typecheck
         if: steps.version.outputs.exists != 'true'
         run: npm run typecheck

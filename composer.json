@@ -17,17 +17,18 @@
   },
   "scripts": {
     "phpcs": [
-        "php -r \"mkdir('.tmp');\"",
-        "phpcs --standard=phpcs.xml.dist"
+      "php -r \"is_dir('.tmp') || mkdir('.tmp');\"",
+      "phpcs --standard=phpcs.xml.dist --warning-severity=0"
     ],
-    "i18n": "wp i18n make-pot . languages/padangkita.pot --domain=padangkita"
+    "i18n": "wp i18n make-pot . languages/padangkita.pot --domain=padangkita",
+    "test": "php tests/updater-test.php"
   },
   "config": {
     "platform": {
       "php": "8.3.0"
     },
     "allow-plugins": {
-        "dealerdirect/phpcodesniffer-composer-installer": true
+      "dealerdirect/phpcodesniffer-composer-installer": true
     },
     "sort-packages": true
   }
