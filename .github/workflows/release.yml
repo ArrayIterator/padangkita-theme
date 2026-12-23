@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   release:
@@ -69,3 +70,14 @@ jobs:
             "releases/padangkita-$version.zip" \
             --title "padangkita $version" \
             --notes "Padangkita theme $version."
+
+      - name: Keep only the latest 20 workflow runs
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/actions/workflows/release.yml/runs?per_page=100" \
+            --jq '.workflow_runs[20:][] | select(.id != ${{ github.run_id }}) | .id' \
+          | while read -r run_id; do
+              gh api -X DELETE "repos/${{ github.repository }}/actions/runs/$run_id" || true
+            done
